@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbSdrsTaskReqst">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="TbSdrsRecsVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsRecsVO"/>
+	<typeAlias  alias="TbSdrsRecsDefaultVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsRecsDefaultVO"/>	
+
+	<resultMap id="TbSdrsRecsDetail" class="egovframework.com.pohangTp.TbSdrs.service.TbSdrsRecsVO">
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" columnIndex="0" />
+		<result property="recsseq" column="RECS_SEQ" columnIndex="1" />
+		<result property="sj" column="SJ" columnIndex="2" />
+		<result property="cn" column="CN" columnIndex="3" />
+		<result property="atchFileId" column="ATCH_FILE_ID" columnIndex="4" />
+		<result property="cdate" column="CDATE" columnIndex="5" />
+		<result property="cname" column="CNAME" columnIndex="6" />
+		<result property="rdcnt" column="RDCNT" columnIndex="7" />
+	</resultMap>
+	
+	<resultMap id="TbSdrsRecsList" class="egovframework.com.pohangTp.TbSdrs.service.TbSdrsRecsVO">
+		<result property="recsseq" column="RECS_SEQ" columnIndex="0" />
+		<result property="sj" column="SJ" columnIndex="1" />
+		<result property="atchFileId" column="ATCH_FILE_ID" columnIndex="2" />
+		<result property="cdate" column="CDATE" columnIndex="3" />
+		<result property="cname" column="CNAME" columnIndex="4" />
+		<result property="rdcnt" column="RDCNT" columnIndex="5" />
+		<result property="currentFileCnt" column="CURRENTFILECNT" columnIndex="6" />
+		
+	</resultMap>
+	
+	<select id="tbSdrsRecsDAO.selectTbSdrsRecs_S" parameterClass="TbSdrsRecsVO" resultMap="TbSdrsRecsList">
+			SELECT 
+				 RECS_SEQ
+				,SJ
+				,ATCH_FILE_ID
+				,CDATE
+				,CNAME
+				,RDCNT
+				,func_get_portal_file_cnt(ATCH_FILE_ID) CURRENTFILECNT
+			  FROM TB_SDRSRECS
+			  WHERE TASK_REQST_SEQ = #taskReqstSeq#
+			 <isNotNull property="searchConditionC">
+			 	<isNotEmpty  property="searchConditionC">
+					<isEqual prepend="AND" property="searchConditionC" compareValue="1">
+						SJ LIKE CONCAT('%',#searchKeywordC#,'%')
+					</isEqual>
+					<isEqual prepend="AND" property="searchConditionC" compareValue="2">
+						CNAME LIKE CONCAT('%',#searchKeywordC#,'%')
+					</isEqual>
+				</isNotEmpty>
+			</isNotNull>
+			ORDER BY CDATE DESC
+			LIMIT #recordCountPerPageC# OFFSET #firstIndexC#
+	</select>	
+	
+	<select id="tbSdrsRecsDAO.selectTbSdrsRecs_CNT" parameterClass="TbSdrsRecsVO" resultClass="int">
+		SELECT 
+			COUNT(*)
+		  FROM TB_SDRSRECS
+		  WHERE TASK_REQST_SEQ = #taskReqstSeq#
+		 <isNotNull property="searchConditionC">
+		 	<isNotEmpty  property="searchConditionC">
+				<isEqual prepend="AND" property="searchConditionC" compareValue="1">
+					SJ LIKE CONCAT('%',#searchKeywordC#,'%')
+				</isEqual>
+				<isEqual prepend="AND" property="searchConditionC" compareValue="2">
+					CNAME LIKE CONCAT('%',#searchKeywordC#,'%')
+				</isEqual>
+			</isNotEmpty>
+		</isNotNull>
+	</select>	
+	
+	<insert id="tbSdrsRecsDAO.insertTbSdrsRecs" parameterClass="TbSdrsRecsVO">
+		<![CDATA[
+			INSERT INTO TB_SDRSRECS(
+			   TASK_REQST_SEQ
+			    ,RECS_SEQ
+				,SJ
+				,CN
+				,ATCH_FILE_ID
+				,CDATE
+				,CNAME
+			) VALUES (
+			    #taskReqstSeq#
+			    ,#recsseq#
+				,#sj#
+				,#cn#
+				,#atchFileId#
+				,now()
+				,#cname#
+			)
+		]]>
+	</insert>
+
+	<insert id="tbSdrsRecsDAO.updateTbSdrsRecs" parameterClass="TbSdrsRecsVO">
+		<![CDATA[
+			UPDATE TB_SDRSRECS SET
+				SJ = #sj#
+				,CN = #cn#
+				,ATCH_FILE_ID = #atchFileId#
+				,CDATE = now()
+			WHERE RECS_SEQ = #recsseq#
+		]]>
+	</insert>
+
+	<update id="tbSdrsRecsDAO.updateTbSdrsRecs_rdcntUp" parameterClass="TbSdrsRecsVO">
+			UPDATE TB_SDRSRECS
+		<isEqual property="plusCount"  compareValue="true">
+				SET RDCNT = RDCNT+1
+		</isEqual>
+		<isEqual property="plusCount"  compareValue="false">
+				SET RDCNT = RDCNT
+		</isEqual>
+			WHERE RECS_SEQ = #recsseq#
+		
+	</update>
+		
+	<select id="tbSdrsRecsDAO.selectTbSdrsRecs_Detail" parameterClass="TbSdrsRecsVO" resultMap="TbSdrsRecsDetail">
+			SELECT 
+				TASK_REQST_SEQ
+				,RECS_SEQ
+				,SJ
+				,CN
+				,ATCH_FILE_ID
+				,CDATE
+				,CNAME
+				,RDCNT
+			  FROM TB_SDRSRECS
+			  WHERE RECS_SEQ = #recsseq#
+	</select>	
+	
+	<delete id="tbSdrsRecsDAO.deleteTbSdrsRecs" parameterClass="TbSdrsRecsVO">
+		DELETE FROM TB_SDRSRECS
+			WHERE RECS_SEQ = #recsseq#
+	</delete>
+	
+</sqlMap>

@@ -1,0 +1,16 @@
+@CHARSET "UTF-8";
+/* CSS Document */
+
+
+/*****************************************************************************************************************************************
+생성일: 20190703 
+수정일: 20190703
+수정자: 김신영
+주석간 간격 두줄 구분은 한줄사용
+*****************************************************************************************************************************************/
+.submenu h2 {display:none; font-size:2.0rem; text-align:center; padding:7px 0; font-weight:600; color:#fff; background:rgba(204, 204, 204, 1); /* margin:8px*/}
+.submenu h3 { font-size:1.3rem; text-align:center; padding:8px; font-weight:400; color:#3c3c3c; background:#f0f3f5; margin:3px 0 -1px 0; border: 1px solid #c3d0d8;border-radius: 3px 3px 0 0;line-height: 20px;letter-spacing: -0.1rem;}
+.submenu h3.h3border-sy {border-radius: 3px;}
+.submenu ul>li>ul { font-size:12px;border:1px solid #c3d0d8;border-radius: 0 0 3px 3px;}
+.submenu ul>li>ul>li { padding:4px 0; background:#f9f9f9; color: #3c3c3c; }
+.submenu ul>li>ul>li:hover{ background:#e1ebf9; color: #fff;  transition:.5s;}

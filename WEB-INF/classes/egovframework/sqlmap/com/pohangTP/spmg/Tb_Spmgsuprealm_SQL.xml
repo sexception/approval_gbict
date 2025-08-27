@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="Tb_spmgsuprealm">
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>	
+	<typeAlias alias="TbSpmgSuprealmVO" type="egovframework.com.pohangTp.TbSpmg.service.TbSpmgSuprealmVO" />
+	
+	<resultMap id="TbSpmgSuprealmList" class="egovframework.com.pohangTp.TbSpmg.service.TbSpmgSuprealmVO">
+		<result property="bsnsPblanc" column="BSNS_PBLANC" columnIndex="0"/>
+		<result property="supRealmSeq" column="SUP_REALM_SEQ" columnIndex="1"/>
+		<result property="supType" column="SUP_TYPE" columnIndex="2"/>
+		<result property="supItem" column="SUP_ITEM" columnIndex="3"/>
+		<result property="cdate" column="CDATE" columnIndex="4"/>
+	</resultMap>
+		
+	<!-- 삽입 --> 
+	<insert id="TbSpmgSuprealmDAO.insertTbSpmgSuprealm_S">
+		<![CDATA[
+			INSERT INTO tb_spmgsuprealm
+			(
+   				BSNS_PBLANC
+  				, SUP_REALM_SEQ
+  				, SUP_TYPE
+  				, SUP_ITEM
+  				, CDATE
+			) VALUES (
+   				  #bsnsPblanc#
+  				, #supRealmSeq#
+  				, #supType#
+  				, #supItem#
+  				, SYSDATE()
+			)
+			]]>
+	</insert>
+	
+	<!-- 공고에서 보기,   -->
+	<select id="TbSpmgSuprealmDAO.selectTbSpmgSuprealm_s" parameterClass="java.math.BigDecimal" resultMap="TbSpmgSuprealmList">
+		<![CDATA[
+			SELECT 
+  				BSNS_PBLANC 
+  				, SUP_REALM_SEQ
+  				, SUP_TYPE
+  				, SUP_ITEM
+  				, CDATE 
+			FROM tb_spmgsuprealm		
+			WHERE BSNS_PBLANC = #bsnsPblanc#	
+			ORDER BY SUP_TYPE, SUP_ITEM	
+			]]>
+	</select>
+	
+	<!-- option 박스,   -->
+	<select id="TbSpmgSuprealmDAO.selectTbSpmgSuprealm_option" parameterClass="java.math.BigDecimal" resultMap="TbSpmgSuprealmList">
+		<![CDATA[
+			SELECT 
+  				distinct
+    			min(BSNS_PBLANC) BSNS_PBLANC
+  				, min(SUP_REALM_SEQ) SUP_REALM_SEQ
+  				, SUP_TYPE
+  				, min(SUP_ITEM) SUP_ITEM
+  				, min(CDATE) CDATE
+			FROM tb_spmgsuprealm
+			WHERE BSNS_PBLANC = #bsnsPblanc#
+			GROUP BY SUP_TYPE					
+			ORDER BY SUP_TYPE, SUP_ITEM	
+			]]>
+	</select>
+	
+	<!-- update --> 
+	<update id="TbSpmgSuprealmDAO.updateTbSpmgSuprealm_s" parameterClass="TbSpmgSuprealmVO">
+		<![CDATA[
+			UPDATE tb_spmgsuprealm 
+			SET SUP_TYPE=#supType#
+  				, SUP_ITEM=#supItem# 				
+			WHERE BSNS_PBLANC=#bsnsPblanc#
+  				AND SUP_REALM_SEQ=#supRealmSeq#
+		]]>
+	</update>
+	
+	<!-- delete -->
+	<delete id="TbSpmgSuprealmDAO.deleteTbSpmgSuprealm_s" parameterClass="TbSpmgSuprealmVO">
+		<![CDATA[
+			DELETE FROM tb_spmgsuprealm
+			WHERE 
+				BSNS_PBLANC = #bsnsPblanc#
+  				AND SUP_REALM_SEQ = #supRealmSeq#
+			]]>
+	</delete>
+	
+	<delete id="TbSpmgSuprealmDAO.deleteTbSpmgSuprealm_all" parameterClass="java.math.BigDecimal">
+		<![CDATA[
+			DELETE FROM tb_spmgsuprealm
+			WHERE 
+				BSNS_PBLANC = #bsnsPblanc#
+			]]>
+	</delete>
+	
+</sqlMap>

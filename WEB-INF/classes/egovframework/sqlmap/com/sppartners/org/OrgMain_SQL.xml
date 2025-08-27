@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.orgMain">
+	
+	<!-- 공통코드 -->
+	<typeAlias alias="OrgCmmnCode" type="egovframework.com.sppartners.org.main.vo.OrgCmmnCode" />
+	<resultMap id="orgCmmnCodeResult" class="OrgCmmnCode">
+		<result property="codeId"  column="CODE_ID"/>
+		<result property="code"    column="CODE"/>
+		<result property="codeNm"  column="CODE_NM"/>
+		<result property="codeDc"  column="CODE_DC"/>
+		<result property="useAt"   column="USE_AT"/>
+	</resultMap>
+
+	<!-- 조직도 트리 팝업 -->
+	<typeAlias alias="OrgTree" type="egovframework.com.sppartners.org.main.vo.OrgTree" />
+	<resultMap id="orgTreeResult" class="OrgTree">
+		<result property="id"     column="NODE_ID"/>
+		<result property="parent" column="PARENT_ID"/>
+		<result property="text"   column="NODE_NAME"/>
+		<result property="seq"    column="SEQ"/>
+		<result property="type"   column="NODE_TYPE"/>
+	</resultMap>
+
+	<!-- 공통코드 조회 -->
+	<select id="orgDAO.selectListByCodeId" parameterClass="String" resultMap="orgCmmnCodeResult">
+	<![CDATA[
+		SELECT
+			CODE_ID,
+			CODE,
+			CODE_NM,
+			CODE_DC,
+			USE_AT
+		FROM COMTCCMMNDETAILCODE
+		WHERE CODE_ID = #codeId#
+		AND USE_AT = 'Y'
+	]]>
+	</select>
+
+	<!-- 조직도 트리 팝업 목록 조회 -->
+	<select id="orgDAO.selectOrgTreeList" resultMap="orgTreeResult">
+	<![CDATA[
+	SELECT 
+		c.NODE_ID,
+		c.NODE_NAME,
+		c.PARENT_ID,
+		c.SEQ,
+		c.NODE_TYPE
+	FROM 
+		(SELECT 
+			'dept' as NODE_TYPE,
+			ORGNZT_ID as NODE_ID,
+			ORGNZT_NM as NODE_NAME,
+			PARENT_ORGNZT_ID as PARENT_ID,
+			SEQ
+		FROM COMTNORGNZTINFO a
+		WHERE a.DELETE_AT = 'N'
+	UNION
+	SELECT
+		if(b.ESNTL_ID = b.CTS_ID, 'user', 'user_') as NODE_TYPE,
+		ESNTL_ID as NODE_ID,
+		USER_NM as NODE_NAME,
+		ORGNZT_ID as PARENT_ID,
+		SEQ
+	FROM COMTNEMPLYRINFO b
+	WHERE b.IS_SHOW != 'N'
+	AND b.EMPLYR_STTUS_CODE = 'P'
+	) c
+	ORDER BY c.NODE_TYPE DESC, c.SEQ
+	]]>
+	</select>
+</sqlMap>

@@ -1,0 +1,39 @@
+@charset "UTF-8";
+/* CSS Document */
+
+/* common */
+.nav { width:220px; height:100%; background:#292929; color:#fff; float:left; margin-right:20px; position: fixed; box-shadow: 5px 0px 5px 0px #c4c4c4; -moz-box-shadow: 5px 0px 5px 0px #c4c4c4; -webkit-box-shadow: 5px 0px 5px 0px #c4c4c4;}
+.nav li { background:#3370ba; display:inline-block; text-align:left; width:220px; height:auto; padding:15px 10px; transition:background-color .5s; -moz-transition:background-color .5s; -webkit-transition:background-color .5s; box-sizing:border-box;}
+.nav li:hover, .nav li.actived { background:#0d325f url(../../../images/pohangTp/company/system_menu_bg.png) no-repeat 195px center; transition:background-color .5s; -moz-transition:background-color .5s; -webkit-transition:background-color .5s } 
+.nav span { display:block; font-size:1.4rem; line-height:1.2;}
+.nav a { color:#fff;}
+
+
+/* 컨텐츠 영역*/
+.wrap { width:100%; height:100%;  }
+.contents { /*width: calc(100% - 260px)*/ width:1200px; position:absolute; left:240px; right:20px;}
+.btn { width:auto; padding:0 10px; height:30px; border:1px solid #85ade4; font-size:1.2rem; background:#ecf4ff; transition:.5s; color:#4083de}
+.btn:hover, .topbtn .btn:hover { background:#85ade4 !important; transition:.5s; color:#fff !important}
+
+
+.boardinfo { width:100%; height:50px; font-size:1.2rem; color:#3c3c3c;box-sizing:border-box; vertical-align:middle; clear:both;}
+.boardinfo .fl { line-height:50px;}
+.boardinfo .fr input[type="text"] { position:relative; top:-1px;}
+.boardinfo strong { color:#286bc7; font-weight:600}
+.boardinfo span { color:#3c3c3c; font-size:1.3rem; font-weight:600; margin-right:5px; }
+
+.subtitle {vertical-align:middle; display:block; width:100%;}
+.subtitle h2 { width:auto; float:left; line-height:40px; font-size:2rem; font-weight:600; letter-spacing:-0.1rem; display:inline-block;}
+h3.subtitle2 { display:block; font-size:1.6rem; font-weight:600; clear:both; margin-bottom:15px; margin-left:5px; color:#286bc7}
+h3.subtitle2 i { font-size:1.4rem; position:relative; top:1px; margin-right:5px;}
+
+.boardbtn { padding:20px 0; display:block; height:30px;clear:both;}
+
+/* tabmenu */
+.tabmenu { margin-top:60px; }
+.tabmenuline { width:100%; height:1px; background:#dbdbdb; position:relative; z-index:-1; top:49px;}
+.tabmenu li { float:left; text-align:center; font-size:1.4rem; border-left:1px solid #dbdbdb; border-top:1px solid #dbdbdb; background:#f6f6f6}
+.tabmenu li:last-child { border-right:1px solid #dbdbdb;}
+.tabmenu li.actived a { border-bottom:1px solid #fff; background:#fff; color:#3c3c3c !important; font-weight:600}
+.tabmenu li a { display:block; padding:15px 20px;}
+.tabmenu li a:link, .tabmenu li a:hover, .tabmenu li a:visited { color:#8b8b8b;}

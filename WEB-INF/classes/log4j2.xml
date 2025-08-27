@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <properties>
+		<property name="logNm">approval_gbict</property>
+		<Property name="layoutPattern">%style{%d{yyyy/MM/dd HH:mm:ss,SSS}} %highlight{[%-5p]}{FATAL=bg_red, ERROR=red, INFO=green, DEBUG=blue} - %m%n</Property>
+		<property name="path">D:/server/tomcat/apache-tomcat-instance/approval_gbict/logs</property>
+	</properties>
+<Appenders>
+		<Console name="Console_Appender" target="SYSTEM_OUT">
+			<PatternLayout pattern="${layoutPattern}" />
+		</Console>
+		<RollingFile name="File_Appender"
+			fileName="${path}/${logNm}.log"
+			filePattern="${path}/${logNm}_%d{yyyy-MM-dd}_%i.log.gz">
+			<PatternLayout>
+				<pattern>${layoutPattern}</pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="10MB" />
+				<TimeBasedTriggeringPolicy interval="1" />
+			</Policies>
+			<DefaultRolloverStrategy max="1000"
+				fileIndex="max" />
+		</RollingFile>
+	</Appenders>
+	<Loggers>
+		<Logger name="java.sql" level="ERROR" additivity="false">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</Logger>
+		<Logger name="jdbc.sqlonly" level="ERROR" additivity="false">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</Logger>
+		<Logger name="jdbc.sqltiming" level="ERROR" additivity="false">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</Logger>
+		<logger name="jdbc.resultsettable" level="ERROR" additivity="false">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</logger>
+		<Logger name="org.springframework" level="ERROR" additivity="false">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</Logger>
+		<Logger name="egovframework" level="ERROR" additivity="false">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</Logger>
+		<Root level="ERROR">
+			<AppenderRef ref="Console_Appender" />
+			<AppenderRef ref="File_Appender" />
+		</Root>
+	</Loggers>
+</Configuration>

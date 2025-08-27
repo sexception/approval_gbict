@@ -1,0 +1,14 @@
+@charset "UTF-8";
+/* CSS Document */
+
+
+.popupwrap { margin:10px auto; width:98%; padding-bottom:10px;}
+.popupwrap .pageNum { }
+.btn { width:auto; padding:0 10px; height:30px; border:1px solid #85ade4; font-size:1.2rem; background:#ecf4ff; transition:.5s; color:#4083de}
+.btn:hover, .topbtn .btn:hover { background:#85ade4 !important; transition:.5s; color:#fff !important}
+.topsch input[type="text"] { position:relative; top:-1px;}
+.topsch { margin-bottom:20px; margin-right:5px;}
+h3.subtitle2 { display:block; font-size:1.6rem; font-weight:600; margin-left:5px; color:#286bc7; padding-top:5px}
+h3.subtitle2 i { font-size:1.4rem; position:relative; top:1px; margin-right:5px;}
+
+.popupbtngroup { height:30px; margin-top:20px}

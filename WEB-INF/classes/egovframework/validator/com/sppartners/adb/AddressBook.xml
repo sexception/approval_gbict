@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC 
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN" 
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+	<formset>
+
+		<form name="adbDept">
+			<field property="orgnztNm" depends="required, maxlength">
+				<arg0 key="부서명" resource="false" />
+				<arg1 key="20" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>20</var-value>
+				</var>
+			</field>
+			<field property="orgnztDc" depends="maxlength">
+				<arg0 key="부서설명" resource="false" />
+				<arg1 key="100" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>100</var-value>
+				</var>
+			</field>
+		</form>
+
+		<form name="adbUser">
+			<field property="emplyrId" depends="required, mask">
+				<arg0 key="사용자아이디" resource="false" />
+				<var>
+					<var-name>mask</var-name>
+					<var-value>^[a-zA-Z0-9_-]*$</var-value>
+				</var>
+			</field>
+			<field property="userNm" depends="required">
+				<arg0 key="성명" resource="false" />
+			</field>
+			<field property="orgnztId" depends="required">
+				<arg0 key="부서명" resource="false" />
+			</field>
+			<field property="ofcpsId" depends="required">
+				<arg0 key="직위명" resource="false" />
+			</field>
+			<field property="rspofcId" depends="required">
+				<arg0 key="직책명" resource="false" />
+			</field>
+			<field property="brthdy" depends="required">
+				<arg0 key="생년월일" resource="false" />
+			</field>
+			<field property="password" depends="required, maxlength">
+				<arg0 key="패스워드" resource="false" />
+				<arg1 key="200" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>200</var-value>
+				</var>
+			</field>
+			<field property="passwordHint" depends="required, maxlength">
+				<arg0 key="패스워드 힌트" resource="false" />
+				<arg1 key="100" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>100</var-value>
+				</var>
+			</field>
+			<field property="passwordCnsr" depends="required, maxlength">
+				<arg0 key="패스워드 정답" resource="false" />
+				<arg1 key="100" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>100</var-value>
+				</var>
+			</field>
+			<field property="emailAdres" depends="email">
+				<arg0 key="이메일" resource="false" />
+			</field>
+		</form>
+
+		<form name="adbNcrd">
+			<field property="nm" depends="required, maxlength">
+				<arg0 key="성명" resource="false" />
+				<arg1 key="50" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>50</var-value>
+				</var>
+			</field>
+			<field property="emailAdres" depends="email">
+				<arg0 key="이메일" resource="false" />
+			</field>
+		</form>
+
+		<form name="adbPassword">
+			<field property="esntlId" depends="required">
+				<arg0 key="사용자아이디" resource="false" />
+			</field>
+			<field property="password" depends="required, maxlength">
+				<arg0 key="패스워드" resource="false" />
+				<arg1 key="200" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>200</var-value>
+				</var>
+			</field>
+		</form>
+
+	</formset>
+
+</form-validation>

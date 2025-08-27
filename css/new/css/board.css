@@ -1,0 +1,95 @@
+@charset "UTF-8";
+/* CSS Document */
+
+.inputText, .selectText, .textArea, .inputFile { font-family: 'Noto Sans KR', sans-serif; }
+
+table th .btn_cute { width:28px; height:28px; }
+
+.table_list { width:100%; border-top:2px solid #666; font-size:13px;}
+.table_list th { background:#fff; }
+.table_list th, .table_list td { padding:15px 5px; box-sizing:border-box; text-align:center; vertical-align:middle; border-bottom:1px solid #ededed;}
+.table_list_n th, .table_list_n td { padding:10px 5px !important; box-sizing:border-box; text-align:center; vertical-align:middle; border-bottom:1px solid #ededed;}
+.table_list td a { line-height:1em; font-weight:600; display:inline-block; }
+.table_list td a:hover { color:#999; }
+.table_list em:hover { text-decoration:underline; }
+.table_list tr:nth-child(2n) td { background:#f7fdff; }
+.table_list tr { transition:all .3s ease-in-out; }
+.table_list tr:hover, .table_list tr:nth-child(2n):hover td { background:#e8f2f6; }
+
+.table_write { width:100%; border-top:2px solid #666; font-size:14px; table-layout:fixed; }
+
+.line_border {border-top:1px solid #ccc !important;}
+.table_write th { text-align:center;min-height:50px; background:#f0f3f5; font-size:13px;}
+.table_write th, .table_write td { padding:5px 0; min-height:50px; box-sizing:border-box; vertical-align:middle; border-bottom:1px solid #ededed;}
+.table_write .btmline th {border-bottom:1px solid #444444 !important;}
+.table_write .btmline td {border-bottom:1px solid #444444 !important;}
+.tablewriteSolid .btmline th {border-bottom:1px solid #444444 !important;}
+.tablewriteSolid .btmline td {border-bottom:1px solid #444444 !important;}
+.table_write td { padding:5px; }
+.table_write td a { line-height:1em; font-weight:600; display:inline-block; }
+.table_write td a:hover { color:#999; }
+.table_write td .inputText { box-sizing:border-box; }
+.table_write td .option { height:40px; line-height:40px; }
+
+.table_lineb {border:1px solid #444444 !important; font-weight:100;}
+.table_lineb tr:last-child td:last-child {border-bottom:1px solid #444444 !important; }
+.table_lineb tr:last-child th:first-child {border-bottom:1px solid #444444 !important; }
+
+
+.table_linebox {border:1px solid #ededed !important; font-weight:100;}
+.table_linebox tr:last-child td:last-child {border-bottom:1px solid #ededed !important; }
+.table_linebox tr:last-child th:first-child {border-bottom:1px solid #ededed !important; }
+
+.table_write.addNo th { text-align:left; position:relative; }
+.table_write.addNo th em { float:left; display:inline-block; border:1px solid #d2d8e3; width:25px; height:25px; line-height:25px; margin:0 8px; background:#d6e2eb; border-radius:3px; text-align:center; }
+.table_write.addNo th label { position:absolute; top:50%; transform:translateY(-50%); }
+.table_write.addNo td label { display:inline-block; }
+
+.table_view {  width:100%; border-top:2px solid #666; font-size:14px; }
+.table_view th { text-align:center; background:#f4f4f4; min-height:50px; text-align:center;}
+.table_view td { text-align:left; }
+.table_view th, .table_view td { padding:17px 10px; min-height:50px; box-sizing:border-box; vertical-align:middle; border-bottom:1px solid #ededed;}
+.table_view td a { line-height:1em; font-weight:600; display:inline-block; }
+.table_view td a:hover { color:#999; }
+.table_view td .option { height:40px; line-height:40px; }
+
+.table_view_line {  width:100%; border-top:2px solid #666;border-left:1px solid #ededed; font-size:13px; }
+.table_view_line th { text-align:center; background:#f4f4f4; border-right:1px solid #ededed; min-height:40px; text-align:center;}
+.table_view_line td { text-align:left;border-right:1px solid #ededed; }
+.table_view_line th, .table_view_line td { padding:10px 10px; min-height:50px; box-sizing:border-box; vertical-align:middle; border-bottom:1px solid #ededed;}
+.table_view_line td a { line-height:1em; font-weight:600; display:inline-block; }
+.table_view_line td a:hover { color:#999; }
+.table_view_line td .option { height:40px; line-height:40px; }
+
+.btn_turn { background:none; }
+.table_search { width:100%; table-layout:fixed; }
+.table_search td, .table_search th { padding:5px 3px; vertical-align:middle; border-bottom:1px solid #dbe6ed; }
+.table_search th label { font-weight:600; }
+.table_search tr:last-child td, .table_search tr:last-child th { border-bottom:none; }
+
+/*접수일자*/
+.select_date { width:calc(50% - 8px); display:inline-block; border:1px solid #ccc; border-radius:3px; padding-left:5px; background:#fff;transition:all .5s ease-in-out; } 
+.select_date input[type='checkbox'] + label span { margin-top:9px; }
+.select_date:hover { border:1px solid #666; }
+.select_date .selectText { border:none; width:calc(100% - 27px) !important; padding:5px 0 5px 3px; height:33px !important; float:right; }
+em.between { line-height:35px; margin:0 4px; display:inline-block; float:left; }
+/*체크박스*/
+.inputCheck { display:inline-block; line-height:34px; }
+.inputCheck .check { margin-right:25px; display:inline-block; float:left; }
+.inputCheck .check:last-child { margin-right:0; }
+
+/*pagenation*/
+.page_num { display:inline-block; position:absolute; left:50%; transform:translateX(-50%);}
+.page_num li { background:#fff; margin:0 2px; box-sizing:border-box; cursor:pointer; display:inline-block; text-align:center; color:#fff; width:30px; height:30px; line-height:30px; font-size:13px; border:1px solid #ccc; float:left;border-radius:2px!important;transition:all .3s ease-in-out; }
+.page_num li:last-child { margin-right:0; }
+.page_num li.active { font-weight: bold; color: #fff !important; background: rgba(17, 43, 83, 1)/*#646464*/; border-color: #ccc;}
+.page_num li.active a { color:#fff !important; text-decoration:none;}
+.page_num li:hover { background:rgba(17, 43, 83, 1)/*#646464*/; border-color:#666; color:#fff !important;}
+.page_num li:hover a { color:#fff !important;text-decoration:none;}
+.page_num li.active:hover { color:#fff !important; background:rgba(29, 75, 144, 1)/*#646464*/; border-color:#666; }
+
+.page_num ul {display: inline-block; padding-left: 0; border-radius: 4px; }
+.page_num ul > li { display: inline-block; }
+.page_num li.skip { margin:2px 5px; }
+.page_num li.page_btn {  }
+

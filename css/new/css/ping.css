@@ -1,0 +1,54 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*popup****************************************************************************************************************************************************************/
+/*정렬기준 선택*/
+.popup_align_box { width:50%; float:left;}
+.popup_align_box::after{ clear:both; display:block; content:''; }
+.popup_align_box h4 { text-align:center; width:calc(100% - 50px); display:block; height:35px; line-height:35px; background:#a7c8dc; color:#fff; padding:0 5px;  border-radius:3px 3px 0 0; }
+.popup_align_box02 { width:50%; float:right; padding-left:13px;}
+.popup_align_box02::after{ clear:both; display:block; content:''; }
+.popup_align_box02 h4 { text-align:center; width:calc(100% - 37px); display:block; height:35px; line-height:35px; background:#a7c8dc; color:#fff; padding:0 5px;  border-radius:3px 3px 0 0; }
+
+
+.popup_align_box .left_align_list{ width:calc(100% - 50px); height:250px; float:left;  border:1px solid #a7c8dc; border-radius:0 0 3px 3px; overflow:hidden; overflow-y: auto; margin-right:5px;}
+.popup_align_box .left_align_list::after{ clear:both; display:block; content:''; }
+	.popup_align_box .left_align_list li { width:100%; text-align:left; padding:10px; border-bottom: 1px solid #dbe6ed; cursor: pointer;}
+	.popup_align_box .left_align_list li:hover { background:#efefef;}
+	.popup_align_box .left_align_list li:last-child { border-bottom:none; }
+
+.popup_align_box02 .right_align_list_title { width:calc(100% - 37px); border-top:1px solid #dff1fc}
+.popup_align_box02 .right_align_list_title li { float:left; width:50%; height:35px; line-height:35px; background:#a7c8dc; color:#fff; padding:0 5px; text-align:center;}
+.popup_align_box02 .right_align_list_title li:first-child {border-right:1px solid #dff1fc;}
+.popup_align_box02 .right_align_list_title::after{ clear:both; display:block; content:''; }
+
+.popup_align_box02 .right_align_list { width:calc(100% - 37px);  height:215px; float:left;  border:1px solid #a7c8dc; border-radius:0 0 3px 3px; overflow:hidden; overflow-y: auto; margin-right:5px;}
+.popup_align_box02 .right_align_list::after{ clear:both; display:block; content:''; }
+	.popup_align_box02 .right_align_list li  { width:100%; text-align:left; padding:10px; border-bottom: 1px solid #dbe6ed; cursor: pointer;}
+	.popup_align_box02 .right_align_list li:hover { background:#efefef;}
+	.popup_align_box02 .right_align_list li:last-child { border-bottom:none; }
+
+
+.align_btns { width:32px; float:left;}
+.align_btns::after{ clear:both; display:block; content:''; }
+.align_btns li { width:100%; height:32px; margin-bottom:1px;}
+	
+.popup_align_box02 .mmt { margin: -36px 0 0 0 !important;}
+
+
+
+/*style****************************************************************************************************************************************************************/
+
+/*board****************************************************************************************************************************************************************/
+/*write_list_box*/
+.write_list_box { width:100%; border:1px solid #d3d3d3; padding:10px 10px 0 10px;}
+.write_list_box h4 { width:100%;  text-align:center; padding: 5px 0; box-sizing: border-box; background: #f0f3f5; font-size: 13px;}
+.write_list_box dt { width:200px; float:left; padding:5px 10px; font-size:13px; line-height:32px; border-bottom: 1px solid #ededed;}
+.write_list_box dd { width:calc(100% - 200px); float:left; padding:5px 0; border-bottom: 1px solid #ededed;}
+.write_list_box dd:last-child { border-bottom:none; }
+.write_list_box dt:nth-last-child(2) { border-bottom:none; }
+.write_list_box::after{ clear:both; display:block; content:''; }
+
+/*common****************************************************************************************************************************************************************/
+
+

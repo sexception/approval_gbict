@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbCompanyinfo">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="tbCompanyinfoSerarchVO" type="egovframework.com.eplatform.gscc.service.TbCompanyinfoDefaultVO"/>
+	
+	<resultMap id="tbCompanyinfo" class="egovframework.com.eplatform.gscc.service.TbCompanyinfoVO">
+		<result property="companynm" column="COMPANYNM" columnIndex="1"/>
+		<result property="ceo" column="CEO" columnIndex="2"/>
+		<result property="startdate" column="STARTDATE" columnIndex="3"/>
+		<result property="firstTel" column="FIRST_TEL" columnIndex="4"/>
+		<result property="fax" column="FAX" columnIndex="5"/>
+		<result property="addr" column="ADDR" columnIndex="6"/>
+		<result property="homepage" column="HOMEPAGE" columnIndex="7"/>
+		<result property="business" column="BUSINESS" columnIndex="8"/>
+		<result property="cid" column="CID" columnIndex="9"/>
+	</resultMap>
+	
+	<insert id="tbCompanyinfoDAO.insertTbCompanyinfo_S">
+		<![CDATA[
+			INSERT INTO tb_companyinfo 
+				( COMPANYNM
+				  , CEO
+				  , STARTDATE
+				  , FIRST_TEL
+				  , FAX
+				  , ADDR
+				  , HOMEPAGE
+				  , BUSINESS
+				  , CID )
+			VALUES ( #companynm#
+				  , #ceo#
+				  , #startdate#
+				  , #firstTel#
+				  , #fax#
+				  , #addr#
+				  , #homepage#
+				  , #business# 
+				  , #cid# )
+		]]>
+	</insert>
+	
+	<update id="tbCompanyinfoDAO.updateTbCompanyinfo_S">
+		<![CDATA[
+			UPDATE tb_companyinfo
+			SET COMPANYNM=#companynm#
+				, CEO=#ceo#
+				, STARTDATE=#startdate#
+				, FIRST_TEL=#firstTel#
+				, FAX=#fax#
+				, ADDR=#addr#
+				, HOMEPAGE=#homepage#
+				, BUSINESS=#business#
+			WHERE
+				CID = #cid#	
+			]]>
+	</update>
+	
+	<delete id="tbCompanyinfoDAO.deleteTbCompanyinfo_S">
+		<![CDATA[
+			DELETE FROM tb_companyinfo 
+			WHERE
+				CID = #cid#
+			]]>
+	</delete>
+	
+	<select id="tbCompanyinfoDAO.selectTbCompanyinfo_S" resultMap="tbCompanyinfo">
+		<![CDATA[
+			SELECT
+				COMPANYNM
+				, CEO
+				, STARTDATE
+				, FIRST_TEL
+				, FAX
+				, ADDR
+				, HOMEPAGE
+				, BUSINESS
+				, CID
+			FROM tb_companyinfo
+			WHERE
+				COMPANYNM = #companynm#	
+				AND CEO = #ceo#
+				AND STARTDATE = #startdate#
+				AND CID = #cid#
+			]]>
+	</select>
+	
+	<select id="tbCompanyinfoDAO.selectTbCompanyinfoList_D" parameterClass="tbCompanyinfoSerarchVO" resultClass="egovMap">
+			SELECT
+								COMPANYNM
+								, CEO
+								, STARTDATE
+								, FIRST_TEL
+								, FAX
+								, ADDR
+								, HOMEPAGE
+								, BUSINESS
+								, CID
+					FROM tb_companyinfo
+			WHERE 1=1
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				COMPANYNM LIKE CONCAT('%',#searchKeyword#,'%') OR
+				CEO LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				COMPANYNM LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				CEO LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+			ORDER BY CID DESC
+			LIMIT #recordCountPerPage# OFFSET #firstIndex#
+
+	</select>	
+	<select id="tbCompanyinfoDAO.selectTbCompanyinfoListTotCnt_S" parameterClass="tbCompanyinfoSerarchVO" resultClass="int">
+			SELECT COUNT(*) totcnt
+			FROM tb_companyinfo
+			WHERE 1=1
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				COMPANYNM LIKE CONCAT('%',#searchKeyword#,'%') OR
+				CEO LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				COMPANYNM LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				CEO LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+	</select>
+
+	<select id="tbCompanyinfoDAO.selectTbCompanyinfoID" resultClass="java.lang.Long">
+ 		<![CDATA[
+			SELECT IFNULL(MAX(CID),0)+1 AS CID  FROM tb_companyinfo
+ 		]]>
+ 	</select>
+
+</sqlMap>

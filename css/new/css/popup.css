@@ -1,0 +1,100 @@
+@charset "UTF-8";
+/* CSS Document */
+
+.popup_wrap { width:100%; height:100%;  position:fixed; top:0; left:0; background:rgba(0,0,0,0.5); z-index:9999; -webkit-backdrop-filter: blur(2em); backdrop-filter: blur(2em); opacity:0; visibility:hidden; pointer-event:none; transition:.3s ease-in-out; }
+.popup { position:absolute; top:50%; left:50%; background:#fff;border-radius:15px; box-shadow:0 25px 40px -20px rgba(0,0,0,0.5); overflow:hidden; z-index:999999;  transition:.3s ease-in-out; }
+.popup_wrap.open .popup { -webkit-animation: appear 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards; animation: appear 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+.popup_wrap.open { opacity:1; visibility:visible; pointer-event:auto; transition:.3s ease-in-out;}
+.popup_wrap.close_this .popup { -webkit-animation: dissappear 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards; animation: dissappear 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+
+.popup.bggray { background: rgb(249,249,249);
+background: -moz-linear-gradient(180deg, rgba(249,249,249,1) 0%, rgba(249,249,249,1) 10%, rgba(255,255,255,1) 100%);
+background: -webkit-linear-gradient(180deg, rgba(249,249,249,1) 0%, rgba(249,249,249,1) 10%, rgba(255,255,255,1) 100%);
+background: linear-gradient(180deg, rgba(249,249,249,1) 0%, rgba(249,249,249,1) 10%, rgba(255,255,255,1) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#f9f9f9",endColorstr="#ffffff",GradientType=1);}
+
+.btn_closePopup { width:20px; height:20px; background:url(../img/btn_close.png) 50% 50% no-repeat; text-indent:-5000px; position:absolute; top:23px; right:25px; opacity:0.3;transition:all .3s ease-in-out; }
+.btn_closePopup:hover { opacity:1; }
+
+.btn_closePopup::after { width:40px;height:40px;box-sizing: border-box;content: '';display: block;position: absolute;top:-10px;left:-10px;pointer-events: none;border: 4px solid #ccc;border-radius:50%; opacity:0;}
+.btn_closePopup:hover::after { -webkit-animation-duration:1s;animation-duration:1s;-webkit-animation-name:border;animation-name:border;-webkit-animation-iteration-count: infinite; animation-iteration-count:infinite; }
+
+
+@-webkit-keyframes border {
+	0% { opacity:1; -webkit-transform:scale(1); transform:scale(1);}
+	80% { -webkit-transform:scale(1.6); transform:scale(1.6);}
+	100% { opacity:0; -webkit-transform:scale(1.6); transform:scale(1.6);}
+}
+
+@keyframes border {
+	0% { opacity:1; -webkit-transform:scale(1); transform:scale(1);}
+	80% { -webkit-transform:scale(1.6); transform:scale(1.6);}
+	100% { opacity:0; -webkit-transform:scale(1.6); transform:scale(1.6);}
+}
+
+.popup_title { width:100%; height:55px; }
+.popup_title strong { font-size:1.5em; font-weight:600; display:inline-block; margin:25px 0 0 25px; }
+
+.popup_content { padding:20px 20px 20px; width:100%; box-sizing:border-box; position:absolute; overflow:auto; }
+
+.popup_content.type01 { top:117px; height:calc(100% - 177px); }
+.popup_content.type02 { top:55px; height:calc(100% - 115px); }
+.bggray .popup_content .left_article, .bggray .popup_content .right_article {box-shadow:inset 2px 2px 5px #e4e7f0, inset -2px -2px 5px #fff;background:#fff;border-radius:5px; }
+.popup_content.type03 { top:123px; height:calc(100% - 183px); }
+
+.popup_content.type03.row1 { top:120px; height:calc(100% - 180px); }
+.popup_content.type03.row2 { top:159px; height:calc(100% - 219px); }
+.popup_content.type03.row3 { top:198px; height:calc(100% - 258px); }
+
+.popup_header { width:calc(100% - 30px); border:2px solid #c3d0d8; padding:3px 0; margin:15px 15px 0; border-radius:3px; background:#f0f3f5; }
+.popup_header td { padding:4px 5px; }
+.popup_header td:last-child { border-right:none; }
+
+.popup_header.row1 { height:50px; }
+.popup_header.row2 { height:89px; }
+.popup_header.row3 { height:128px; }
+
+.article_title { margin:10px 0 20px; font-size:1.5em; display:inline-block; font-weight:900; }
+
+.left_article { width:calc(50% - 5px); overflow-y:auto; height:100%; background:#fff; margin-right:10px; border:1px solid #ddd; float:left;border-radius:5px; padding:15px;}
+.right_article { width:calc(50% - 5px); overflow:auto; height:100%; background:#fff;border:1px solid #ddd; float:left; padding:15px;border-radius:5px; }
+
+.popup03 .left_article { width:250px; background:none !important; border:none; box-shadow:none !important; }
+.popup03 .right_article { width:calc(100% - 260px); }
+
+.popup_top_wrap { width:100%; padding:11px 20px 12px; box-sizing:border-box; border-bottom:1px solid #ddd;  }
+.popup_top_wrap .searchBox { margin:0; width:100%; border:1px solid #ddd; background:#fff; border-radius:3px; box-shadow:0 0 7px 0 rgba(0,0,0,0.2); }
+.popup_top_wrap .inputText { height:38px; }
+.popup_top_wrap .select-options { left:-1px; right:-1px; top:45px !important; }
+.popup_top_wrap .select-options:hover { border-color:#ccc; }
+.popup_top_wrap .select-options li { background:#fff; }
+.popup_top_wrap .select-options li:hover { background:#f1f1f1; }
+.popup_top_wrap .searchBox .btn_m { width:45px !important; padding:0 !important; }
+
+.popup_bottom_wrap { width:100%;  padding:12px 10px 0; box-sizing:border-box; position:absolute; bottom:0; height:60px; border-top:1px solid #ddd; }
+.popup_bottom_wrap button { height:35px; padding:0 30px; border-radius:50px !important; margin:0 1px; }
+.popup_bottom_wrap .btn_img { padding:0 20px 0 40px; background-position:15px 50%; }
+.popup .table_list { table-layout:fixed; }
+
+input#file-uploard-button { background:#333; }
+
+.popup_content .filebox .upload-name { height:32px; }
+.popup_content .filebox label { height:32px; line-height:32px; }
+
+@-webkit-keyframes appear { 
+from { opacity: 0; -webkit-transform: translate(-50%,-30%); transform: translate(-50%,-30%); }
+to { opacity: 1; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); }
+}
+
+@keyframes appear {
+from { opacity: 0; -webkit-transform: translate(-50%,-30%); transform: translate(-50%,-30%); }
+to { opacity: 1; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); }
+}
+@-webkit-keyframes dissappear {
+from { opacity: 1; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); }
+to { opacity: 0; -webkit-transform: translate(-50%,-30%); transform: translate(-50%,-30%); }
+}
+@keyframes dissappear {
+from { opacity: 1; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); }
+to { opacity: 0; -webkit-transform: translate(-50%,-30%); transform: translate(-50%,-30%); }
+}

@@ -1,0 +1,53 @@
+package egovframework.com.pohangTp.TbSdrs.service;
+
+import java.util.List;
+
+public interface TbSdrsBudgetService {
+
+	
+	 /**
+     * @Method Name : insertTbSdrsBudget_S
+     * @작성자 : "JeonHanSeok"
+     * @작성일 : 2016. 8. 9.
+     * @변경이력 : 
+     * @Method 설명 : 연구성과관리의 과제상세정보 - 예산정보 등록
+     * @param vo
+     * @return
+     * @throws Exception
+     */
+   public String insertTbSdrsBudget_S(TbSdrsBudgetVO vo) throws Exception;
+
+   /**
+	  * @Method Name : selectTbSdrsBudget_S
+	  * @작성자 : "JeonHanSeok"
+	  * @작성일 : 2016. 8. 9.
+	  * @변경이력 : 
+	  * @Method 설명 : 연구성과관리의 과제상세정보 - 예산정보 조회
+	  * @param vo
+	  * @return
+ * @throws Exception 
+	  */
+	public List<?> selectTbSdrsBudget_S(TbSdrsBudgetVO vo) throws Exception;
+	
+   
+	/**
+	  * @Method Name : modifyTbSdrsBudget_S
+	  * @작성자 : "JeonHanSeok"
+	  * @작성일 : 2016. 8. 9.
+	  * @변경이력 : 
+	  * @Method 설명 : 연구성과관리의 과제상세정보 - 예산정보 수정
+	  * @param vo
+	  */
+	public void modifyTbSdrsBudget_S(TbSdrsBudgetVO vo) throws Exception;
+
+	/**
+	  * @Method Name : deleteTbSdrsBudget_S
+	  * @작성자 : "JeonHanSeok"
+	  * @작성일 : 2016. 8. 9.
+	  * @변경이력 : 
+	  * @Method 설명 : 연구성과관리의 과제상세정보 - 예산정보 삭제
+	  * @param vo
+	  */
+	public void deleteTbSdrsBudget_S(TbSdrsBudgetVO vo) throws Exception ;
+
+}

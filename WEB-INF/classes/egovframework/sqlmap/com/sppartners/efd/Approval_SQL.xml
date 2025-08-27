@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Approval">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="FileVO" type="egovframework.com.cmm.service.FileVO"/>
+	<typeAlias  alias="CnsulVO" type="egovframework.com.sppartners.efd.service.CnsulVO"/>
+	<typeAlias  alias="Cnsul" type="egovframework.com.sppartners.efd.service.Cnsul"/>
+	<typeAlias  alias="SanctnVO" type="egovframework.com.sppartners.efd.service.SanctnVO"/>
+	<typeAlias  alias="Sanctn" type="egovframework.com.sppartners.efd.service.Sanctn"/>
+	<typeAlias  alias="SanctnerLn" type="egovframework.com.sppartners.efd.service.SanctnerLn"/>
+	<typeAlias  alias="SanctnerLnVO" type="egovframework.com.sppartners.efd.service.SanctnerLnVO"/>
+	<typeAlias  alias="SanctnHist" type="egovframework.com.sppartners.efd.service.SanctnHist"/>
+	<typeAlias  alias="SanctnHistVO" type="egovframework.com.sppartners.efd.service.SanctnHistVO"/>
+	<typeAlias  alias="SanctnAgent" type="egovframework.com.sppartners.efd.service.SanctnAgent"/>
+	
+	<resultMap id="mapCnsul" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="docFormId" column="DOC_FORM_ID"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="transusrId" column="TRANSUSR_ID"/>
+		<result property="transDt" column="TRANS_DT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="docFormVO.tableName" column="TABLE_NAME"/>
+		<result property="docFormVO.formSj" column="FORM_SJ"/>
+		<result property="docFormVO.formTy" column="FORM_TY"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+		<result property="sanctnHist.sanctnHistId" column="SANCTN_HIST_ID" />
+		<result property="sanctnHist.sanctnOrdr" column="SANCTN_ORDR" />
+		<result property="sanctnHist.histOrdr" column="HIST_ORDR" />
+		<result property="sanctnHist.sanctnerId" column="SANCTNER_ID" />
+		<result property="sanctnHist.sanctnTy" column="SANCTN_TY" />
+		<result property="sanctnHist.sanctnTyNm" column="SANCTN_TY_NM" />
+		
+		<result property="historyList" column="{cnsulId=CNSUL_ID}" select="ApprovalDAO.selectApprovalHistory"/>
+	</resultMap>
+	
+	
+	<!-- 결재대기문서 목록 (결재, 협조, 참조는 아님) -->
+	<select id="ApprovalDAO.selectWaitingList" parameterClass="CnsulVO" resultMap="mapCnsul">
+		<![CDATA[
+		/* 결재대기문서 목록 (결재, 협조, 참조는 아님) */
+			SELECT	E.CNSUL_ID
+					, E.SANCTN_ID
+					, E.ATCH_FILE_ID
+					, E.CNSUL_SJ
+					, E.APPLCNT_ID
+					, E.REQST_DT
+					, E.CNSUL_STTUS
+					, E.DOC_FORM_ID
+					, E.KNWLDG_CNRS_AT
+					, E.TRANSUSR_ID
+					, E.TRANS_DT
+					, E.DOC_NO
+					, B.TABLE_NAME
+					, B.FORM_SJ
+					, B.FORM_TY
+					, D.ORGNZT_NM
+					, D.USER_NM
+					, A.SANCTN_HIST_ID
+					, A.SANCTN_ORDR
+					, A.HIST_ORDR
+					, A.SANCTNER_ID
+					, A.SANCTN_TY
+			        , C.CODE_NM AS SANCTN_TY_NM
+			FROM	SP_TNSANCTNHIST A
+					, SP_TNDOCFORM B
+			        , COMTCCMMNDETAILCODE C
+					, COMVNUSERMASTER D
+					, SP_TNCNSUL E
+			WHERE	A.SANCTN_ORDR > 0
+			AND		E.CNSUL_STTUS = '02'
+			AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = E.CNSUL_ID)
+			AND		A.CONFM_TY IS NULL
+			AND		A.SANCTN_TY NOT IN ('CC', 'RCVER')
+			AND		SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) = (
+																SELECT	MIN(SUBSTRING_INDEX(Z.SANCTN_ORDR, '_', -1))
+																FROM	SP_TNSANCTNHIST	Z
+																		, COMVNUSERMASTER Y
+																WHERE	Z.CNSUL_ID = E.CNSUL_ID
+																AND		Z.SANCTN_ORDR > 0
+																AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+																AND		Z.CONFM_TY IS NULL
+																AND		Z.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+																AND		Y.USER_NM <> ('공석')
+																AND 	Z.SANCTNER_ID = Y.ESNTL_ID
+															)
+			AND		A.SANCTNER_ID IN (
+										SELECT	SELF_ID
+										FROM	SP_TNSANCTNAGENT
+										WHERE	AGENT_ID = #loginVO.uniqId#
+										AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+										UNION
+										SELECT	#loginVO.uniqId#
+										UNION
+										SELECT	CTS_ESNTL_ID
+										FROM	SP_TNCTS
+										WHERE	ESNTL_ID IN (
+																SELECT	SELF_ID
+																FROM	SP_TNSANCTNAGENT
+																WHERE	AGENT_ID = #loginVO.uniqId#
+																AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+																UNION
+																SELECT	#loginVO.uniqId#
+															)
+									)
+			AND		A.CNSUL_ID = E.CNSUL_ID
+			AND		E.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		E.APPLCNT_ID = D.ESNTL_ID
+			AND		A.SANCTN_TY = C.CODE
+			AND		C.CODE_ID = 'COM104'
+		]]>
+
+			<isNotEmpty prepend="AND" property="docFormId">
+				E.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	
+					( binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )	
+				]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+		<![CDATA[
+			ORDER BY E.REQST_DT DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+	
+	<select id="ApprovalDAO.selectWaitingTotCnt" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(A.SANCTN_HIST_ID)
+			FROM	SP_TNSANCTNHIST A
+					, COMVNUSERMASTER D
+					, SP_TNCNSUL E
+			WHERE	A.SANCTN_ORDR > 0
+			AND		E.CNSUL_STTUS = '02'
+			AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = E.CNSUL_ID)
+			AND		A.CONFM_TY IS NULL
+			AND		A.SANCTN_TY NOT IN ('CC', 'RCVER')
+			AND		SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) = (
+																SELECT	MIN(SUBSTRING_INDEX(Z.SANCTN_ORDR, '_', -1))
+																FROM	SP_TNSANCTNHIST	Z
+																		, COMVNUSERMASTER Y
+																WHERE	Z.CNSUL_ID = E.CNSUL_ID
+																AND		Z.SANCTN_ORDR > 0
+																AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+																AND		Z.CONFM_TY IS NULL
+																AND		Z.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+																AND		Y.USER_NM <> ('공석')
+																AND 	Z.SANCTNER_ID = Y.ESNTL_ID
+															)
+			AND		A.SANCTNER_ID IN (
+										SELECT	SELF_ID
+										FROM	SP_TNSANCTNAGENT
+										WHERE	AGENT_ID = #loginVO.uniqId#
+										AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+										UNION
+										SELECT	#loginVO.uniqId#
+										UNION
+										SELECT	CTS_ESNTL_ID
+										FROM	SP_TNCTS
+										WHERE	ESNTL_ID IN (
+																SELECT	SELF_ID
+																FROM	SP_TNSANCTNAGENT
+																WHERE	AGENT_ID = #loginVO.uniqId#
+																AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+																UNION
+																SELECT	#loginVO.uniqId#
+															)
+									)
+			AND		A.CNSUL_ID = E.CNSUL_ID
+			AND		E.APPLCNT_ID = D.ESNTL_ID
+		]]>
+		
+			<isNotEmpty prepend="AND" property="docFormId">
+				E.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	
+					( binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )	
+				]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+	
+	<!-- 진행문서 목록 (결재한 사람만 보임, 참조자도 보임)-->
+	<select id="ApprovalDAO.selectProceedingList" parameterClass="CnsulVO" resultMap="mapCnsul">
+		<![CDATA[
+		/* 결재문서 (결재한 사람, 참조자) */
+			SELECT	CNSUL_ID
+					, SANCTN_ID
+			        , A.ATCH_FILE_ID
+			        , CNSUL_SJ
+			        , APPLCNT_ID
+			        , REQST_DT
+			        , CNSUL_STTUS
+			        , A.DOC_FORM_ID
+			        , KNWLDG_CNRS_AT
+			        , TRANSUSR_ID
+			        , TRANS_DT
+			        , DOC_NO
+			        , B.TABLE_NAME
+			        , B.FORM_SJ
+			        , B.FORM_TY
+			        , C.ORGNZT_NM
+   			        , C.USER_NM
+   			        , '' AS SANCTN_HIST_ID
+			        , '' AS SANCTN_ORDR
+			        , '' AS HIST_ORDR
+			        , '' AS SANCTNER_ID
+			        , '' AS SANCTN_TY
+			        , '' AS SANCTN_TY_NM
+			FROM	SP_TNCNSUL A
+					, SP_TNDOCFORM B
+			        , COMVNUSERMASTER C
+			WHERE	(
+						SELECT	COUNT(SANCTN_HIST_ID)
+						FROM	SP_TNSANCTNHIST Z
+						WHERE	A.CNSUL_ID = Z.CNSUL_ID
+						AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+						AND		(
+									Z.AGENT_ID IN (	
+												SELECT	CTS_ESNTL_ID
+												FROM	SP_TNCTS
+												WHERE	ESNTL_ID = #applcntId#
+												UNION
+												SELECT	#applcntId#
+					                    	) 
+		]]>
+			                <isNotEqual property="cnsulSttus" compareValue="04">
+								<isNotEqual prepend="OR" property="cnsulSttus" compareValue="03">
+						        	(	
+						        		Z.SANCTNER_ID IN (
+					        							SELECT	CTS_ESNTL_ID
+														FROM	SP_TNCTS
+														WHERE	ESNTL_ID = #applcntId#
+														UNION
+														SELECT	#applcntId#
+					        						)
+						        		AND Z.SANCTN_TY  IN ('CC','SANCTNER')
+						        	)
+								</isNotEqual>
+							</isNotEqual>
+		<![CDATA[			        	
+								)
+					)
+			AND		A.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		A.APPLCNT_ID = C.ESNTL_ID
+		]]>
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="04">
+				A.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+			
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="03">
+				A.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+			
+			<isNotEqual property="cnsulSttus" compareValue="04">
+				<isNotEqual property="cnsulSttus" compareValue="03">
+					<isNotEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						A.CNSUL_STTUS IN ('02', '05', '06')
+					</isNotEqual>
+					<isEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						A.CNSUL_STTUS = #cnsulSttus#
+					</isEqual>
+				</isNotEqual>
+			</isNotEqual>
+		
+			<isNotEmpty prepend="AND" property="docFormId">
+				A.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	
+					( binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )	
+				]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+		<![CDATA[
+			ORDER BY A.REQST_DT DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+	
+	<select id="ApprovalDAO.selectProceedingTotCnt" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(A.CNSUL_ID)
+			FROM	SP_TNCNSUL A
+					, COMVNUSERMASTER D
+			WHERE	(
+						SELECT	COUNT(SANCTN_HIST_ID)
+						FROM	SP_TNSANCTNHIST Z
+						WHERE	A.CNSUL_ID = Z.CNSUL_ID
+						AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+						AND		(
+									Z.AGENT_ID IN (	
+												SELECT	CTS_ESNTL_ID
+												FROM	SP_TNCTS
+												WHERE	ESNTL_ID = #applcntId#
+												UNION
+												SELECT	#applcntId#
+						                    )
+		]]>
+				           <isNotEqual property="cnsulSttus" compareValue="04">
+								<isNotEqual prepend="OR" property="cnsulSttus" compareValue="03">
+						        	(	
+						        		Z.SANCTNER_ID IN (
+					        							SELECT	CTS_ESNTL_ID
+														FROM	SP_TNCTS
+														WHERE	ESNTL_ID = #applcntId#
+														UNION
+														SELECT	#applcntId#
+					        						)
+						        		AND Z.SANCTN_TY = 'CC'
+						        	)
+								</isNotEqual>
+							</isNotEqual>
+		<![CDATA[
+								)
+					)
+			AND		A.APPLCNT_ID = D.ESNTL_ID
+		]]>
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="04">
+				A.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+			
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="03">
+				A.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+			
+			<isNotEqual property="cnsulSttus" compareValue="04">
+				<isNotEqual property="cnsulSttus" compareValue="03">
+					<isNotEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						A.CNSUL_STTUS IN ('02', '05', '06')
+					</isNotEqual>
+					<isEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						A.CNSUL_STTUS = #cnsulSttus#
+					</isEqual>
+				</isNotEqual>
+			</isNotEqual>
+			
+			<isNotEmpty prepend="AND" property="docFormId">
+				A.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+		
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	
+					( binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )	
+				]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+	
+	<select id="ApprovalDAO.selectApprovalHistory" parameterClass="CnsulVO" resultClass="HashMap">
+		<![CDATA[
+			SELECT	IF(A.SANCTN_ORDR = '0', '기안자', (
+						SELECT	B.CODE_NM
+			            FROM	COMTCCMMNDETAILCODE B
+						WHERE	B.CODE_ID = 'COM104'
+						AND		B.CODE = A.SANCTN_TY
+			        )) AS SANCTN_TY_NM
+			        , IF(A.SANCTN_ORDR = '0', 
+						(
+							SELECT	B.USER_NM
+							FROM	COMVNUSERMASTER B
+							WHERE	Z.APPLCNT_ID = B.ESNTL_ID
+						), (
+							SELECT	B.USER_NM
+							FROM	COMVNUSERMASTER B
+							WHERE	A.SANCTNER_ID = B.ESNTL_ID
+						)) AS USER_NM
+			        , IF(A.SANCTN_ORDR = '0',
+						(
+							SELECT	ORGNZT_NM
+							FROM	COMVNUSERMASTER B
+							WHERE	Z.APPLCNT_ID = B.ESNTL_ID
+						), (
+							SELECT	ORGNZT_NM
+							FROM	COMVNUSERMASTER B
+							WHERE	A.SANCTNER_ID = B.ESNTL_ID
+						)) AS ORGNZT_NM
+			        , (
+						SELECT	B.USER_NM
+			            FROM	COMVNUSERMASTER B
+			            WHERE	A.AGENT_ID = B.ESNTL_ID
+			        ) AS AGENT_USER_NM
+			        , (
+						SELECT	ORGNZT_NM
+			            FROM	COMVNUSERMASTER B
+						WHERE	A.AGENT_ID = B.ESNTL_ID
+			        ) AS AGENT_ORGNZT_NM
+					, A.RETURN_RESN
+			        , IF(A.SANCTN_ORDR = '0', '기안', (
+						SELECT	CODE_NM
+						FROM	COMTCCMMNDETAILCODE B
+			            WHERE	B.CODE_ID = 'COM103'
+			            AND		A.CONFM_TY = B.CODE
+			        )) AS CONFM_TY_NM 
+			        , A.SANCTN_DT
+			        , A.HWP_FILE_ID
+					, A.HWP_FILE_SN
+					, (
+						SELECT	ORIGNL_FILE_NM
+			            FROM	TB_POTALFILEDETAIL B
+			            WHERE	A.HWP_FILE_ID = B.ATCH_FILE_ID
+			            AND		A.HWP_FILE_SN = B.FILE_SN
+			        ) AS HWP_FILE_NM
+			        , A.SANCTN_HIST_ID
+			        , A.SANCTNER_ID
+        			, A.SANCTN_ORDR
+        			, A.CNSUL_ID
+        			, (
+						SELECT IF(COUNT(*) = 0, 'FALSE', 'TRUE') 
+						FROM	SP_TNSANCTNHIST B 
+						WHERE	B.SANCTN_HIST_ID = A.SANCTN_HIST_ID
+						AND		B.CONFM_TY IS NULL
+						AND		B.SANCTN_TY NOT IN ('CC', 'RCVER')
+			            AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = B.CNSUL_ID)
+						AND     SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) = (
+																				SELECT	MIN(SUBSTRING_INDEX(Z.SANCTN_ORDR, '_', -1))
+																				FROM	SP_TNSANCTNHIST	Z
+																				WHERE	Z.CNSUL_ID = B.CNSUL_ID
+																				AND		Z.SANCTN_ORDR > 0
+																				AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+																				AND		Z.CONFM_TY IS NULL
+																				AND		Z.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+																			)
+			        ) AS ISPOST
+			FROM	SP_TNSANCTNHIST A
+					, SP_TNCNSUL Z
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.CNSUL_ID = Z.CNSUL_ID
+			ORDER BY HIST_ORDR ASC
+					, IF(A.SANCTN_TY = 'CC', 1, IF(A.SANCTN_TY = 'RCVER', 2, 3)) DESC
+					, SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) ASC
+	        		, IF(A.CONFM_TY IS NULL, 2, 1) ASC
+	        		, A.SANCTN_DT ASC
+	        		, SUBSTRING_INDEX(A.SANCTN_ORDR, '_', 1) ASC
+	        		/*, IF(A.SANCTN_TY = 'SANCTNER', 1, IF(A.SANCTN_TY = 'SPPRTR', 2, IF(A.SANCTN_TY = 'CC', 3, 4))) ASC*/
+		]]>
+	</select>
+</sqlMap>

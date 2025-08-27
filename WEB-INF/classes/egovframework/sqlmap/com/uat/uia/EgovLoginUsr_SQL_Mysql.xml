@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!--
+	수정일                 수정자                          수정내용
+  =========     =======    =================================================
+  2011.8.26   	서준식     	 	SSO 로그인을 위한 쿼리 추가
+  2011.09.27    서준식              컬럼 변경 SUB_DN 을  CRTFC_DN_VALUE 로 변경
+  2011.09.28    서준식              컬럼 변경 entrprsmber_id 을  ENTRPRS_MBER_ID 로 변경
+-->
+<sqlMap namespace="LoginUsr">
+
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="loginVO" type="egovframework.com.cmm.LoginVO"/>
+
+	<!-- 로그인 처리를 위한 resultMap -->
+	<resultMap id="login" class="egovframework.com.cmm.LoginVO">
+		<result property="id" column="id" columnIndex="1"/>
+		<result property="name" column="name" columnIndex="2"/>
+		<result property="ihidNum" column="ihidNum" columnIndex="3"/>
+		<result property="email" column="email" columnIndex="4"/>
+		<result property="password" column="password" columnIndex="5"/>
+		<result property="userSe" column="userSe" columnIndex="6"/>
+		<result property="orgnztId" column="orgnztId" columnIndex="7"/>
+		<result property="orgnztNm" column="orgnztNm" columnIndex="8"/>
+		<result property="uniqId" column="uniqId" columnIndex="9"/>
+		<result property="areaNo" column="area_no" columnIndex="10"/>
+		<result property="middleTelNo" column="middle_telno" columnIndex="11"/>
+		<result property="endTelNo" column="end_telno" columnIndex="12"/>
+		<result property="rspofcId" column="rspofcId" columnIndex="13"/>
+		<result property="rspofcNm" column="rspofcNm" columnIndex="14"/>
+		<result property="ofcpsId" column="ofcpsId" columnIndex="15"/>
+		<result property="ofcpsNm" column="ofcpsNm" columnIndex="16"/>
+		<result property="offcsId" column="offcsId" columnIndex="17"/>
+		<result property="offmTelno" column="offmTelno" columnIndex="18"/>
+		<result property="adbCtsList" column="{esntlId=uniqId}" select="addressBookDAO.selectAdbCtsList"/>
+		<result property="author" column="author"/>
+		<result property="userTp" column="userTp"/>
+		<result property="useAt" column="useAt"/>
+		<result property="systemMail" column="system_mail"/>
+		<result property="fileId" column="file_id"/>
+		<result property="passwordCnsr" column="passwordCnsr"/>
+		<result property="fxnum" column="fxnum"/>
+		<result property="cubeId" />
+		<result property="houseAdres" column="house_adres" />
+		<result property="brthdy" column="brthdy" />
+	</resultMap>
+
+	<!-- 아이디 찾기를 위한 resultMap -->
+	<resultMap id="id" class="egovframework.com.cmm.LoginVO">
+		<result property="id" column="id" columnIndex="1"/>
+	</resultMap>
+
+	<!-- 비밀번호 처리를 위한 resultMap -->
+	<resultMap id="password" class="egovframework.com.cmm.LoginVO">
+		<result property="password" column="password" columnIndex="1"/>
+	</resultMap>
+
+	<!-- 아이디 찾기를 위한 resultMap -->
+	<resultMap id="uniqId" class="egovframework.com.cmm.LoginVO">
+		<result property="uniqId" column="ESNTL_ID" columnIndex="1"/>
+		<result property="id" column="EMPLYR_ID" columnIndex="2"/>
+	</resultMap>
+
+		<!-- cube resultMap -->
+	<resultMap id="cube" class="egovframework.com.cmm.LoginVO">
+		<result property="id" column="id" columnIndex="1"/>
+		<result property="cubeId" columnIndex="2"/>
+	</resultMap>
+
+
+
+	<!-- SSO용 ESNTL_ID를 이용한 로그인(2011.8.26) -->
+
+	<select id="loginDAO.ssoLoginByEsntlId" resultMap="login">
+		<!-- 일반회원 -->
+		<isEqual property="userSe" compareValue="GNR">
+			<![CDATA[
+			SELECT mber_id AS id
+			     , mber_nm AS name
+			     , ihidNum AS ihidNum
+			     , password AS password
+			     , mber_email_adres AS email
+			     , 'GNR' AS userSe
+			     , '-' AS orgnztId
+			     , '' AS orgnztNm
+			     , esntl_id AS uniqId
+			     , '' AS area_no
+			     , '' AS middle_telno
+			     , '' AS end_telno
+			     , '' AS rspofcId
+			     , '' AS rspofcNm
+			     , '' AS ofcpsId
+			     , '' AS ofcpsNm
+			     , '' AS offcsId
+			     , '' AS offmTelno
+			     , '' AS author
+			     , '' AS userTp
+			     , '' as useAt
+			     , '' AS SYSTEM_MAIL
+			     , '' AS file_id
+			     , '' AS passwordCnsr
+			     , '' AS fxnum
+			     , '' AS cubeId
+			  FROM COMTNGNRLMBER
+			 WHERE ESNTL_ID = #uniqId#
+			   AND mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 기업회원 -->
+		<isEqual property="userSe" compareValue="ENT">
+			<![CDATA[
+			SELECT ENTRPRS_MBER_ID AS id
+			     , cmpny_nm AS name
+			     , entrprs_mber_password AS password
+			     , bizrno AS ihidNum
+			     , applcnt_email_adres AS email
+			     , 'ENT' AS userSe
+			     , '-' AS orgnztId
+			     , '' AS orgnztNm
+			     , esntl_id AS uniqId
+			     , '' AS area_no
+			     , '' AS middle_telno
+			     , '' AS end_telno
+			     , '' AS rspofcId
+			     , '' AS rspofcNm
+			     , '' AS ofcpsId
+			     , '' AS ofcpsNm
+			     , '' AS offcsId
+			     , '' AS offmTelno
+			     , '' AS author
+			     , USER_TP AS userTp
+			     , USE_AT as useAt
+			     , '' AS SYSTEM_MAIL
+			     , '' AS file_id
+			     , '' AS passwordCnsr
+			     , '' AS fxnum
+			     , '' AS cubeId
+			  FROM COMTNENTRPRSMBER
+			 WHERE ESNTL_ID = #uniqId#
+			   AND entrprs_mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 업무사용자 -->
+		<isEqual property="userSe" compareValue="USR">
+			<![CDATA[
+			SELECT emplyr_id AS id
+			     , user_nm AS name
+			     , password AS password
+			     , ihidnum AS ihidNum
+			     , email_adres AS email
+			     , 'USR' AS userSe
+			     , orgnzt_id AS orgnztId
+			     , (select orgnzt_nm from comtnorgnztinfo where orgnzt_id = COMTNEMPLYRINFO.orgnzt_id) AS orgnztNm
+			     , esntl_id AS uniqId
+			     , AREA_NO
+			     , HOUSE_MIDDLE_TELNO AS middle_telno
+			     , HOUSE_END_TELNO AS end_telno
+			     , RSPOFC_ID AS rspofcId
+			     , (select code_nm from comtccmmndetailcode where code = COMTNEMPLYRINFO.rspofc_id and code_id = 'RSPOFC') AS rspofcNm
+			     , OFCPS_ID AS ofcpsId
+			     , (select code_nm from comtccmmndetailcode where code = COMTNEMPLYRINFO.ofcps_id and code_id = 'OFCPS') AS ofcpsNm
+			     , OFFCS_ID AS offcsId
+			     , OFFM_TELNO AS offmTelno
+			     , AUTHOR
+			     , '' AS userTp
+			     , '' as useAt
+			     , SYSTEM_MAIL
+			     , FILE_ID
+			     , FXNUM
+			     , CUBE_ID as cubeId
+			  FROM COMTNEMPLYRINFO
+			 WHERE ESNTL_ID = #uniqId#
+			   AND emplyr_sttus_code = 'P'
+			]]>
+		</isEqual>
+	</select>
+
+
+	<!-- 일반 로그인 -->
+	<select id="loginDAO.actionLogin" resultMap="login">
+		<!-- 일반회원 -->
+		<isEqual property="userSe" compareValue="GNR">
+			<![CDATA[
+			SELECT mber_id AS id
+			     , mber_nm AS name
+			     , ihidNum AS ihidNum
+			     , password AS password
+			     , mber_email_adres AS email
+			     , 'GNR' AS userSe
+			     , '-' AS orgnztId
+			     , '' AS orgnztNm
+			     , esntl_id AS uniqId
+			     , '' AS AREA_NO
+			     , '' AS middle_telno
+			     , '' AS end_telno
+			     , '' AS rspofcId
+			     , '' AS rspofcNm
+			     , '' AS ofcpsId
+			     , '' AS ofcpsNm
+			     , '' AS offcsId
+			     , '' AS offmTelno
+			     , '' AS author
+			     , '' AS userTp
+			     , '' as useAt
+			     , '' AS SYSTEM_MAIL
+			     , '' AS file_id
+			     , '' AS passwordCnsr
+			     , '' AS fxnum
+			     , '' AS cubeId
+			  FROM COMTNGNRLMBER
+			 WHERE mber_id = #id#
+			   AND password = #password#
+			   AND mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 기업회원 -->
+		<isEqual property="userSe" compareValue="ENT">
+			<![CDATA[
+			SELECT ENTRPRS_MBER_ID AS id
+			     , cmpny_nm AS name
+			     , entrprs_mber_password AS password
+			     , bizrno AS ihidNum
+			     , applcnt_email_adres AS email
+			     , 'ENT' AS userSe
+			     , '-' AS orgnztId
+			     , '' AS orgnztNm
+			     , esntl_id AS uniqId
+			     , '' AS AREA_NO
+			     , '' AS middle_telno
+			     , '' AS end_telno
+			     , '' AS rspofcId
+			     , '' AS rspofcNm
+			     , '' AS ofcpsId
+			     , '' AS ofcpsNm
+			     , '' AS offcsId
+			     , '' AS offmTelno
+			     , '' AS author
+			     , USER_TP AS userTp
+			     , USE_AT as useAt
+			     , '' AS SYSTEM_MAIL
+			     , '' AS file_id
+			     , '' AS passwordCnsr
+			     , '' AS fxnum
+			     , '' AS cubeId
+			  FROM COMTNENTRPRSMBER
+			 WHERE ENTRPRS_MBER_ID = #id#
+			   AND entrprs_mber_password = #password#
+			   AND entrprs_mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 업무사용자 -->
+		<isEqual property="userSe" compareValue="USR">
+			<![CDATA[
+			SELECT emplyr_id AS id
+			     , user_nm AS name
+			     , password AS password
+			     , ihidnum AS ihidNum
+			     , email_adres AS email
+			     , 'USR' AS userSe
+			     , orgnzt_id AS orgnztId
+			     , (select orgnzt_nm from comtnorgnztinfo where orgnzt_id = COMTNEMPLYRINFO.orgnzt_id) AS orgnztNm
+			     , esntl_id AS uniqId
+			     , AREA_NO
+			     , HOUSE_MIDDLE_TELNO AS middle_telno
+			     , HOUSE_END_TELNO AS end_telno
+			     , RSPOFC_ID AS rspofcId
+			     , (select code_nm from comtccmmndetailcode where code = COMTNEMPLYRINFO.rspofc_id and code_id = 'RSPOFC') AS rspofcNm
+			     , OFCPS_ID AS ofcpsId
+			     , (select code_nm from comtccmmndetailcode where code = COMTNEMPLYRINFO.ofcps_id and code_id = 'OFCPS') AS ofcpsNm
+			     , OFFCS_ID AS offcsId
+			     , OFFM_TELNO AS offmTelno
+			     , AUTHOR
+			     , '' AS userTp
+			     , '' as useAt
+			     , SYSTEM_MAIL
+			     , FILE_ID
+			     , PASSWORD_CNSR AS passwordCnsr
+			     , FXNUM
+			     , CUBE_ID as cubeId
+			     , HOUSE_ADRES as house_adres
+			     , BRTHDY as brthdy
+			  FROM COMTNEMPLYRINFO
+			 WHERE emplyr_id = #id#
+			   AND password = #password#
+			   AND emplyr_sttus_code = 'P'
+			]]>
+
+		<!--
+			SELECT emplyr_id AS id
+			     , user_nm AS name
+			     , password AS password
+			     , ihidnum AS ihidNum
+			     , email_adres AS email
+			     , 'USR' AS userSe
+			     , orgnzt_id AS orgnztId
+			     , esntl_id AS uniqId
+			  FROM COMTNEMPLYRINFO
+			 WHERE emplyr_id = #id#
+			   AND password = #password#
+			   AND emplyr_sttus_code = 'P'
+		-->
+		</isEqual>
+	</select>
+
+	<!-- 인증서 로그인 -->
+	<select id="loginDAO.actionCrtfctLogin" resultMap="login">
+		<![CDATA[
+		SELECT emplyr_id AS id
+		     , user_nm AS name
+		     , password AS password
+		     , ihidnum AS ihidNum
+		     , email_adres AS email
+		     , 'USR' AS userSe
+		     , orgnzt_id AS orgnztId
+		     , esntl_id AS uniqId
+		  FROM COMTNEMPLYRINFO
+		 WHERE CRTFC_DN_VALUE = #dn#
+		]]>
+	</select>
+
+	<!-- 사용자 ID조회 -->
+	<select id="loginDAO.searchESNTL_ID" parameterClass="loginVO"  resultMap="uniqId">
+	<![CDATA[
+		SELECT
+			ESNTL_ID , EMPLYR_ID
+		FROM
+			COMTNEMPLYRINFO
+		WHERE USER_NM = #name#
+		AND MBTLNUM = #endTelNo#
+		AND EMAIL_ADRES = #email#
+		ORDER BY ENCPN DESC, SBSCRB_DE ASC LIMIT 1
+	]]>
+	</select>
+
+	<!-- 아이디 찾기 -->
+	<select id="loginDAO.searchId" resultMap="id">
+		<!-- 일반회원 -->
+		<isEqual property="userSe" compareValue="GNR">
+			<![CDATA[
+			SELECT mber_id AS id
+			  FROM COMTNGNRLMBER
+			 WHERE mber_nm = #name#
+			   AND mber_email_adres = #email#
+			   AND mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 기업회원 -->
+		<isEqual property="userSe" compareValue="ENT">
+			<![CDATA[
+			SELECT ENTRPRS_MBER_ID AS id
+			  FROM COMTNENTRPRSMBER
+			 WHERE cmpny_nm = #name#
+			   AND applcnt_email_adres = #email#
+			   AND entrprs_mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 업무사용자 -->
+		<isEqual property="userSe" compareValue="USR">
+			<![CDATA[
+			SELECT emplyr_id AS id
+			  FROM COMTNEMPLYRINFO
+			 WHERE user_nm = #name#
+			   AND email_adres = #email#
+			   AND emplyr_sttus_code = 'P'
+			]]>
+		</isEqual>
+	</select>
+
+	<!-- 비밀번호 찾기 -->
+	<select id="loginDAO.searchPassword" resultMap="password">
+		<!-- 일반회원 -->
+		<isEqual property="userSe" compareValue="GNR">
+			<![CDATA[
+			SELECT password AS password
+			  FROM COMTNGNRLMBER
+			 WHERE mber_id = #id#
+			   AND mber_nm = #name#
+			   AND mber_email_adres = #email#
+			   AND password_hint = #passwordHint#
+			   AND password_cnsr = #passwordCnsr#
+			   AND mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 기업회원 -->
+		<isEqual property="userSe" compareValue="ENT">
+			<![CDATA[
+			SELECT entrprs_mber_password AS password
+			  FROM COMTNENTRPRSMBER
+			 WHERE ENTRPRS_MBER_ID = #id#
+			   AND cmpny_nm = #name#
+			   AND applcnt_email_adres = #email#
+			   AND entrprs_mber_password_hint = #passwordHint#
+			   AND entrprs_mber_password_cnsr = #passwordCnsr#
+			   AND entrprs_mber_sttus = 'P'
+			]]>
+		</isEqual>
+		<!-- 업무사용자 -->
+		<isEqual property="userSe" compareValue="USR">
+			<![CDATA[
+			SELECT password AS password
+			  FROM COMTNEMPLYRINFO
+			 WHERE emplyr_id = #id#
+			   AND user_nm = #name#
+			   AND email_adres = #email#
+			   AND password_hint = #passwordHint#
+			   AND password_cnsr = #passwordCnsr#
+			   AND emplyr_sttus_code = 'P'
+			]]>
+		</isEqual>
+	</select>
+
+	<!-- 변경된 비밀번호를 저장 -->
+	<update id="loginDAO.updatePassword">
+		<!-- 일반회원 -->
+		<isEqual property="userSe" compareValue="GNR">
+			<![CDATA[
+			UPDATE COMTNGNRLMBER
+			   SET password = #password#
+			 WHERE mber_id = #id#
+			]]>
+		</isEqual>
+		<!-- 기업회원 -->
+		<isEqual property="userSe" compareValue="ENT">
+			<![CDATA[
+			UPDATE COMTNENTRPRSMBER
+			   SET entrprs_mber_password = #password#
+			 WHERE ENTRPRS_MBER_ID = #id#
+			]]>
+		</isEqual>
+		<!-- 업무사용자 -->
+		<isEqual property="userSe" compareValue="USR">
+			<![CDATA[
+			UPDATE COMTNEMPLYRINFO
+			   SET password = #password#
+			 WHERE USER_NM = #name#
+			 AND MBTLNUM = #endTelNo#
+			 AND EMAIL_ADRES = #email#
+			]]>
+		</isEqual>
+	</update>
+	<select id="loginDAO.selectCubeId" resultMap="cube">
+		select EMPLYR_ID as id
+			  ,CUBE_ID as cubeId
+			  FROM comtnemplyrinfo
+			  WHERE ESNTL_ID = #uniqId#
+	</select>
+
+	<select id="loginDAO.selectPasswordDate" resultClass="String">
+		select TO_DAYS(NOW()) - TO_DAYS(PWD_UPD_DATE)
+			FROM comtnemplyrinfo
+		    WHERE ESNTL_ID = #uniqId#
+	</select>
+
+
+
+</sqlMap>

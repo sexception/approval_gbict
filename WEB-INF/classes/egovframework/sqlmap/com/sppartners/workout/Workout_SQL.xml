@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.wokrout">
+
+	<typeAlias alias="Workout" type="egovframework.com.sppartners.workout.vo.Workout" />
+	<typeAlias alias="WorkoutVO" type="egovframework.com.sppartners.workout.vo.WorkoutVO" />
+
+
+<!-- 	외근등록 목록 조회 -->
+	<select id="workoutDAO.selectWorkoutManageList" parameterClass="WorkoutVO" resultClass="WorkoutVO">
+		<![CDATA[
+		SELECT
+			 A.WOI_ID as workoutId,
+			 A.FRST_REGISTER_ID as frstRegisterId,
+			 A.FRST_REGIST_PNTTM as frstRegisterPnttm,
+			 A.SANCTN_STTUS as sanctnSttus,
+			 A.WOD_DT as workoutDay,
+             A.BEGIN_TM as workoutDayBgnde,
+			 A.END_TM as workoutDayEndde,
+			 A.WOD_LOCATION as workoutLc,
+			 A.DC as workoutDc,
+			 A.BUDGET as workoutBudget,
+			 C.USER_NM as userNm
+		FROM SP_TNWORKOUTINFO A INNER JOIN COMVNUSERMASTER C ON A.FRST_REGISTER_ID = C.ESNTL_ID
+		WHERE 1=1
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[(binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+				OR
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%'))]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+			<![CDATA[
+				ORDER	BY A.FRST_REGIST_PNTTM DESC
+			]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+	<!-- 	외근등록 목록 총갯수 -->
+	<select id="workoutDAO.selectWorkoutManageTotCnt" parameterClass="WorkoutVO" resultClass="int">
+		<![CDATA[
+		SELECT
+			 COUNT(A.WOI_ID)
+		FROM SP_TNWORKOUTINFO A INNER JOIN COMVNUSERMASTER C ON A.FRST_REGISTER_ID = C.ESNTL_ID
+		WHERE 1=1
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[(binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+				OR
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%'))]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+	</select>
+	
+	<!-- 대상자 총갯수 -->
+	<select id="workoutDAO.selectWorkoutTotCnt" parameterClass="Workout" resultClass="int">
+	/* 대상자 총갯수 */
+		<![CDATA[
+		SELECT
+			 COUNT(A.WOI_ID)
+		FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+		WHERE A.WOI_ID = #workoutId#
+		AND B.SANCTN_STTUS = 4
+		]]>
+	</select>
+	
+<!-- 	외근승인 목록 조회 -->
+	<select id="workoutDAO.selectWorkoutConfmList" parameterClass="WorkoutVO" resultClass="WorkoutVO">
+	/* 외근승인 목록 조회 */
+		<![CDATA[
+		SELECT	D.WOI_ID as workoutId,
+				D.WOU_ID as workoutUserId,
+				D.ESNTL_ID as esntlId,
+				D.FRST_REGISTER_ID as frstRegisterId,
+				D.FRST_REGIST_PNTTM as frstRegisterPnttm,
+				D.SANCTN_STTUS as sanctnSttus,
+				D.SANCTNER_ID as sanctnerId,
+				D.SANCTN_PNTTM as sanctnPnttm,
+				D.CARPOOL_YN as workoutCarPoolYn,
+				D.WOD_DT as workoutDay,
+	            D.BEGIN_TM as workoutDayBgnde,
+				D.END_TM as workoutDayEndde,
+				D.WOD_LOCATION as workoutLc,
+				D.DC as workoutDc,
+				D.BUDGET as workoutBudget,
+				D.USER_NM as userNm,
+				D.ORGNZT_NM as orgnztNm,
+				(SELECT USER_NM FROM COMVNUSERMASTER WHERE ESNTL_ID = D.SANCTNER_ID) as sanctnerNm
+		FROM	(
+				SELECT
+					 A.WOI_ID,
+					 B.WOU_ID,
+					 B.ESNTL_ID,
+					 A.FRST_REGISTER_ID,
+					 A.FRST_REGIST_PNTTM,
+					 B.SANCTN_STTUS,
+					 B.SANCTNER_ID,
+					 B.SANCTN_PNTTM,
+					 B.CARPOOL_YN,
+					 A.WOD_DT,
+		             A.BEGIN_TM,
+					 A.END_TM,
+					 A.WOD_LOCATION,
+					 A.DC,
+					 A.BUDGET,
+					 C.USER_NM,
+					 C.ORGNZT_NM
+				FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+				UNION ALL
+				SELECT	A.DKOBJECTID
+						, A.DKWOPOSTINGID
+						, ''
+						, ''
+						, ''
+						, '04'
+						, ''
+						, ''
+						, 'N'
+						, LEFT(REPLACE(A.CREATEDAT, '-', ''), 8) AS WOD_DT
+						, A.STARTEDAT
+						, A.ENDEDAT
+						, A.LOCATION
+						, A.DESCRIPTION
+						, A.BUDGETNAME
+						, B.NAME
+						, SUBSTRING_INDEX(B.GROUPNAME, '/', -1) AS GROUPNAME
+				FROM 	DKWORKOUTSIDE A
+						, CDUSER B
+						, DKWORKOUTSIDEPOSTING C
+				WHERE	A.ACCOUNT = B.ACCOUNT
+				AND	A.DKWOPOSTINGID = C.DKOBJECTID
+				AND	A.ISAPPROVAL = 'A'
+				) D
+		WHERE	1=1
+		]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="0">
+			<![CDATA[(binary(D.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			OR
+			<![CDATA[binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%'))]]>
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+			<![CDATA[binary(D.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+			<![CDATA[binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+		</isEqual>
+		<isNotEqual prepend="AND" property="searchYear" compareValue="0">
+		<![CDATA[
+		 	substring(D.WOD_DT, 1, 4) = #searchYear#
+		]]>
+		</isNotEqual>
+		<isNotEqual prepend="AND" property="searchMonth" compareValue="0">
+		<![CDATA[
+		 	substring(D.WOD_DT, 5, 2) = #searchMonth#
+		]]>
+		</isNotEqual>
+		<![CDATA[
+			ORDER BY D.SANCTN_STTUS ASC, D.FRST_REGIST_PNTTM DESC
+		]]>
+		<isEqual property="pagingAt" compareValue="Y">
+			<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+		</isEqual>
+	</select>
+	
+	<!-- 	외근승인 목록 총갯수 -->
+	<select id="workoutDAO.selectWorkoutConfmTotCnt" parameterClass="WorkoutVO" resultClass="int">
+		<![CDATA[
+		SELECT	COUNT(D.WOD_DT)
+		FROM	(
+				SELECT
+					 A.WOI_ID,
+					 B.WOU_ID,
+					 B.ESNTL_ID,
+					 A.FRST_REGISTER_ID,
+					 A.FRST_REGIST_PNTTM,
+					 B.SANCTN_STTUS,
+					 B.SANCTNER_ID,
+					 B.SANCTN_PNTTM,
+					 B.CARPOOL_YN,
+					 A.WOD_DT,
+		             A.BEGIN_TM,
+					 A.END_TM,
+					 A.WOD_LOCATION,
+					 A.DC,
+					 A.BUDGET,
+					 C.USER_NM,
+					 C.ORGNZT_NM
+				FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+				UNION ALL
+				SELECT	A.DKOBJECTID
+						, A.DKWOPOSTINGID
+						, ''
+						, ''
+						, ''
+						, '04'
+						, ''
+						, ''
+						, 'N'
+						, LEFT(REPLACE(A.CREATEDAT, '-', ''), 8) AS WOD_DT
+						, A.STARTEDAT
+						, A.ENDEDAT
+						, A.LOCATION
+						, A.DESCRIPTION
+						, A.BUDGETNAME
+						, B.NAME
+						, SUBSTRING_INDEX(B.GROUPNAME, '/', -1) AS GROUPNAME
+				FROM 	DKWORKOUTSIDE A
+						, CDUSER B
+						, DKWORKOUTSIDEPOSTING C
+				WHERE	A.ACCOUNT = B.ACCOUNT
+				AND	A.DKWOPOSTINGID = C.DKOBJECTID
+				AND	A.ISAPPROVAL = 'A'
+				) D
+		WHERE 1=1
+		]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="0">
+			<![CDATA[(binary(D.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			OR
+			<![CDATA[binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%'))]]>
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+			<![CDATA[binary(D.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+			<![CDATA[binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+		</isEqual>
+		<isNotEqual prepend="AND" property="searchYear" compareValue="0">
+		<![CDATA[
+		 	substring(D.WOD_DT, 1, 4) = #searchYear#
+		]]>
+		</isNotEqual>
+		<isNotEqual prepend="AND" property="searchMonth" compareValue="0">
+		<![CDATA[
+		 	substring(D.WOD_DT, 5, 2) = #searchMonth#
+		]]>
+		</isNotEqual>
+	</select>
+	
+<!-- 	외근통계 목록 조회 -->
+	<select id="workoutDAO.selectWorkoutStatsList" parameterClass="WorkoutVO" resultClass="WorkoutVO">
+		<![CDATA[
+		SELECT	WOI_ID as workoutId,
+				WOU_ID as workoutUserId,
+				ESNTL_ID as esntlId,
+				FRST_REGISTER_ID as frstRegisterId,
+				FRST_REGIST_PNTTM as frstRegisterPnttm,
+				SANCTN_STTUS as sanctnSttus,
+				SANCTNER_ID as sanctnerId,
+				SANCTN_PNTTM as sanctnPnttm,
+				CARPOOL_YN as workoutCarPoolYn,
+				WOD_DT as workoutDay,
+	            BEGIN_TM as workoutDayBgnde,
+				END_TM as workoutDayEndde,
+				WOD_LOCATION as workoutLc,
+				DC as workoutDc,
+				BUDGET as workoutBudget,
+				USER_NM as userNm,
+				ORGNZT_NM as orgnztNm
+		FROM	(
+				SELECT
+					 A.WOI_ID,
+					 B.WOU_ID,
+					 B.ESNTL_ID,
+					 A.FRST_REGISTER_ID,
+					 A.FRST_REGIST_PNTTM,
+					 B.SANCTN_STTUS,
+					 B.SANCTNER_ID,
+					 B.SANCTN_PNTTM,
+					 B.CARPOOL_YN,
+					 A.WOD_DT,
+		             A.BEGIN_TM,
+					 A.END_TM,
+					 A.WOD_LOCATION,
+					 A.DC,
+					 A.BUDGET,
+					 C.USER_NM,
+					 C.ORGNZT_NM
+				FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+				
+				UNION ALL
+				SELECT	A.DKOBJECTID
+						, A.DKWOPOSTINGID
+						, ''
+						, ''
+						, ''
+						, '04'
+						, ''
+						, ''
+						, 'N'
+						, LEFT(REPLACE(A.CREATEDAT, '-', ''), 8) AS WOD_DT
+						, A.STARTEDAT
+						, A.ENDEDAT
+						, A.LOCATION
+						, A.DESCRIPTION
+						, A.BUDGETNAME
+						, B.NAME
+						, SUBSTRING_INDEX(B.GROUPNAME, '/', -1) AS GROUPNAME
+				FROM 	DKWORKOUTSIDE A
+						, CDUSER B
+						, DKWORKOUTSIDEPOSTING C
+				WHERE	A.ACCOUNT = B.ACCOUNT
+				AND	A.DKWOPOSTINGID = C.DKOBJECTID
+				AND	A.ISAPPROVAL = 'A'
+				) A
+		WHERE	1=1
+		]]>
+			<isNotEqual prepend="AND" property="searchYear" compareValue="0">
+			<![CDATA[
+			 	substring(A.WOD_DT, 1, 4) = #searchYear#
+			]]>
+			</isNotEqual>
+			<isNotEqual prepend="AND" property="searchMonth" compareValue="0">
+			<![CDATA[
+			 	substring(A.WOD_DT, 5, 2) = #searchMonth#
+			]]>
+			</isNotEqual>
+			<![CDATA[
+				ORDER	BY A.WOD_DT DESC , A.BEGIN_TM ASC
+			]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+	
+	<!-- 	외근통계 목록 총갯수 조회 -->
+	<select id="workoutDAO.selectWorkoutStatsTotCnt" parameterClass="WorkoutVO" resultClass="int">
+		<![CDATA[
+		SELECT	COUNT(WOD_DT)
+		FROM	(
+				SELECT
+					 A.WOD_DT
+				FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+			
+				UNION ALL
+				SELECT	
+					LEFT(REPLACE(A.CREATEDAT, '-', ''), 8) AS WOD_DT
+				FROM 	DKWORKOUTSIDE A
+						, CDUSER B
+						, DKWORKOUTSIDEPOSTING C
+				WHERE	A.ACCOUNT = B.ACCOUNT
+				AND	A.DKWOPOSTINGID = C.DKOBJECTID
+				AND	A.ISAPPROVAL = 'A'
+				) A
+		WHERE 1=1
+		]]>
+			<isNotEqual prepend="AND" property="searchYear" compareValue="0">
+			<![CDATA[
+			 	substring(A.WOD_DT, 1, 4) = #searchYear#
+			]]>
+			</isNotEqual>
+			<isNotEqual prepend="AND" property="searchMonth" compareValue="0">
+			<![CDATA[
+			 	substring(A.WOD_DT, 5, 2) = #searchMonth#
+			]]>
+			</isNotEqual>
+	</select>
+	
+<!-- 	외근 상세보기 -->
+	<select id="workoutDAO.selectWorkoutManage" parameterClass="Workout" resultClass="Workout">
+		SELECT
+			 A.WOI_ID as workoutId,
+			 B.WOU_ID as workoutUserId,
+			 B.ESNTL_ID as esntlId,
+			 C.ORGNZT_ID as orgnztId,
+			 A.FRST_REGISTER_ID as frstRegisterId,
+			 A.FRST_REGIST_PNTTM as frstRegisterPnttm,
+			 B.SANCTN_STTUS as sanctnSttus,
+			 B.SANCTNER_ID as sanctnerId,
+			 B.SANCTN_PNTTM as sanctnPnttm,
+			 B.CARPOOL_YN as workoutCarPoolYn,
+			 A.WOD_DT as workoutDay,
+             A.BEGIN_TM as workoutDayBgnde,
+			 A.END_TM as workoutDayEndde,
+			 A.WOD_LOCATION as workoutLc,
+			 A.DC as workoutDc,
+			 A.BUDGET as workoutBudget,
+			 C.USER_NM as userNm,
+			 C.RSPOFC_NM as rspofcNm
+		FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+		WHERE A.WOI_ID = #workoutId#
+	</select>
+	
+<!-- 	외근정보 등록 -->
+	<insert id="workoutDAO.insertWorkoutManage" parameterClass="Workout">
+		<![CDATA[
+		INSERT INTO 
+		SP_TNWORKOUTINFO(WOI_ID,
+						FRST_REGISTER_ID,
+						FRST_REGIST_PNTTM,
+						WOD_DT,
+						BEGIN_TM,
+						END_TM,
+						WOD_LOCATION,
+						DC,
+						SANCTN_STTUS,
+						BUDGET)		
+			VALUES(#workoutId#,
+					#esntlId#,
+					SYSDATE(),
+					REPLACE(#workoutDay#, '-',''),
+					#workoutDayBgnde#,
+					#workoutDayEndde#,
+					#workoutLc#,
+					#workoutDc#,
+					#sanctnSttus#,
+					#workoutBudget#)
+		]]>
+	</insert>
+	
+<!-- 	외근자 등록 -->
+	<insert id="workoutDAO.insertWorkoutUser" parameterClass="Workout">
+		<![CDATA[
+		INSERT INTO 
+		SP_TNWORKOUTUSER(WOU_ID,
+						WOI_ID,
+						ESNTL_ID,
+						CARPOOL_YN,
+						SANCTN_STTUS,
+						SANCTNER_ID)
+			VALUES(#workoutUserId#,
+					#workoutId#,
+					#esntlId#,
+					#workoutCarPoolYn#,
+					#sanctnSttus#,
+					get_RSPOFC(#esntlId#, #orgnztId#))
+		]]>
+	</insert>
+	
+	<!--	외근정보삭제 -->
+	<delete id="workoutDAO.deleteWorkoutInfo" parameterClass="Workout">
+		<![CDATA[
+		DELETE FROM SP_TNWORKOUTINFO
+		WHERE WOI_ID = #workoutId#
+		]]>
+	</delete>
+	
+	<!-- 	외근대상자삭제 -->
+	<delete id="workoutDAO.deleteWorkoutUser" parameterClass="Workout">
+		<![CDATA[
+		DELETE FROM SP_TNWORKOUTUSER
+		WHERE WOI_ID = #workoutId#
+		]]>
+	</delete>
+	
+<!-- 	외근 대상자 승인 -->
+	<update id="workoutDAO.updateWorkoutUserConfm" parameterClass="Workout">
+		UPDATE SP_TNWORKOUTUSER
+		SET		SANCTN_STTUS = #sanctnSttus#,
+				SANCTN_PNTTM = SYSDATE()
+		WHERE	WOU_ID = #workoutUserId#
+	</update>
+	
+	<!-- 	외근 승인 -->
+	<update id="workoutDAO.updateWorkoutConfm" parameterClass="Workout">
+		UPDATE SP_TNWORKOUTINFO
+		SET		SANCTN_STTUS = #sanctnSttus#,
+				SANCTN_PNTTM = SYSDATE()
+		WHERE	WOI_ID = #workoutId#
+	</update>
+	
+<!-- 	외근 결제상태에 대한 외근자수  --> 
+	<select id="workoutDAO.userSttusCnt" parameterClass="Workout" resultClass="int">
+		SELECT COUNT(A.WOI_ID)
+		FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+		WHERE A.WOI_ID = #workoutId#
+		AND   B.SANCTN_STTUS = #sanctnSttus#
+	</select>
+	
+<!-- 	외근수정 -->
+	<update id="workoutDAO.updateWorkoutManage" parameterClass="Workout">
+		UPDATE SP_TNWORKOUTINFO
+		SET		LAST_UPDUSR_ID 	= #esntlId#,
+				LAST_UPDT_PNTTM	= SYSDATE(),
+				WOD_DT			= REPLACE(#workoutDay#, '-',''),
+				BEGIN_TM		= #workoutDayBgnde#,
+				END_TM			= #workoutDayEndde#,
+				WOD_LOCATION	= #workoutLc#,
+				DC				= #workoutDc#,
+				BUDGET			= #workoutBudget#
+		WHERE	WOI_ID = #workoutId#
+				
+	</update>
+	
+	<!-- 팀장 및 부서장 (ID,NAME) / 팀장 및 부서장 대결자 (ID, NAME) -->
+	<select id="workoutDAO.selectCheckList" parameterClass="Workout" resultClass="Workout">
+	/* 팀장 및 부서장 (ID,NAME) / 팀장 및 부서장 대결자 (ID, NAME) */
+	<![CDATA[
+	SELECT (SELECT get_RSPOFC(A.ESNTL_ID, (SELECT ORGNZT_ID FROM COMTNEMPLYRINFO WHERE ESNTL_ID = A.ESNTL_ID))) AS sanctnerId,
+		(SELECT get_RSPOFC_NAME(A.ESNTL_ID, (SELECT ORGNZT_ID FROM COMTNEMPLYRINFO WHERE ESNTL_ID = A.ESNTL_ID))) AS sanctnerNm,
+		(SELECT get_SANCTNAGENTS(A.ESNTL_ID, (SELECT ORGNZT_ID FROM COMTNEMPLYRINFO WHERE ESNTL_ID = A.ESNTL_ID))) AS challengerId,
+		(SELECT get_SANCTNAGENTS_NAME(A.ESNTL_ID, (SELECT ORGNZT_ID FROM COMTNEMPLYRINFO WHERE ESNTL_ID = A.ESNTL_ID))) AS challengerNm
+	FROM SP_TNWORKOUTUSER A
+	WHERE WOU_ID = #workoutUserId#
+	]]>
+	</select>
+	
+	<!-- 	외근승인 목록 조회  메인화면-->
+	<select id="workoutDAO.selectWorkoutMyConfmList" parameterClass="WorkoutVO" resultClass="WorkoutVO">
+	/* 외근승인 목록 조회  메인화면 */
+		<![CDATA[
+		SELECT
+			 A.WOI_ID as workoutId,
+			 B.WOU_ID as workoutUserId,
+			 B.ESNTL_ID as esntlId,
+			 A.FRST_REGISTER_ID as frstRegisterId,
+			 A.FRST_REGIST_PNTTM as frstRegisterPnttm,
+			 B.SANCTN_STTUS as sanctnSttus,
+			 B.SANCTNER_ID as sanctnerId,
+			 B.SANCTN_PNTTM as sanctnPnttm,
+			 B.CARPOOL_YN as workoutCarPoolYn,
+			 A.WOD_DT as workoutDay,
+             A.BEGIN_TM as workoutDayBgnde,
+			 A.END_TM as workoutDayEndde,
+			 A.WOD_LOCATION as workoutLc,
+			 A.DC as workoutDc,
+			 A.BUDGET as workoutBudget,
+			 C.USER_NM as userNm
+		FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+		WHERE B.SANCTN_STTUS = '02'
+		]]>
+			<isEqual prepend="AND" property="author" compareValue="">
+				<![CDATA[
+				( B.SANCTNER_ID in (SELECT CTS_ESNTL_ID FROM SP_TNCTS WHERE ESNTL_ID = #esntlId# AND B.SANCTN_STTUS = 02)
+				OR B.SANCTNER_ID = #esntlId# )
+				]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[(binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+				OR
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%'))]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+			<![CDATA[
+				ORDER	BY A.FRST_REGIST_PNTTM DESC
+			]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+	
+	<!-- 	외근승인 목록 총갯수  메인화면-->
+	<select id="workoutDAO.selectWorkoutMyConfmTotCnt" parameterClass="WorkoutVO" resultClass="int">
+	/* 외근승인 목록 총갯수  메인화면 */
+		<![CDATA[
+		SELECT
+			COUNT(A.WOI_ID)
+		FROM SP_TNWORKOUTINFO A INNER JOIN SP_TNWORKOUTUSER B ON A.WOI_ID = B.WOI_ID  INNER JOIN COMVNUSERMASTER C ON B.ESNTL_ID = C.ESNTL_ID
+		WHERE B.SANCTN_STTUS = '02'
+		]]>
+			<isEqual prepend="AND" property="author" compareValue="">
+				<![CDATA[
+				( B.SANCTNER_ID in (SELECT CTS_ESNTL_ID FROM SP_TNCTS WHERE ESNTL_ID = #esntlId# AND B.SANCTN_STTUS = 02)
+				OR B.SANCTNER_ID = #esntlId# )
+				]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[(binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+				OR
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%'))]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[binary(A.DC) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+	</select>
+	
+	<!-- 부서이동 시 부서장 컬럼 변경 -->
+	<update id="workoutDAO.updateWorkoutSanctner" parameterClass="Workout">
+	/* 부서이동 시 부서장 컬럼 변경 */
+		UPDATE SP_TNWORKOUTUSER
+		SET		SANCTNER_ID = (SELECT get_RSPOFC(#esntlId#, (SELECT ORGNZT_ID FROM COMTNEMPLYRINFO WHERE ESNTL_ID = #esntlId#)))
+		WHERE	ESNTL_ID = #esntlId#
+		AND 	SANCTN_STTUS = '02'
+	</update>
+</sqlMap>

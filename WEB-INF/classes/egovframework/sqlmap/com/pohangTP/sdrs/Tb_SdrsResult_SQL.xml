@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbSdrsTaskReqst">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="TbSdrsResultVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsResultVO"/>
+
+	<resultMap id="TbSdrsResultDetail" class="TbSdrsResultVO">
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ"/>
+		<result property="resultseq" column="RESULT_SEQ" />
+		<result property="se" column="SE" />
+		<result property="idx" column="IDX" />
+		<result property="idxNm" column="IDX_NM" />
+		<result property="idxrm" column="IDX_RM" />
+		<result property="goalpt" column="GOAL_PT" />
+		<result property="achivpt" column="ACHIV_PT" />
+		<result property="computbasis" column="COMPUT_BASIS" />
+		<result property="atchFileId" column="ATCH_FILE_ID" />
+	</resultMap>
+
+	<resultMap id="TbSdrsResultList" class="TbSdrsResultVO">
+		<result property="resultseq" column="RESULT_SEQ" />
+		<result property="se" column="SE" />
+		<result property="idx" column="IDX" />
+		<result property="idxNm" column="IDX_NM" />
+		<result property="goalpt" column="GOAL_PT" />
+		<result property="achivpt" column="ACHIV_PT" />
+		<result property="computbasis" column="COMPUT_BASIS" />
+		<result property="atchFileId" column="ATCH_FILE_ID" />
+		<result property="cdate" column="CDATE" />
+	</resultMap>
+
+
+	<select id="TbSdrsResultDAO.selectTbSdrsResult_S" parameterClass="TbSdrsResultVO" resultMap="TbSdrsResultList">
+			SELECT 
+				 RESULT_SEQ
+				,SE
+				,IDX
+				,func_get_code_nm('COM201', IDX) IDX_NM
+				,GOAL_PT
+				,ACHIV_PT
+				,COMPUT_BASIS
+				,ATCH_FILE_ID
+				,CDATE
+			  FROM TB_SDRSRESULT
+			  WHERE TASK_REQST_SEQ = #taskReqstSeq#
+			  ORDER BY CDATE DESC
+			LIMIT #recordCountPerPageR# OFFSET #firstIndexR#
+	</select>	
+	
+	<select id="TbSdrsResultDAO.selectTbSdrsResult_CNT" parameterClass="TbSdrsResultVO" resultClass="int">
+		SELECT 
+			COUNT(*)
+		  FROM TB_SDRSRESULT
+		  WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</select>	
+	
+	<insert id="TbSdrsResultDAO.insertTbSdrsResult" parameterClass="TbSdrsResultVO">
+		<![CDATA[
+			INSERT INTO TB_SDRSRESULT(
+			   TASK_REQST_SEQ
+			    ,RESULT_SEQ
+				,SE
+				,IDX
+				,IDX_RM
+				,GOAL_PT
+				,ACHIV_PT
+				,COMPUT_BASIS
+				,ATCH_FILE_ID
+				,CDATE
+				,CNAME
+			) VALUES (
+			    #taskReqstSeq#
+			    ,#resultseq#
+				,#se#
+				,#idx#
+				,#idxrm#
+				,#goalpt#
+				,#achivpt#
+				,#computbasis#
+				,#atchFileId#
+				,now()
+				,#cname#
+			)
+		]]>
+	</insert>
+
+	<insert id="TbSdrsResultDAO.updateTbSdrsResult" parameterClass="TbSdrsResultVO">
+		<![CDATA[
+			UPDATE TB_SDRSRESULT SET
+				SE = #se#
+				,IDX = #idx#
+				,IDX_RM = #idxrm#
+				,GOAL_PT = #goalpt#
+				,ACHIV_PT = #achivpt#
+				,COMPUT_BASIS = #computbasis#
+				,ATCH_FILE_ID = #atchFileId#
+				,CDATE = now()
+			WHERE Result_SEQ = #resultseq#
+		]]>
+	</insert>
+
+		
+	<select id="TbSdrsResultDAO.selectTbSdrsResult_Detail" parameterClass="TbSdrsResultVO" resultMap="TbSdrsResultDetail">
+			SELECT 
+				TASK_REQST_SEQ
+				,RESULT_SEQ
+				,SE
+				,IDX
+				,func_get_code_nm('COM201', IDX) IDX_NM
+				,IDX_RM
+				,GOAL_PT
+				,ACHIV_PT
+				,COMPUT_BASIS
+				,ATCH_FILE_ID
+			  FROM TB_SDRSRESULT
+			  WHERE RESULT_SEQ = #resultseq#
+	</select>	
+	
+	<delete id="TbSdrsResultDAO.deleteTbSdrsResult" parameterClass="TbSdrsResultVO">
+		DELETE FROM TB_SDRSRESULT
+			WHERE RESULT_SEQ = #resultseq#
+	</delete>
+	
+</sqlMap>

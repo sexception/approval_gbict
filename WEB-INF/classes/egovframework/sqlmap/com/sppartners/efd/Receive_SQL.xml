@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Receive">
+
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="FileVO" type="egovframework.com.cmm.service.FileVO"/>
+	<typeAlias  alias="CnsulVO" type="egovframework.com.sppartners.efd.service.CnsulVO"/>
+	<typeAlias  alias="Cnsul" type="egovframework.com.sppartners.efd.service.Cnsul"/>
+	<typeAlias  alias="SanctnVO" type="egovframework.com.sppartners.efd.service.SanctnVO"/>
+	<typeAlias  alias="Sanctn" type="egovframework.com.sppartners.efd.service.Sanctn"/>
+	<typeAlias  alias="SanctnerLn" type="egovframework.com.sppartners.efd.service.SanctnerLn"/>
+	<typeAlias  alias="SanctnerLnVO" type="egovframework.com.sppartners.efd.service.SanctnerLnVO"/>
+	<typeAlias  alias="SanctnHist" type="egovframework.com.sppartners.efd.service.SanctnHist"/>
+	<typeAlias  alias="SanctnHistVO" type="egovframework.com.sppartners.efd.service.SanctnHistVO"/>
+	<typeAlias  alias="SanctnAgent" type="egovframework.com.sppartners.efd.service.SanctnAgent"/>
+	<typeAlias  alias="OdRequestVO" type="egovframework.com.sppartners.efd.service.OdRequestVO"/>
+	<typeAlias  alias="OdRequest" type="egovframework.com.sppartners.efd.service.OdRequest"/>
+	<typeAlias  alias="CertificateVO" type="egovframework.com.sppartners.efd.service.CertificateVO"/>
+	<typeAlias  alias="Certificate" type="egovframework.com.sppartners.efd.service.Certificate"/>
+
+	<resultMap id="mapCnsul" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="docFormId" column="DOC_FORM_ID"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="transusrId" column="TRANSUSR_ID"/>
+		<result property="transDt" column="TRANS_DT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="docFormVO.tableName" column="TABLE_NAME"/>
+		<result property="docFormVO.formSj" column="FORM_SJ"/>
+		<result property="docFormVO.formTy" column="FORM_TY"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+		<result property="sanctnHist.sanctnHistId" column="SANCTN_HIST_ID" />
+		<result property="sanctnHist.sanctnOrdr" column="SANCTN_ORDR" />
+		<result property="sanctnHist.histOrdr" column="HIST_ORDR" />
+		<result property="sanctnHist.sanctnerId" column="SANCTNER_ID" />
+		<result property="sanctnHist.sanctnTy" column="SANCTN_TY" />
+		<result property="sanctnHist.sanctnTyNm" column="SANCTN_TY_NM" />
+	</resultMap>
+
+	<resultMap id="mapCnsulList" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="docFormId" column="DOC_FORM_ID"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="transusrId" column="TRANSUSR_ID"/>
+		<result property="transDt" column="TRANS_DT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="docFormVO.tableName" column="TABLE_NAME"/>
+		<result property="docFormVO.formSj" column="FORM_SJ"/>
+		<result property="docFormVO.formTy" column="FORM_TY"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+
+		<result property="historyList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectApprovalHistory"/>
+
+	</resultMap>
+
+	<!-- 결재대기문서 목록 (결재, 협조, 수신자, 참조는 아님) -->
+	<select id="ReceiveDAO.selectWaitingList" parameterClass="CnsulVO" resultMap="mapCnsul">
+		<![CDATA[
+			SELECT	E.CNSUL_ID
+					, E.SANCTN_ID
+					, E.ATCH_FILE_ID
+					, E.CNSUL_SJ
+					, E.APPLCNT_ID
+					, E.REQST_DT
+					, E.CNSUL_STTUS
+					, E.DOC_FORM_ID
+					, E.KNWLDG_CNRS_AT
+					, E.TRANSUSR_ID
+					, E.TRANS_DT
+					, E.DOC_NO
+					, B.TABLE_NAME
+					, B.FORM_SJ
+					, B.FORM_TY
+					, D.ORGNZT_NM
+					, D.USER_NM
+					, A.SANCTN_HIST_ID
+					, A.SANCTN_ORDR
+					, A.HIST_ORDR
+					, A.SANCTNER_ID
+					, A.SANCTN_TY
+			        , C.CODE_NM AS SANCTN_TY_NM
+			FROM	SP_TNSANCTNHIST A
+					, SP_TNDOCFORM B
+			        , COMTCCMMNDETAILCODE C
+					, COMVNUSERMASTER D
+					, SP_TNCNSUL E
+			WHERE	A.SANCTN_ORDR > 0
+			AND		E.CNSUL_STTUS = '05'
+			AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = E.CNSUL_ID)
+			AND		A.CONFM_TY IS NULL
+			AND		A.SANCTN_TY = 'RCVER'
+			AND		A.CNSUL_ID = E.CNSUL_ID
+			AND		E.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		E.APPLCNT_ID = D.ESNTL_ID
+			AND		A.SANCTN_TY = C.CODE
+			AND		C.CODE_ID = 'COM104'
+		]]>
+			<isNotEqual prepend="AND" property="author" compareValue="A">
+				<![CDATA[
+					A.SANCTNER_ID IN (
+									SELECT	SELF_ID
+									FROM	SP_TNSANCTNAGENT
+									WHERE	AGENT_ID = #loginVO.uniqId#
+									AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+									UNION
+									SELECT	#loginVO.uniqId#
+									UNION
+									SELECT	CTS_ESNTL_ID
+									FROM	SP_TNCTS
+									WHERE	ESNTL_ID IN (
+															SELECT	SELF_ID
+															FROM	SP_TNSANCTNAGENT
+															WHERE	AGENT_ID = #loginVO.uniqId#
+															AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+															UNION
+															SELECT	#loginVO.uniqId#
+														)
+								)
+				]]>
+			</isNotEqual>
+
+			<isNotEmpty prepend="AND" property="docFormId">
+				E.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[
+					( binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )
+				]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+		<![CDATA[
+			ORDER BY E.REQST_DT DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+
+	<select id="ReceiveDAO.selectWaitingTotCnt" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(A.SANCTN_HIST_ID)
+			FROM	SP_TNSANCTNHIST A
+					, COMVNUSERMASTER D
+					, SP_TNCNSUL E
+			WHERE	A.SANCTN_ORDR > 0
+			AND		E.CNSUL_STTUS = '05'
+			AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = E.CNSUL_ID)
+			AND		A.CONFM_TY IS NULL
+			AND		A.SANCTN_TY = 'RCVER'
+			AND		A.CNSUL_ID = E.CNSUL_ID
+			AND		E.APPLCNT_ID = D.ESNTL_ID
+		]]>
+			<isNotEqual prepend="AND" property="author" compareValue="A">
+				<![CDATA[
+					A.SANCTNER_ID IN (
+										SELECT	SELF_ID
+										FROM	SP_TNSANCTNAGENT
+										WHERE	AGENT_ID = #loginVO.uniqId#
+										AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+										UNION
+										SELECT	#loginVO.uniqId#
+										UNION
+										SELECT	CTS_ESNTL_ID
+										FROM	SP_TNCTS
+										WHERE	ESNTL_ID IN (
+																SELECT	SELF_ID
+																FROM	SP_TNSANCTNAGENT
+																WHERE	AGENT_ID = #loginVO.uniqId#
+																AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+																UNION
+																SELECT	#loginVO.uniqId#
+															)
+									)
+				]]>
+			</isNotEqual>
+			<isNotEmpty prepend="AND" property="docFormId">
+				E.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[
+					( binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )
+				]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(E.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+
+	<update id="ReceiveDAO.updateReceiveHist" parameterClass="CnsulVO">
+		<![CDATA[
+			UPDATE SP_TNSANCTNHIST SET
+				AGENT_ID = #sanctnHist.agentId#
+				, CONFM_TY = 'RCV'
+				, SANCTN_DT = NOW()
+				, HWP_FILE_ID = #sanctnHist.hwpFileId#
+				, HWP_FILE_SN = #sanctnHist.hwpFileSn#
+			WHERE	SANCTN_HIST_ID = (
+									SELECT	*
+									FROM	(
+												SELECT	SANCTN_HIST_ID
+												FROM	SP_TNSANCTNHIST
+												WHERE	CNSUL_ID = #rcverCnsulId#
+												AND		SANCTN_TY = 'RCVER'
+												AND		SANCTNER_ID = #sanctnHist.sanctnerId#
+											) T
+								)
+		]]>
+	</update>
+
+	<update id="ReceiveDAO.updateReceiveCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			UPDATE SP_TNCNSUL SET
+				CNSUL_ID = #rcverCnsulId#
+		]]>
+			<isNotEmpty prepend="," property="cnsulSttus">
+				CNSUL_STTUS = #cnsulSttus#
+			</isNotEmpty>
+			<isNotEmpty prepend="," property="cnsulSj">
+				CNSUL_SJ = #cnsulSj#
+			</isNotEmpty>
+		<![CDATA[
+			WHERE	CNSUL_ID = #rcverCnsulId#
+		]]>
+	</update>
+
+	<update id="ReceiveDAO.updateReceiveComplete" parameterClass="CnsulVO">
+		<![CDATA[
+			UPDATE SP_TNCNSUL A, (SELECT * FROM SP_TNCNSUL WHERE CNSUL_ID = #cnsulId#) B
+			SET
+				A.CNSUL_STTUS = '04'
+				, A.DOC_NO = B.DOC_NO
+				, A.DOC_NO_YEAR = B.DOC_NO_YEAR
+				, A.DOC_NO_SEQ = B.DOC_NO_SEQ
+				, A.BASIS_DOC = B.BASIS_DOC
+			WHERE	A.CNSUL_ID IN (
+									SELECT	T.parent
+									FROM 	(
+										SELECT  @r AS _id,
+											 (
+											 SELECT  @r := RCVER_CNSUL_ID
+											 FROM    SP_TNCNSUL
+											 WHERE   CNSUL_ID = _id
+											 ) AS parent,
+											 @l := @l + 1 AS lvl
+										FROM    (
+											 SELECT  @r := #cnsulId#,
+												 @l := 0
+											 ) vars,
+											 SP_TNCNSUL h
+										) T
+									WHERE	T.parent IS NOT NULL
+								)
+		]]>
+	</update>
+
+	<!-- UPDATE SP_TNCNSUL SET
+				CNSUL_STTUS = '04'
+			WHERE	CNSUL_ID IN (
+									SELECT	T.parent
+									FROM 	(
+										SELECT  @r AS _id,
+											 (
+											 SELECT  @r := RCVER_CNSUL_ID
+											 FROM    SP_TNCNSUL
+											 WHERE   CNSUL_ID = _id
+											 ) AS parent,
+											 @l := @l + 1 AS lvl
+										FROM    (
+											 SELECT  @r := #cnsulId#,
+												 @l := 0
+											 ) vars,
+											 SP_TNCNSUL h
+										WHERE    @r IS NOT NULL
+										) T
+									WHERE	T.parent IS NOT NULL
+								) -->
+
+	<update id="ReceiveDAO.updateReceiveCompleteHist" parameterClass="CnsulVO">
+		<![CDATA[
+			UPDATE SP_TNSANCTNHIST SET
+				HWP_FILE_SN = #sanctnHist.hwpFileSn#
+			WHERE	SANCTN_HIST_ID = (
+									SELECT	*
+									FROM	(
+												SELECT	SANCTN_HIST_ID
+												FROM	SP_TNSANCTNHIST
+												WHERE	CNSUL_ID = #rcverCnsulId#
+												AND		SANCTN_TY = 'RCVER'
+												AND		HWP_FILE_ID = #sanctnHist.hwpFileId#
+											) T
+								)
+		]]>
+	</update>
+
+	<resultMap id="mapReceiveCnsul" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="rcverCnsulId" column="RCVER_CNSUL_ID"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+	</resultMap>
+
+	<select	id="ReceiveDAO.selectReceiveCnsul" parameterClass="CnsulVO" resultMap="mapReceiveCnsul">
+		<![CDATA[
+			SELECT	A.CNSUL_ID
+					, A.SANCTN_ID
+			        , A.ATCH_FILE_ID
+			        , A.CNSUL_SJ
+			        , A.APPLCNT_ID
+			        , A.REQST_DT
+			        , A.CNSUL_STTUS
+			        , A.KNWLDG_CNRS_AT
+			        , A.DOC_NO
+			        , A.RCVER_CNSUL_ID
+					, B.USER_NM
+			        , B.ORGNZT_NM
+			FROM	SP_TNCNSUL A
+					, COMVNUSERMASTER B
+			WHERE	(
+						CNSUL_ID IN (
+										SELECT	RCVER_CNSUL_ID
+										FROM	SP_TNCNSUL
+										WHERE	CNSUL_ID = #cnsulId#
+									)
+						OR RCVER_CNSUL_ID = #cnsulId#
+					)
+			AND		A.APPLCNT_ID = B.ESNTL_ID
+		]]>
+	</select>
+
+	<update id="ReceiveDAO.insertOdRequest" parameterClass="OdRequestVO">
+		<![CDATA[
+			INSERT INTO SP_TNODREQUEST
+			(
+				ODR_ID
+				, OD_SJ
+				, RCEPT_DATE
+				, SEND_NM
+				, SEND_DOC_NO
+				, SEND_DATE
+				, CHARGER_ID
+				, CHARGER_NM
+				, OD_CN
+				, ETC
+				, ATTACH_NM
+				, REG_DATE
+				, REG_ID
+				, ATCH_FILE_ID
+			)
+			VALUES
+			(
+				#odrId#
+				, #odSj#
+				, #rceptDate#
+				, #sendNm#
+				, #sendDocNo#
+				, #sendDate#
+				, #chargerId#
+				, #chargerNm#
+				, #odCn#
+				, #etc#
+				, #attachNm#
+				, NOW()
+				, #regId#
+				, #atchFileId#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				ODR_ID = #odrId#
+		]]>
+		<isNotEmpty prepend="," property="odSj">
+			<![CDATA[ OD_SJ = #odSj# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="rceptDate">
+			<![CDATA[ RCEPT_DATE = #rceptDate# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="sendNm">
+			<![CDATA[ SEND_NM = #sendNm# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="sendDocNo">
+			<![CDATA[ SEND_DOC_NO = #sendDocNo# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="chargerId">
+			<![CDATA[ CHARGER_ID = #chargerId# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="chargerNm">
+			<![CDATA[ CHARGER_NM = #chargerNm# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="odCn">
+			<![CDATA[ OD_CN = #odCn# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="etc">
+			<![CDATA[ ETC = #etc# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="attachNm">
+			<![CDATA[ ATTACH_NM = #attachNm# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="odrCnsulId">
+			<![CDATA[ ODR_CNSUL_ID = #odrCnsulId# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="cnsulId">
+			<![CDATA[ CNSUL_ID = #cnsulId# ]]>
+		</isNotEmpty>
+	</update>
+
+	<delete id="ReceiveDAO.deleteOdRequest" parameterClass="OdRequestVO">
+		<![CDATA[
+			DELETE	FROM SP_TNODREQUEST
+			WHERE	ODR_ID = #odrId#
+		]]>
+	</delete>
+
+	<resultMap id="mapOdRequest" class="OdRequestVO">
+		<result property="odrId" column="ODR_ID"/>
+		<result property="odSj" column="OD_SJ"/>
+		<result property="rceptDate" column="RCEPT_DATE"/>
+		<result property="sendNm" column="SEND_NM"/>
+		<result property="sendDocNo" column="SEND_DOC_NO"/>
+		<result property="sendDate" column="SEND_DATE"/>
+		<result property="chargerId" column="CHARGER_ID"/>
+		<result property="chargerNm" column="CHARGER_NM"/>
+		<result property="odCn" column="OD_CN"/>
+		<result property="etc" column="ETC"/>
+		<result property="attachNm" column="ATTACH_NM"/>
+		<result property="regDate" column="REG_DATE"/>
+		<result property="regId" column="REG_ID"/>
+		<result property="odrCnsulId" column="ODR_CNSUL_ID"/>
+		<result property="odrCnsulSttus" column="ODR_CNSUL_STTUS"/>
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+
+		<result property="odrHistoryList" column="{cnsulId=ODR_CNSUL_ID}" select="DraftingDAO.selectApprovalHistory"/>
+		<result property="historyList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectApprovalHistory"/>
+	</resultMap>
+	<select id="ReceiveDAO.selectOdRequestList" parameterClass="OdRequestVO" resultMap="mapOdRequest">
+		<![CDATA[
+			SELECT	ODR_ID
+					, OD_SJ
+					, RCEPT_DATE
+					, SEND_NM
+					, SEND_DOC_NO
+					, SEND_DATE
+					, CHARGER_ID
+					, (SELECT USER_NM FROM COMVNUSERMASTER B WHERE A.CHARGER_ID = B.ESNTL_ID) AS CHARGER_NM
+					, OD_CN
+					, ETC
+					, ATTACH_NM
+					, REG_DATE
+					, REG_ID
+					, ODR_CNSUL_ID
+					, (SELECT CNSUL_STTUS FROM SP_TNCNSUL B WHERE A.ODR_CNSUL_ID = B.CNSUL_ID) AS ODR_CNSUL_STTUS
+					, CNSUL_ID
+					, (SELECT CNSUL_STTUS FROM SP_TNCNSUL B WHERE A.CNSUL_ID = B.CNSUL_ID) AS CNSUL_STTUS
+					, ATCH_FILE_ID
+			FROM	SP_TNODREQUEST A
+					, COMTNEMPLYRINFO B
+			WHERE	B.ESNTL_ID = #regId#
+			AND		IF((INSTR(B.AUTHOR, 'I') > 0 OR INSTR(B.AUTHOR, 'A') > 0), 1=1, A.REG_ID = B.ESNTL_ID)
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	binary(A.OD_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.OD_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+		<![CDATA[
+			ORDER 	BY A.REG_DATE DESC
+		]]>
+		<isEqual property="pagingAt" compareValue="Y">
+			<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+		</isEqual>
+	</select>
+
+	<select id="ReceiveDAO.selectOdRequestTotCnt" parameterClass="OdRequestVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(ODR_ID)
+			FROM	SP_TNODREQUEST A
+					, COMTNEMPLYRINFO B
+			WHERE	B.ESNTL_ID = #regId#
+			AND		IF((INSTR(B.AUTHOR, 'I') > 0 OR INSTR(B.AUTHOR, 'A') > 0), 1=1, A.REG_ID = B.ESNTL_ID)
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	binary(A.OD_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.OD_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+
+	<select id="ReceiveDAO.selectOdRequest" parameterClass="OdRequestVO" resultMap="mapOdRequest">
+		<![CDATA[
+			SELECT	ODR_ID
+					, OD_SJ
+					, RCEPT_DATE
+					, SEND_NM
+					, SEND_DOC_NO
+					, SEND_DATE
+					, CHARGER_ID
+					, CHARGER_NM
+					, OD_CN
+					, ETC
+					, ATTACH_NM
+					, REG_DATE
+					, REG_ID
+					, ODR_CNSUL_ID
+					, (SELECT CNSUL_STTUS FROM SP_TNCNSUL B WHERE A.ODR_CNSUL_ID = B.CNSUL_ID) AS ODR_CNSUL_STTUS
+					, CNSUL_ID
+					, (SELECT CNSUL_STTUS FROM SP_TNCNSUL B WHERE A.CNSUL_ID = B.CNSUL_ID) AS CNSUL_STTUS
+					, ATCH_FILE_ID
+			FROM	SP_TNODREQUEST A
+					, COMVNUSERMASTER B
+			WHERE	ODR_ID = #odrId#
+			AND		A.REG_ID = B.ESNTL_ID
+		]]>
+	</select>
+
+
+	<!-- 특정 양식에 대한 모든 문서를 목록을 조회한다.(외부강의신고서) -->
+	<select id="ReceiveDAO.selectCnsulDocFormList" parameterClass="CnsulVO" resultMap="mapCnsulList">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, SANCTN_ID
+			        , A.ATCH_FILE_ID
+			        , CNSUL_SJ
+			        , APPLCNT_ID
+			        , REQST_DT
+			        , CNSUL_STTUS
+			        , A.DOC_FORM_ID
+			        , KNWLDG_CNRS_AT
+			        , TRANSUSR_ID
+			        , TRANS_DT
+			        , DOC_NO
+			        , B.TABLE_NAME
+			        , B.FORM_SJ
+			        , B.FORM_TY
+			        , C.ORGNZT_NM
+   			        , C.USER_NM
+   			        , A.BASIS_DOC
+			FROM	SP_TNCNSUL A
+					, SP_TNDOCFORM B
+			        , COMVNUSERMASTER C
+			WHERE	A.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		A.APPLCNT_ID = C.ESNTL_ID
+		]]>
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="04">
+				A.CNSUL_STTUS IN ('04')
+			</isEqual>
+
+			<isNotEmpty prepend="AND" property="docFormId">
+				A.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[
+					( binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )
+				]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(C.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+		<![CDATA[
+			ORDER BY A.REQST_DT DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+
+	<select id="ReceiveDAO.selectCnsulDocFormTotCnt" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(A.CNSUL_ID)
+			FROM	SP_TNCNSUL A
+					, COMVNUSERMASTER D
+			WHERE	A.APPLCNT_ID = D.ESNTL_ID
+		]]>
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="04">
+				A.CNSUL_STTUS IN ('04')
+			</isEqual>
+
+			<isNotEmpty prepend="AND" property="docFormId">
+				A.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[
+					( binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )
+				]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(D.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+
+	<update id="ReceiveDAO.insertCertificate" parameterClass="CertificateVO">
+		<![CDATA[
+			INSERT INTO SP_TNCERTIFICATE
+			(
+				CFC_ID
+				, GUBUN
+				, ORGNZT_NM
+				, RSPOFC_NM
+				, CFC_NAME
+				, BIRTH
+				, ADRES
+				, IN_DATE
+				, OUT_DATE
+				, CFC_RANGE
+				, CFC_USE
+				, ETC
+				, REG_DATE
+				, REG_ID
+				, SUBMISSION_PLACE
+			)
+			VALUES
+			(
+				#cfcId#
+				, #gubun#
+				, #orgnztNm#
+				, #rspofcNm#
+				, #cfcName#
+				, #birth#
+				, #adres#
+				, #inDate#
+				, #outDate#
+				, #cfcRange#
+				, #cfcUse#
+				, #etc#
+				, NOW()
+				, #regId#
+				, #submissionPlace#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				CFC_ID = #cfcId#
+		]]>
+		<isNotEmpty prepend="," property="gubun">
+			<![CDATA[ GUBUN = #gubun# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="orgnztNm">
+			<![CDATA[ ORGNZT_NM = #orgnztNm# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="rspofcNm">
+			<![CDATA[ RSPOFC_NM = #rspofcNm# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="cfcName">
+			<![CDATA[ CFC_NAME = #cfcName# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="birth">
+			<![CDATA[ BIRTH = #birth# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="adres">
+			<![CDATA[ ADRES = #adres# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="inDate">
+			<![CDATA[ IN_DATE = #inDate# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="outDate">
+			<![CDATA[ OUT_DATE = #outDate# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="cfcRange">
+			<![CDATA[ CFC_RANGE = #cfcRange# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="cfcUse">
+			<![CDATA[ CFC_USE = #cfcUse# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="etc">
+			<![CDATA[ ETC = #etc# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="regDate">
+			<![CDATA[ REG_DATE = NOW() ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="cnsulId">
+			<![CDATA[ CNSUL_ID = #cnsulId# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="printAt">
+			<![CDATA[ PRINT_AT = #printAt# ]]>
+		</isNotEmpty>
+		<isNotEmpty prepend="," property="submissionPlace">
+			<![CDATA[ SUBMISSION_PLACE = #submissionPlace# ]]>
+		</isNotEmpty>
+	</update>
+
+	<delete id="ReceiveDAO.deleteCertificate" parameterClass="Certificate">
+		<![CDATA[
+			DELETE	FROM SP_TNCERTIFICATE
+			WHERE	CFC_ID = #cfcId#
+		]]>
+	</delete>
+
+	<resultMap id="mapCertificate" class="CertificateVO">
+		<result property="cfcId" column="CFC_ID"/>
+		<result property="gubun" column="GUBUN"/>
+		<result property="orgnztNm" column="ORGNZT_NM"/>
+		<result property="rspofcNm" column="RSPOFC_NM"/>
+		<result property="cfcName" column="CFC_NAME"/>
+		<result property="birth" column="BIRTH"/>
+		<result property="adres" column="ADRES"/>
+		<result property="inDate" column="IN_DATE"/>
+		<result property="outDate" column="OUT_DATE"/>
+		<result property="cfcRange" column="CFC_RANGE"/>
+		<result property="cfcUse" column="CFC_USE"/>
+		<result property="etc" column="ETC"/>
+		<result property="regId" column="REG_ID"/>
+		<result property="regDate" column="REG_DATE"/>
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="printAt" column="PRINT_AT"/>
+		<result property="submissionPlace" column="SUBMISSION_PLACE"/>
+
+		<result property="historyList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectApprovalHistory"/>
+	</resultMap>
+
+	<select id="ReceiveDAO.selectCertificateList" parameterClass="CertificateVO" resultMap="mapCertificate">
+		<![CDATA[
+			SELECT	A.CFC_ID
+					, A.GUBUN
+					, A.ORGNZT_NM
+					, A.RSPOFC_NM
+					, A.CFC_NAME
+					, A.BIRTH
+					, A.ADRES
+					, A.IN_DATE
+					, A.OUT_DATE
+					, A.CFC_RANGE
+					, A.CFC_USE
+					, A.ETC
+					, A.REG_ID
+					, A.REG_DATE
+					, A.PRINT_AT
+					, CNSUL_ID
+					, (SELECT CNSUL_STTUS FROM SP_TNCNSUL B WHERE A.CNSUL_ID = B.CNSUL_ID) AS CNSUL_STTUS
+					, A.SUBMISSION_PLACE
+			FROM	SP_TNCERTIFICATE A
+					, COMTNEMPLYRINFO B
+			WHERE	B.ESNTL_ID = #regId#
+			AND		IF((INSTR(B.AUTHOR, 'K') > 0 OR INSTR(B.AUTHOR, 'A') > 0), 1=1, A.REG_ID = B.ESNTL_ID)
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	binary(A.CFC_NAME) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.CFC_NAME) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+		<![CDATA[
+			ORDER 	BY A.REG_DATE DESC
+		]]>
+		<isEqual property="pagingAt" compareValue="Y">
+			<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+		</isEqual>
+	</select>
+
+	<select id="ReceiveDAO.selectCertificateTotCnt" parameterClass="CertificateVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(CFC_ID)
+			FROM	SP_TNCERTIFICATE A
+					, COMTNEMPLYRINFO B
+			WHERE	B.ESNTL_ID = #regId#
+			AND		IF((INSTR(B.AUTHOR, 'K') > 0 OR INSTR(B.AUTHOR, 'A') > 0), 1=1, A.REG_ID = B.ESNTL_ID)
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	binary(A.CFC_NAME) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.CFC_NAME) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+
+	<select id="ReceiveDAO.selectCertificate" parameterClass="CertificateVO" resultMap="mapCertificate">
+		<![CDATA[
+			SELECT	A.CFC_ID
+					, A.GUBUN
+					, A.ORGNZT_NM
+					, A.RSPOFC_NM
+					, A.CFC_NAME
+					, A.BIRTH
+					, A.ADRES
+					, A.IN_DATE
+					, A.OUT_DATE
+					, A.CFC_RANGE
+					, A.CFC_USE
+					, A.ETC
+					, A.REG_ID
+					, A.REG_DATE
+					, A.PRINT_AT
+					, CNSUL_ID
+					, (SELECT CNSUL_STTUS FROM SP_TNCNSUL B WHERE A.CNSUL_ID = B.CNSUL_ID) AS CNSUL_STTUS
+					, A.SUBMISSION_PLACE
+			FROM	SP_TNCERTIFICATE A
+					, COMTNEMPLYRINFO B
+			WHERE	CFC_ID = #cfcId#
+			AND		A.REG_ID = B.ESNTL_ID
+		]]>
+	</select>
+</sqlMap>

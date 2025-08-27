@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="cube">
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="fundVO" type="egovframework.com.pohangTp.fund.service.FundVO"/>
+	<typeAlias  alias="fundDetailVO" type="egovframework.com.pohangTp.fund.service.FundDetailVO"/>
+	
+	<resultMap id="fund" class="egovframework.com.pohangTp.fund.service.FundVO">
+		<result property="approKey" column="APPRO_KEY" columnIndex="1"/>
+		<result property="userNum" column="USER_NUM" columnIndex="2"/>
+		<result property="approState" column="APPRO_STATE" columnIndex="3"/>
+		<result property="upDate" column="UP_DATE" columnIndex="4"/>
+		<result property="iseditable" column="ISEDITABLE" columnIndex="5"/>
+		<result property="endDate" column="END_DATE" columnIndex="6"/>
+		<result property="fcode" column="FCODE" columnIndex="7"/>
+		<result property="subject" column="SUBJECT" columnIndex="8"/>
+		<result property="contents" column="CONTENTS" columnIndex="9"/>
+		<result property="approSerial" column="APPRO_SERIAL" columnIndex="10"/>
+		<result property="saCode" column="SA_CODE" columnIndex="11"/>
+		<result property="cancelDc" column="CANCEL_DC" columnIndex="12"/>
+		<result property="dummy1" column="DUMMY1" columnIndex="13"/>
+		<result property="dummy2" column="DUMMY2" columnIndex="14"/>
+		<result property="dummy3" column="DUMMY3" columnIndex="15"/>
+		<result property="userNm" column="USER_NM" columnIndex="16"/>
+		<result property="coCd" column="CO_CD" columnIndex="17"/>
+		<result property="noDoc" column="NO_DOC" columnIndex="18"/>
+	</resultMap>
+
+	<resultMap id="fundDetail" class="egovframework.com.pohangTp.fund.service.FundDetailVO">
+		<result property="subject" column="SUBJECT" columnIndex="1"/>
+		<result property="coCd" column="CO_CD" columnIndex="2"/>
+		<result property="isuDt" column="ISU_DT" columnIndex="3"/>
+		<result property="isuSq" column="ISU_SQ" columnIndex="4"/>
+		<result property="lnSq" column="LN_SQ" columnIndex="5"/>
+		<result property="drcrNm" column="DRCR_NM" columnIndex="6"/>
+		<result property="drcrFg" column="DRCR_FG" columnIndex="7"/>
+		<result property="acctGroupNm" column="ACCT_GROUP_NM" columnIndex="8"/>
+		<result property="acctGroupNmk" column="ACCT_GROUP_NMK" columnIndex="9"/>
+		<result property="acctCd" column="ACCT_CD" columnIndex="10"/>
+		<result property="acctNm" column="ACCT_NM" columnIndex="11"/>
+		<result property="acctNmk" column="ACCT_NMK" columnIndex="12"/>
+		<result property="prtNm" column="PRT_NM" columnIndex="13"/>
+		<result property="prtNmk" column="PRT_NMK" columnIndex="14"/>
+		<result property="trNm" column="TR_NM" columnIndex="15"/>
+		<result property="trNmk" column="TR_NMK" columnIndex="16"/>
+		<result property="rmkDc" column="RMK_DC" columnIndex="17"/>
+		<result property="rmkDck" column="RMK_DCK" columnIndex="18"/>
+		<result property="drAm" column="DR_AM" columnIndex="19"/>
+		<result property="crAm" column="CR_AM" columnIndex="20"/>
+		<result property="isuDoc" column="ISU_DOC" columnIndex="21"/>
+		<result property="isuDock" column="ISU_DOCK" columnIndex="22"/>
+		<result property="deptCd" column="DEPT_CD" columnIndex="23"/>
+		<result property="deptNm" column="DEPT_NM" columnIndex="24"/>
+		<result property="deptNmk" column="DEPT_NMK" columnIndex="25"/>
+		<result property="empCd" column="EMP_CD" columnIndex="26"/>
+		<result property="korNm" column="KOR_NM" columnIndex="27"/>
+		<result property="korNmk" column="KOR_NMK" columnIndex="28"/>
+		<result property="attrCd" column="ATTR_CD" columnIndex="29"/>
+		<result property="attrNm" column="ATTR_NM" columnIndex="30"/>
+		<result property="attrNmk" column="ATTR_NMK" columnIndex="31"/>
+		<result property="trFg" column="TR_FG" columnIndex="32"/>
+		<result property="trfgNm" column="TRFG_NM" columnIndex="33"/>
+		<result property="divCd" column="DIV_CD" columnIndex="34"/>
+		<result property="divNm" column="DIV_NM" columnIndex="35"/>
+		<result property="divNmk" column="DIV_NMK" columnIndex="36"/>
+		<result property="acctAm" column="ACCT_AM" columnIndex="37"/>
+		<result property="regBaNb" column="REG_BA_NB" columnIndex="38"/>
+		<result property="admitId" column="ADMIT_ID" columnIndex="39"/>
+		<result property="admitNm" column="ADMIT_NM" columnIndex="40"/>
+		<result property="admitNmk" column="ADMIT_NMK" columnIndex="41"/>
+		<result property="jiroCd" column="JIRO_CD" columnIndex="42"/>
+		<result property="bankNm" column="BANK_NM" columnIndex="43"/>
+		<result property="bankNmk" column="BANK_NMK" columnIndex="44"/>
+		<result property="ceoNm" column="CEO_NM" columnIndex="45"/>
+		<result property="ceoNmk" column="CEO_NMK" columnIndex="46"/>
+		<result property="depositor" column="DEPOSITOR" columnIndex="47"/>
+		<result property="jeonjaNm" column="JEONJA_NM" columnIndex="48"/>
+		<result property="paymentPt" column="PAYMENT_PT" columnIndex="49"/>
+		<result property="isuNm" column="ISU_NM" columnIndex="50"/>
+		<result property="endorsNm" column="ENDORS_NM" columnIndex="51"/>
+		<result property="isuNmk" column="ISU_NMK" columnIndex="52"/>
+		<result property="endorsNmk" column="ENDORS_NMK" columnIndex="53"/>
+		<result property="billFg1" column="BILL_FG1" columnIndex="54"/>
+		<result property="billFg2" column="BILL_FG2" columnIndex="55"/>
+		<result property="deptcdTy" column="DEPTCD_TY" columnIndex="56"/>
+		<result property="ctDept" column="CT_DEPT" columnIndex="57"/>
+		<!-- <result property="ctDeptNm" column="CT_DEPT_NM" columnIndex="58"/>
+		<result property="ctDeptNmk" column="CT_DEPT_NMK" columnIndex="59"/> -->
+		<result property="deptNm" column="DEPT_NM" columnIndex="58"/>
+		<result property="deptNmk" column="DEPT_NMK" columnIndex="59"/>
+		<result property="pjtcdTy" column="PJTCD_TY" columnIndex="60"/>
+		<result property="pjtCd" column="PJT_CD" columnIndex="61"/>
+		<result property="pjtNm" column="PJT_NM" columnIndex="62"/>
+		<result property="pjtNmk" column="PJT_NMK" columnIndex="63"/>
+		<result property="ctnbTy" column="CTNB_TY" columnIndex="64"/>
+		<result property="ctNb" column="CT_NB" columnIndex="65"/>
+		<result property="frdtTy" column="FRDT_TY" columnIndex="66"/>
+		<result property="frDt" column="FR_DT" columnIndex="67"/>
+		<result property="todtTy" column="TODT_TY" columnIndex="68"/>
+		<result property="toDt" column="TO_DT" columnIndex="69"/>
+		<result property="qtTy" column="QT_TY" columnIndex="70"/>
+		<result property="ctQt" column="CT_QT" columnIndex="71"/>
+		<result property="amTy" column="AM_TY" columnIndex="72"/>
+		<result property="vatCtAm" column="VAT_CT_AM" columnIndex="73"/>
+		<result property="ctAm" column="CT_AM" columnIndex="74"/>
+		<result property="orgCtAm" column="ORG_CT_AM" columnIndex="75"/>
+		<result property="rtTy" column="RT_TY" columnIndex="76"/>
+		<result property="ctRt" column="CT_RT" columnIndex="77"/>
+		<result property="dealTy" column="DEAL_TY" columnIndex="78"/>
+		<result property="ctDeal" column="CT_DEAL" columnIndex="79"/>
+		<result property="dealNm" column="DEAL_NM" columnIndex="80"/>
+		<result property="dealNmk" column="DEAL_NMK" columnIndex="81"/>
+		<result property="exchCtDeal" column="EXCH_CT_DEAL" columnIndex="82"/>
+		<result property="exchDealNm" column="EXCH_DEAL_NM" columnIndex="83"/>
+		<result property="exchDealNmk" column="EXCH_DEAL_NMK" columnIndex="84"/>
+		<result property="user1Ty" column="USER1_TY" columnIndex="85"/>
+		<result property="ctUser1" column="CT_USER1" columnIndex="86"/>
+		<result property="user1Nm" column="USER1_NM" columnIndex="87"/>
+		<result property="user1Nmk" column="USER1_NMK" columnIndex="88"/>
+		<result property="user2Ty" column="USER2_TY" columnIndex="89"/>
+		<result property="ctUser2" column="CT_USER2" columnIndex="90"/>
+		<result property="user2Nm" column="USER2_NM" columnIndex="91"/>
+		<result property="user2Nmk" column="USER2_NMK" columnIndex="92"/>
+	</resultMap> 
+
+	<select id="fundDAO.selectFundDetail" parameterClass="fundVO" resultMap="fundDetail">
+		<![CDATA[
+     		EXEC dbo.USP_ACA0010_BY_ETCGROUPWARE_SELECT #approKey#
+     	]]>	
+	</select>
+
+<!-- APPRO_STATE 0-진행, 1-결재완료, 2-미상신, 3-보류, 4-반려 -->
+	<select id="fundDAO.selectNotApproFundList" parameterClass="fundVO" resultMap="fund">
+		<![CDATA[
+		SELECT *
+		FROM(
+			SELECT
+				APPRO_KEY
+				, USER_NUM
+				, APPRO_STATE
+				, UP_DATE
+				, ISEDITABLE
+				, END_DATE 
+				, FCODE
+				, SUBJECT
+				, CONTENTS
+				, APPRO_SERIAL
+				, SA_CODE
+				, CANCEL_DC
+				, DUMMY1
+				, DUMMY2
+				, DUMMY3
+				, USER_NM
+				, CO_CD
+				, NO_DOC
+				, ROW_NUMBER() OVER(ORDER BY UP_DATE DESC) AS ROWNUM
+			FROM dbo.ENAGE_GROUP
+			
+			WHERE  USER_NUM = #userNum# ]]>
+			<isEqual prepend="AND" property="approState" compareValue="0">
+					<![CDATA[	(APPRO_STATE = '2'	or APPRO_STATE = '0')]]>
+			</isEqual>
+			<isEqual prepend="AND" property="approState" compareValue="1">
+				<![CDATA[	APPRO_STATE = '1'	]]>	
+			</isEqual>	
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	(SUBJECT LIKE '%' + #searchKeyword# + '%' or USER_NM LIKE '%' + #searchKeyword# + '%') ]]>
+			</isEqual>	
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	SUBJECT LIKE '%' + #searchKeyword# + '%'		]]>	
+			</isEqual>		
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	USER_NM LIKE '%'+ #searchKeyword# +'%'	]]>	
+			</isEqual>		
+			<isEqual prepend="AND" property="searchCondition" compareValue="3">
+				
+			</isEqual>	) T	
+			   WHERE   T.ROWNUM BETWEEN((#pageIndex#-1)*#recordCountPerPage#)+1 AND (#pageIndex#*#recordCountPerPage#)
+	</select>
+	
+	<select id="fundDAO.selectNotApproFundListCnt" parameterClass="fundVO" resultClass="int">
+		<![CDATA[
+			SELECT
+				COUNT(*)
+			FROM dbo.ENAGE_GROUP
+			WHERE  USER_NUM = #userNum# ]]>
+			<isEqual prepend="AND" property="approState" compareValue="0">
+					<![CDATA[	(APPRO_STATE = '2'	or APPRO_STATE = '0')]]>
+			</isEqual>
+			<isEqual prepend="AND" property="approState" compareValue="1">
+				<![CDATA[	APPRO_STATE = '1'	]]>	
+			</isEqual>	
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	(SUBJECT LIKE '%' + #searchKeyword# + '%' or USER_NM LIKE '%' + #searchKeyword# + '%') ]]>
+			</isEqual>	
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	SUBJECT LIKE '%' + #searchKeyword# + '%'		]]>	
+			</isEqual>		
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	USER_NM LIKE '%'+ #searchKeyword# +'%'	]]>	
+			</isEqual>		
+			<isEqual prepend="AND" property="searchCondition" compareValue="3">
+				
+			</isEqual>			
+				
+		
+	</select>
+	
+	<update id="fundDAO.updateNotApproFund" parameterClass="fundVO">
+		<![CDATA[
+		UPDATE dbo.ENAGE_GROUP 
+		SET APPRO_STATE = #approState# 
+		WHERE APPRO_KEY = #approKey#
+		]]>
+	</update>
+	
+	<update id="fundDAO.updateInNotApproFund" parameterClass="fundVO">
+		/* 전표관리 묶음상신 상태값 업데이트 */
+		<![CDATA[
+		UPDATE dbo.ENAGE_GROUP 
+		SET APPRO_STATE = #approState# 
+		]]>
+		<isEqual prepend="," property="approState" compareValue="4">
+			<![CDATA[	END_DATE = NULL			]]>
+		</isEqual>
+		<iterate property="approKeyList" open="WHERE APPRO_KEY IN (" close=")"  conjunction="," >
+			#approKeyList[]#
+		</iterate>
+	</update>
+	
+	<select id="fundDAO.selectNotApproFund" parameterClass="fundVO" resultMap="fund">
+		<![CDATA[
+		SELECT
+				APPRO_KEY
+				, USER_NUM
+				, APPRO_STATE
+				, UP_DATE
+				, ISEDITABLE
+				, END_DATE 
+				, FCODE
+				, SUBJECT
+				, CONTENTS
+				, APPRO_SERIAL
+				, SA_CODE
+				, CANCEL_DC
+				, DUMMY1
+				, DUMMY2
+				, DUMMY3
+				, USER_NM
+				, CO_CD
+				, NO_DOC
+			FROM dbo.ENAGE_GROUP
+			WHERE APPRO_KEY=#approKey#	AND USER_NUM = #userNum#
+			]]>	
+	</select>
+
+</sqlMap>

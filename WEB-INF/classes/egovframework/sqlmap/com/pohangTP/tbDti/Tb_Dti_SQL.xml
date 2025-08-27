@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbDti">
+
+	<typeAlias alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap" />
+	<typeAlias alias="TbDtiDefaultVO" type="egovframework.com.pohangTp.TbDti.service.TbDtiDefaultVO" />
+	<typeAlias alias="TbDtiVO" type="egovframework.com.pohangTp.TbDti.service.TbDtiVO" />
+
+	<resultMap id="TbDtiList" class="egovframework.com.pohangTp.TbDti.service.TbDtiVO">
+		<result property="dtiSeq" column="DTI_SEQ" />
+		<result property="dtiStatusCd" column="DTI_STATUS_CD" />
+		<result property="dtiName" column="DTI_NAME" />
+		<result property="cmptInputSdate" column="CMPT_INPUT_SDATE" />
+		<result property="cmptInputEdate" column="CMPT_INPUT_EDATE" />
+		<result property="bsnsSdate" column="BSNS_SDATE" />
+		<result property="bsnsEdate" column="BSNS_EDATE" />
+		<result property="closingDate" column="CLOSING_DATE" />
+		<result property="supTrget" column="SUP_TRGET" />
+		<result property="infofc" column="INFOFC" />
+		<result property="dtiCn" column="DTI_CN" />
+		<result property="atchFileId" column="ATCH_FILE_ID" />
+		<result property="cdate" column="CDATE" />
+		<result property="cname" column="CNAME" />
+		<result property="sanctnCode" column="SANCTN_CODE" />
+	</resultMap>
+
+	
+	<!-- 삽입 -->
+	<insert id="TbDtiDAO.insertTbDti_S">
+		<![CDATA[
+			INSERT INTO tb_dti (
+				  DTI_SEQ
+				  , DTI_STATUS_CD
+				  , DTI_NAME
+				  , CMPT_INPUT_SDATE
+				  , CMPT_INPUT_EDATE
+				  , BSNS_SDATE
+				  , BSNS_EDATE
+				  , CLOSING_DATE
+				  , SUP_TRGET
+				  , INFOFC
+				  , DTI_CN
+				  , ATCH_FILE_ID
+				  , CDATE
+				  , CNAME
+				  , CORGNZT_ID 
+				  , ESNTL_ID
+				  , SANCTN_CODE
+			)
+			VALUES 
+			( 
+				  #dtiSeq#
+				  , #dtiStatusCd#
+				  , #dtiName#
+				  , #cmptInputSdate#
+				  , #cmptInputEdate#
+				  , #bsnsSdate#
+				  , #bsnsEdate#
+				  , #closingDate#
+				  , #supTrget#
+				  , #infofc#
+				  , #dtiCn#
+				  , #atchFileId#
+				  , SYSDATE()
+				  , #cname#
+				  , #corgnztId# 
+				  , #uniqId#
+				  , #sanctnCode#
+			)
+		]]>
+	</insert>
+
+	<!-- 조건 검색 리스트 -->
+	<select id="TbDtiDAO.selectTbDti_S" parameterClass="TbDtiDefaultVO" resultClass="egovMap">
+		SELECT
+			a.DTI_SEQ
+			, DTI_STATUS_CD
+			, DTI_NAME
+			, CMPT_INPUT_SDATE
+			, CMPT_INPUT_EDATE
+			,(SELECT count(b.TASK_SEQ) FROM tb_dtitask b WHERE a.DTI_SEQ = b.DTI_SEQ AND b.TASK_STATUS_CD = 'TS001') as total
+			, a.CDATE
+			, a.CNAME
+		FROM tb_dti a 
+		WHERE 1= AUTHOR_CHECK_USER(a.ESNTL_ID, #uniqId#)
+		AND a.DEL_TP = 'N'
+		<isEqual prepend="AND" property="searchCondition2" compareValue="#searchCondition2#">
+			a.DTI_STATUS_CD = #searchCondition2#
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+			a.CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+			DTI_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		ORDER BY a.CDATE DESC
+		limit #firstIndex#, #recordCountPerPage#
+	</select>
+
+	<!-- // 조건 검색 리스트 개수 -->
+	<select id="TbDtiDAO.selectbDti_cnt" parameterClass="TbDtiDefaultVO" resultClass="int">
+		SELECT
+		COUNT(*) cnt
+		FROM tb_dti 
+		WHERE 1= AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		AND DEL_TP = 'N'
+		<isEqual prepend="AND" property="searchCondition2" compareValue="#searchCondition2#">
+			a.DTI_STATUS_CD = #searchCondition2#
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+			CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+			DTI_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		limit #firstIndex#, #recordCountPerPage#
+	</select>
+
+	<select id="TbDtiDAO.selectTbDti_detail_S" parameterClass="TbDtiVO" resultMap="TbDtiList">
+		<![CDATA[
+			SELECT
+				DTI_SEQ
+				, DTI_STATUS_CD
+				, DTI_NAME
+				, CMPT_INPUT_SDATE
+				, CMPT_INPUT_EDATE
+				, BSNS_SDATE
+				, BSNS_EDATE
+				, CLOSING_DATE
+				, SUP_TRGET
+				, INFOFC
+				, DTI_CN
+				, ATCH_FILE_ID
+				, CDATE
+				, CNAME
+				, SANCTN_CODE
+			FROM tb_dti
+			WHERE 
+				DTI_SEQ = #dtiSeq#
+			]]>
+	</select>
+
+	<!-- Total count -->
+	<select id="TbDtiDAO.selectTbDti_totalCnt" resultClass="int">
+		SELECT COUNT(*) FROM tb_dti
+	</select>
+
+	<!-- update -->
+	<update id="TbDtiDAO.updateTbDti_S" parameterClass="TbDtiVO">
+		<![CDATA[
+			UPDATE tb_dti
+			SET DTI_STATUS_CD=#dtiStatusCd#
+				, DTI_NAME=#dtiName#
+				, CMPT_INPUT_SDATE=#cmptInputSdate#
+				, CMPT_INPUT_EDATE=#cmptInputEdate#
+				, BSNS_SDATE=#bsnsSdate#
+				, BSNS_EDATE=#bsnsEdate#
+				, CLOSING_DATE=#closingDate#
+				, SUP_TRGET=#supTrget#
+				, INFOFC=#infofc#
+				, DTI_CN=#dtiCn#
+				, ATCH_FILE_ID=#atchFileId#		
+				, CNAME=#cname#	
+			WHERE 
+				DTI_SEQ = #dtiSeq#
+		]]>
+	</update>
+
+	<!-- delete -->
+	<delete id="TbDtiDAO.deleteTbDti" parameterClass="TbDtiVO">
+		<![CDATA[
+			UPDATE tb_dti SET 
+			DEL_TP = 'Y'
+			WHERE 
+				DTI_SEQ = #dtiSeq#
+			]]>
+	</delete>
+	
+	
+	<!-- 조건 검색 리스트 -->
+	<select id="TbDtiDAO.selectTbDti_company" parameterClass="TbDtiDefaultVO" resultClass="egovMap">
+		SELECT
+			a.DTI_SEQ
+			, DTI_STATUS_CD
+			, DTI_NAME
+			, CMPT_INPUT_SDATE
+			, CMPT_INPUT_EDATE
+			, a.CDATE
+			, a.CNAME
+		FROM tb_dti a
+		WHERE 1 = 1
+		AND a.DEL_TP = 'N'
+		<![CDATA[	AND DTI_STATUS_CD <> 'BS001' ]]>
+		<![CDATA[	AND SANCTN_CODE <> '01' ]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+		<![CDATA[	DTI_NAME LIKE CONCAT('%',#searchKeyword#,'%')]]>
+		</isEqual>
+		ORDER BY a.CDATE DESC
+		limit #firstIndex#, #recordCountPerPage#
+	</select>
+
+	<!-- // 조건 검색 리스트 개수 -->
+	<select id="TbDtiDAO.selectbDti_cnt_company" parameterClass="TbDtiDefaultVO" resultClass="int">
+	
+		SELECT
+		COUNT(*) cnt
+		FROM tb_dti 
+		WHERE 1 = 1
+		AND DEL_TP = 'N'
+		<![CDATA[	AND DTI_STATUS_CD <> 'BS001' ]]>
+		<![CDATA[	AND SANCTN_CODE <> '01' ]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+		<![CDATA[	DTI_NAME LIKE CONCAT('%',#searchKeyword#,'%')]]>
+		</isEqual>
+		limit #firstIndex#, #recordCountPerPage#
+	</select>
+	
+</sqlMap>

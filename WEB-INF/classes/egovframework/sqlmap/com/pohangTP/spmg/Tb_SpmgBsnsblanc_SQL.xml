@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Bsnspblanc">
+
+	<typeAlias alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap" />
+	<typeAlias alias="BsnspblancDefaultVO" type="egovframework.com.pohangTp.TbSpmg.service.BsnspblancDefaultVO" />
+	<typeAlias alias="BsnspblancVO" type="egovframework.com.pohangTp.TbSpmg.service.BsnspblancVO" />
+	<typeAlias alias="TbBsnsProgressCmtVO" type="egovframework.com.pohangTp.TbSpmg.service.TbBsnsProgressCmtVO" />
+	<typeAlias alias="TbSpmgProgressiveVO" type="egovframework.com.pohangTp.TbSpmg.service.TbSpmgProgressiveVO" />
+
+	<!-- <typeAlias alias="bsnspblancSerarchVO" type="egovframework.com.pohangTp.TbSpmg.service.bsnspblancDefaultVO"/> // -->
+
+
+	<resultMap id="BsnspblancList" class="egovframework.com.pohangTp.TbSpmg.service.BsnspblancVO">
+		<result property="bsnsPblanc" column="BSNS_PBLANC" columnIndex="0" />
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" columnIndex="1" />
+		<result property="taskReqstName" column="TASK_REQST_NAME" columnIndex="2" />
+		<result property="bsnsNum" column="BSNS_NUM" columnIndex="3" />
+		<result property="bsnsStatusCd" column="BSNS_STATUS_CD" columnIndex="4" />
+		<result property="bsnsName" column="BSNS_NAME" columnIndex="5" />
+		<result property="cmptInputSdate" column="CMPT_INPUT_SDATE" columnIndex="6" />
+		<result property="cmptInputEdate" column="CMPT_INPUT_EDATE" columnIndex="7" />
+		<result property="bsnsSdate" column="BSNS_SDATE" columnIndex="8" />
+		<result property="bsnsEdate" column="BSNS_EDATE" columnIndex="9" />
+		<result property="closingDate" column="CLOSING_DATE" columnIndex="10" />
+		<result property="supTrget" column="SUP_TRGET" columnIndex="11" />
+		<result property="infofc" column="INFOFC" columnIndex="12" />
+		<result property="pblancCn" column="PBLANC_CN" columnIndex="13" />
+		<result property="atchFileId" column="ATCH_FILE_ID" columnIndex="14" />
+		<result property="taskCount" column="TASK_COUNT" columnIndex="15" />
+		<result property="cdate" column="CDATE" columnIndex="16" />
+		<result property="cname" column="CNAME" columnIndex="17" />
+		<result property="corgnztId" column="CORGNZT_ID" columnIndex="18" />
+		<result property="sanctnCode" column="SANCTN_CODE" columnIndex="19" />
+	</resultMap>
+
+	<resultMap id="BsnspblancLDetail" class="egovframework.com.pohangTp.TbSpmg.service.BsnspblancVO">
+		<result property="bsnsPblanc" column="BSNS_PBLANC" columnIndex="0" />
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" columnIndex="1" />
+		<result property="taskReqstName" column="TASK_REQST_NAME" columnIndex="2" />
+		<result property="bsnsNum" column="BSNS_NUM" columnIndex="3" />
+		<result property="bsnsStatusCd" column="BSNS_STATUS_CD" columnIndex="4" />
+		<result property="bsnsName" column="BSNS_NAME" columnIndex="5" />
+		<result property="cmptInputSdate" column="CMPT_INPUT_SDATE" columnIndex="6" />
+		<result property="cmptInputEdate" column="CMPT_INPUT_EDATE" columnIndex="7" />
+		<result property="bsnsSdate" column="BSNS_SDATE" columnIndex="8" />
+		<result property="bsnsEdate" column="BSNS_EDATE" columnIndex="9" />
+		<result property="closingDate" column="CLOSING_DATE" columnIndex="10" />
+		<result property="supTrget" column="SUP_TRGET" columnIndex="11" />
+		<result property="infofc" column="INFOFC" columnIndex="12" />
+		<result property="pblancCn" column="PBLANC_CN" columnIndex="13" />
+		<result property="atchFileId" column="ATCH_FILE_ID" columnIndex="14" />
+		<result property="taskCount" column="TASK_COUNT" columnIndex="15" />
+		<result property="cdate" column="CDATE" columnIndex="16" />
+		<result property="cname" column="CNAME" columnIndex="17" />
+		<result property="corgnztId" column="CORGNZT_ID" columnIndex="18" />
+		<result property="sanctnCode" column="SANCTN_CODE" columnIndex="19" />
+	</resultMap>
+
+	<resultMap id="TbSpmgProgressiveList" class="TbSpmgProgressiveVO">
+		<result property="bsnsPblanc" column="BSNS_PBLANC" />
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" />
+		<result property="bsnsNum" column="BSNS_NUM" />
+		<result property="bsnsName" column="BSNS_NAME" />
+		<result property="bsnsSdate" column="BSNS_SDATE" />
+		<result property="bsnsEdate" column="BSNS_EDATE" />
+		<result property="bsnsNumber" column="bsnsNumber" />
+		<result property="recsNum" column="recsNum" />
+	</resultMap>
+		
+	<resultMap id="tbBsnsProgressCmt" class="egovframework.com.pohangTp.TbSpmg.service.TbBsnsProgressCmtVO">
+		<result property="bsnsPblanc" column="BSNS_PBLANC" />	
+		<result property="bsnsName" column="BSNS_NAME" />
+		<result property="year" column="YEAR" />
+		<result property="month" column="MONTH" />
+		<result property="comment" column="COMMENT" />
+	</resultMap>
+		<resultMap id="tbBsnsProgressCmt2" class="egovframework.com.pohangTp.TbSpmg.service.TbBsnsProgressCmtVO">
+		<result property="bsnsPblanc" column="BSNS_PBLANC" />	
+		<result property="bsnsName" column="BSNS_NAME" />
+		<result property="year" />		
+	</resultMap>
+
+	<!-- 삽입 -->
+	<insert id="BsnspblancDAO.insertBsnspblanc_S">
+		<![CDATA[
+			INSERT INTO tb_spmgbsnspblanc (
+				 BSNS_PBLANC
+				  , TASK_REQST_SEQ
+				  , BSNS_NUM
+				  , BSNS_STATUS_CD
+				  , BSNS_NAME
+				  , CMPT_INPUT_SDATE
+				  , CMPT_INPUT_EDATE
+				  , BSNS_SDATE
+				  , BSNS_EDATE
+				  , CLOSING_DATE
+				  , SUP_TRGET
+				  , INFOFC
+				  , PBLANC_CN
+				  , ATCH_FILE_ID
+				  , CDATE
+				  , CNAME
+				  , SANCTN_CODE
+				  , CORGNZT_ID
+				  , ESNTL_ID
+			)
+			VALUES
+			(
+					#bsnsPblanc#
+				  , #taskReqstSeq#
+				  , #bsnsNum#
+				  , #bsnsStatusCd#
+				  , #bsnsName#
+				  , #cmptInputSdate#
+				  , #cmptInputEdate#
+				  , #bsnsSdate#
+				  , #bsnsEdate#
+				  , #closingDate#
+				  , #supTrget#
+				  , #infofc#
+				  , #pblancCn#
+				  , #atchFileId#
+				  , SYSDATE()
+				  , #cname#
+				  , #sanctnCode#
+				  , #corgnztId#
+				  , #uniqId#
+			)
+		]]>
+	</insert>
+
+	<!-- 조건 검색 리스트 -->
+	<select id="BsnspblancDAO.selectBsnspblanc_S" parameterClass="BsnspblancDefaultVO" resultMap="BsnspblancList">
+		SELECT
+		BSNS_PBLANC
+		, TASK_REQST_SEQ
+		,(
+		SELECT
+		TASK_NAME_KO
+		FROM tb_sdrstaskreqst
+		WHERE tb_sdrstaskreqst.TASK_REQST_SEQ = tb_spmgbsnspblanc.TASK_REQST_SEQ
+		)
+		TASK_REQST_NAME
+		, BSNS_NUM
+		, BSNS_STATUS_CD
+		, BSNS_NAME
+		, CMPT_INPUT_SDATE
+		, CMPT_INPUT_EDATE
+		, BSNS_SDATE
+		, BSNS_EDATE
+		, CLOSING_DATE
+		, SUP_TRGET
+		, INFOFC
+		,
+		PBLANC_CN
+		, ATCH_FILE_ID
+		, (
+		SELECT
+		count(TASK_SEQ) AS task_count
+		FROM tb_spmgtask
+		WHERE tb_spmgtask.BSNS_PBLANC = tb_spmgbsnspblanc.BSNS_PBLANC and tb_spmgtask.DEL_TP = 'N'
+		)
+		TASK_COUNT
+		, CDATE
+		, CNAME
+		, CORGNZT_ID
+		, SANCTN_CODE
+		FROM tb_spmgbsnspblanc
+		WHERE DEL_TP = 'N'
+		<isEqual prepend="AND" property="pageTp" compareValue="">
+			BSNS_STATUS_CD = 'BS002'
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="09">
+			<![CDATA[	SANCTN_CODE <> '01' ]]>
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="02">
+			<![CDATA[	SANCTN_CODE <> '01' ]]>
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="09">
+				1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="04">
+			BSNS_STATUS_CD = 'BS003'
+		</isEqual>
+		<isNotNull property="searchCondition">
+			<isEqual prepend="AND" property="searchCondition" compareValue="4">
+				date(now()) BETWEEN CMPT_INPUT_SDATE AND CMPT_INPUT_EDATE
+				AND BSNS_STATUS_CD
+				= 'BS002'
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="5">
+				date(now()) > CMPT_INPUT_EDATE
+			</isEqual>
+		</isNotNull>
+		<isEqual prepend="AND" property="searchCondition2" compareValue="1">
+			BSNS_NUM = #searchKeyword#
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition2" compareValue="2">
+			BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition2" compareValue="3">
+			CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		ORDER BY BSNS_PBLANC DESC
+		limit #firstIndex#, #recordCountPerPage#
+	</select>
+
+	<!-- // 조건 검색 리스트 개수 -->
+	<select id="BsnspblancDAO.selectBsnspblanc_cnt" parameterClass="BsnspblancDefaultVO" resultClass="int">
+		SELECT
+		COUNT(*) cnt
+		FROM tb_spmgbsnspblanc
+		WHERE DEL_TP = 'N'
+		<isEqual prepend="AND" property="pageTp" compareValue="">
+			BSNS_STATUS_CD = 'BS002'
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="09">
+			<![CDATA[	SANCTN_CODE <> '01' ]]>
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="02">
+			<![CDATA[	SANCTN_CODE <> '01' ]]>
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="09">
+				1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		</isEqual>
+		<isEqual prepend="AND" property="pageTp" compareValue="04">
+			BSNS_STATUS_CD = 'BS003'
+		</isEqual>
+		<isNotNull property="searchCondition">
+			<isEqual prepend="AND" property="searchCondition" compareValue="4">
+				date(now()) BETWEEN CMPT_INPUT_SDATE AND CMPT_INPUT_EDATE
+				AND BSNS_STATUS_CD
+				= 'BS002'
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="5">
+				date(now()) > CMPT_INPUT_EDATE
+			</isEqual>
+		</isNotNull>
+		<isEqual prepend="AND" property="searchCondition2" compareValue="1">
+			BSNS_NUM = #searchKeyword#
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition2" compareValue="2">
+			BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition2" compareValue="3">
+			CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+	</select>
+
+	<!-- 날짜: 20160811 작성자: 채종욱 목적: tb_spmgbsnspblanc에서 BSNS_PBLANC에 해당하는 내용 가져오기 변경내용: 20160817 연구성과 -진행과제의 내용을 불러오기 위한 부분 추가 tb_sdrstaskreqst 테이블에서 PROGRS_STTUS(상태)가
+		4인 값 // -->
+	<select id="BsnspblancDAO.selectBsnspblanc_Detail" parameterClass="BsnspblancVO" resultMap="BsnspblancLDetail">
+		<![CDATA[
+			SELECT
+				BSNS_PBLANC
+				, TASK_REQST_SEQ
+        		,(
+            		SELECT
+              			TASK_NAME_KO
+            		FROM tb_sdrstaskreqst
+            		WHERE tb_sdrstaskreqst.TASK_REQST_SEQ = tb_spmgbsnspblanc.TASK_REQST_SEQ
+        		) TASK_REQST_NAME
+				, BSNS_NUM
+				, BSNS_STATUS_CD
+				, BSNS_NAME
+				, CMPT_INPUT_SDATE
+				, CMPT_INPUT_EDATE
+				, BSNS_SDATE
+				, BSNS_EDATE
+				, CLOSING_DATE
+				, SUP_TRGET
+				, INFOFC
+				, PBLANC_CN
+				, ATCH_FILE_ID
+				, (
+						SELECT
+  							count(TASK_SEQ) AS task_count
+						FROM tb_spmgtask
+						WHERE  tb_spmgtask.BSNS_PBLANC = tb_spmgbsnspblanc.BSNS_PBLANC AND tb_spmgtask.DEL_TP = 'N'
+				) TASK_COUNT
+				, CDATE
+				, CNAME
+				, CORGNZT_ID
+				, SANCTN_CODE
+			FROM tb_spmgbsnspblanc
+			WHERE
+				BSNS_PBLANC = #bsnsPblanc#
+			]]>
+	</select>
+
+	<select id="BsnspblancDAO.selectBsnspblanc_progres" parameterClass="BsnspblancDefaultVO" resultMap="TbSpmgProgressiveList">
+		SELECT
+		a.BSNS_PBLANC
+		,a.TASK_REQST_SEQ
+		,a.BSNS_NUM
+		,a.BSNS_NAME
+		,a.BSNS_SDATE
+		,a.BSNS_EDATE
+		,(SELECT count(*) FROM tb_spmgtask b inner JOIN tb_spmgevltask
+		c ON b.TASK_SEQ = c.TASK_SEQ and c.PSEXAM_CD = 2 and b.DEL_TP = 'N' where a.BSNS_PBLANC = b.BSNS_PBLANC) as
+		bsnsNumber
+		,(SELECT count(*) FROM tb_spmgsupbsnsrecs d where a.BSNS_PBLANC = d.BSNS_PBLACN) as recsNum
+		FROM tb_spmgbsnspblanc a inner join tb_spmgevl b on a.BSNS_PBLANC
+		= b.BSNS_PBLANC and a.BSNS_STATUS_CD =
+		'BS002' and b.SVL_LAST = 1
+		where 1 = AUTHOR_CHECK_USER(a.ESNTL_ID, #uniqId#)
+		and a.DEL_TP = 'N'
+		<isNotNull property="searchCondition">
+			<isNotEmpty property="searchCondition">
+				<isEqual prepend="AND" property="searchCondition" compareValue="1">
+					a.BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+				</isEqual>
+				<isEqual prepend="AND" property="searchCondition" compareValue="2">
+					a.BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+				</isEqual>
+				<isEqual prepend="AND" property="searchCondition" compareValue="3">
+					a.CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+				</isEqual>
+			</isNotEmpty>
+		</isNotNull>
+		LIMIT #recordCountPerPage# OFFSET #firstIndex#
+
+	</select>
+
+	<select id="BsnspblancDAO.selectBsnspblanc_progres_cnt" parameterClass="BsnspblancDefaultVO" resultClass="int">
+		SELECT
+		count(*)
+		FROM tb_spmgbsnspblanc a inner join tb_spmgevl b on a.BSNS_PBLANC = b.BSNS_PBLANC and a.BSNS_STATUS_CD = 'BS002' and b.SVL_LAST = 1
+		WHERE 1 = AUTHOR_CHECK_USER(a.ESNTL_ID, #uniqId#)
+		and a.DEL_TP = 'N'
+		<isNotNull property="searchCondition">
+			<isNotEmpty property="searchCondition">
+				<isEqual prepend="AND" property="searchCondition" compareValue="1">
+					a.BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+				</isEqual>
+				<isEqual prepend="AND" property="searchCondition" compareValue="2">
+					a.BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+				</isEqual>
+				<isEqual prepend="AND" property="searchCondition" compareValue="3">
+					a.CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+				</isEqual>
+			</isNotEmpty>
+		</isNotNull>
+	</select>
+
+	<select id="BsnspblancDAO.selectBsnspblanc_complt" parameterClass="BsnspblancDefaultVO" resultClass="egovMap">
+		SELECT
+			a.BSNS_PBLANC
+			,a.BSNS_NUM
+			,a.BSNS_NAME
+			,a.BSNS_SDATE
+			,a.BSNS_EDATE
+			,(SELECT count(*) FROM tb_spmgtask b inner JOIN tb_spmgevltask c ON b.TASK_SEQ =
+			c.TASK_SEQ and
+			c.PSEXAM_CD = 2 where a.BSNS_PBLANC = b.BSNS_PBLANC and b.TASK_STATUS_CD = 'TS006') as staus01
+			,(SELECT count(*) FROM tb_spmgtask b inner JOIN tb_spmgevltask c ON b.TASK_SEQ = c.TASK_SEQ and c.PSEXAM_CD = 2 where a.BSNS_PBLANC = b.BSNS_PBLANC and	b.TASK_STATUS_CD = 'TS007') as staus02
+			,(SELECT count(*) FROM tb_spmgtask b inner JOIN tb_spmgevltask c ON b.TASK_SEQ = c.TASK_SEQ and c.PSEXAM_CD = 2 where a.BSNS_PBLANC = b.BSNS_PBLANC and b.TASK_STATUS_CD = 'TS008') as staus03
+			, SANCTN_CODE
+		FROM tb_spmgbsnspblanc a inner join tb_spmgevl b on (a.BSNS_PBLANC = b.BSNS_PBLANC and
+			a.BSNS_STATUS_CD = 'BS003' and b.SVL_LAST = 1)
+		where
+			1 = AUTHOR_CHECK_USER(a.ESNTL_ID, #uniqId#)
+		AND a.DEL_TP = 'N'
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+			a.BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+			a.BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="3">
+			a.CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		LIMIT #recordCountPerPage# OFFSET #firstIndex#
+
+	</select>
+
+	<select id="BsnspblancDAO.selectBsnspblanc_complt_cnt" parameterClass="BsnspblancDefaultVO" resultClass="int">
+		SELECT
+		count(*)
+		FROM tb_spmgbsnspblanc a inner join tb_spmgevl b on (a.BSNS_PBLANC = b.BSNS_PBLANC and a.BSNS_STATUS_CD = 'BS003' and b.SVL_LAST = 1)
+		WHERE 1 = AUTHOR_CHECK_USER(a.ESNTL_ID, #uniqId#)
+		and a.DEL_TP = 'N'
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+			a.BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+			a.BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="3">
+			a.CNAME LIKE CONCAT('%',#searchKeyword#,'%')
+		</isEqual>
+	</select>
+
+
+	<!-- Total count -->
+	<select id="BsnspblancDAO.selectBsnspblanc_totalCnt" resultClass="int">
+		SELECT COUNT(*) FROM tb_spmgbsnspblanc
+	</select>
+
+	<!-- update -->
+	<update id="BsnspblancDAO.updateBsnspblanc_S" parameterClass="BsnspblancVO">
+		<![CDATA[
+			UPDATE tb_spmgbsnspblanc
+			SET  TASK_REQST_SEQ=#taskReqstSeq#
+				, BSNS_NUM=#bsnsNum#
+				, BSNS_STATUS_CD=#bsnsStatusCd#
+				, BSNS_NAME=#bsnsName#
+				, CMPT_INPUT_SDATE=#cmptInputSdate#
+				, CMPT_INPUT_EDATE=#cmptInputEdate#
+				, BSNS_SDATE=#bsnsSdate#
+				, BSNS_EDATE=#bsnsEdate#
+				, CLOSING_DATE=#closingDate#
+				, SUP_TRGET=#supTrget#
+				, INFOFC=#infofc#
+				, PBLANC_CN=#pblancCn#
+				, ATCH_FILE_ID=#atchFileId#
+			WHERE
+				BSNS_PBLANC = #bsnsPblanc#
+		]]>
+	</update>
+
+	<update id="BsnspblancDAO.updateBsnspblanc_Apply" parameterClass="BsnspblancVO">
+		<![CDATA[
+			UPDATE tb_spmgbsnspblanc
+			SET  BSNS_STATUS_CD= 'BS003'
+			WHERE
+				BSNS_PBLANC = #bsnsPblanc#
+		]]>
+	</update>
+
+
+	<!-- delete -->
+	<delete id="BsnspblancDAO.deleteBsnspblanc_S" parameterClass="BsnspblancVO">
+		<![CDATA[
+			UPDATE tb_spmgbsnspblanc SET
+			DEL_TP = 'Y'
+			WHERE
+				BSNS_PBLANC = #bsnsPblanc#
+			]]>
+	</delete>
+
+	<select id="BsnspblancDAO.selectBsnspblanc_checkAuth" parameterClass="BsnspblancVO" resultClass="int">
+		SELECT
+			COUNT(*)
+		FROM tb_spmgbsnspblanc
+		WHERE
+			1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		AND
+			BSNS_PBLANC = #bsnsPblanc#
+	</select>
+
+	<select id="BsnspblancDAO.selectIsTask" parameterClass="BsnspblancVO" resultClass="int">
+		SELECT COUNT(*)
+		FROM
+			 tb_spmgcomlist
+		WHERE  TS_CORGNZT_ID in (select ESNTL_ID from comtnentrprsmber where FIRST_ESNTL_ID = (select FIRST_ESNTL_ID from comtnentrprsmber where ESNTL_ID = #uniqId#))
+		AND
+			BSNS_PBLANC = #bsnsPblanc#
+		AND
+			t_del_tp = 'N'
+	</select>
+	
+	<insert id="BsnspblancDAO.insertBsnsProgressCmt">
+		INSERT INTO TB_BSNSPROGRESSCMT
+		(BSNS_PBLANC
+		,BSNS_NAME
+		,YEAR
+		,MONTH
+		,COMMENT)
+		VALUES
+		(#bsnsPblanc#
+		,#bsnsName#
+		,#year#
+		,#month#
+		,#comment#)
+	</insert>
+	
+	<update id="BsnspblancDAO.updateBsnsProgressCmt">
+		UPDATE TB_BSNSPROGRESSCMT
+		SET
+		,BSNS_NAME = #bsnsName#
+		,YEAR = #year#
+		,MONTH = #month#
+		,COMMENT = #comment#
+	</update>
+	
+	<select id="BsnspblancDAO.selectBsnsProgressCmt" resultMap="tbBsnsProgressCmt">
+		SELECT 
+			BSNS_PBLANC
+			,BSNS_NAME
+			,YEAR
+			,MONTH
+			,COMMENT
+		FROM TB_BSNSPROGRESSCMT
+		where BSNS_PBLANC = #bsnsPblanc#
+		ORDER BY YEAR*1 , MONTH*1
+	</select>
+	
+	<select id="BsnspblancDAO.selectBsnsProgressCmtGroupBy" resultMap="tbBsnsProgressCmt2">
+		SELECT 
+			BSNS_PBLANC
+			,BSNS_NAME
+			,BSNS_NUM as YEAR
+		FROM tb_spmgbsnspblanc
+		WHERE DEL_TP = 'N'
+	</select>
+	
+	<delete id="BsnspblancDAO.deleteBsnsProgressCmt">
+		DELETE FROM TB_BSNSPROGRESSCMT
+	    WHERE BSNS_PBLANC = #bsnsPblanc#
+	
+	</delete>
+</sqlMap>

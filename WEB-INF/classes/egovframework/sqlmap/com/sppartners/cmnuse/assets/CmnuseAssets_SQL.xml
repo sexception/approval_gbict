@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.cmnuseAssets">
+
+	<typeAlias alias="CmnuseAssets"   type="egovframework.com.sppartners.cmnuse.assets.service.CmnuseAssets" />
+	<typeAlias alias="CmnuseAssetsVO" type="egovframework.com.sppartners.cmnuse.assets.service.CmnuseAssetsVO" />
+	<typeAlias alias="AssetsHist"     type="egovframework.com.sppartners.cmnuse.assets.service.AssetsHist" />
+	<typeAlias alias="AssetsHistVO"   type="egovframework.com.sppartners.cmnuse.assets.service.AssetsHistVO" />
+
+	<resultMap id="cmnuseAssetsResult" class="CmnuseAssetsVO">
+		<result property="cmnuseassetsId"  column="CMNUSEASSETS_ID"   />
+		<result property="assetsCode"      column="ASSETS_CODE"       />
+		<result property="assetsNm"        column="ASSETS_NM"         />
+		<result property="manageDept"      column="MANAGE_DEPT"       />
+		<result property="frstRegisterId"  column="FRST_REGISTER_ID"  />
+		<result property="frstRegistPnttm" column="FRST_REGIST_PNTTM" />
+		<result property="lastUpdusrId"    column="LAST_UPDUSR_ID"    />
+		<result property="lastUpdtPnttm"   column="LAST_UPDT_PNTTM"   />
+		<result property="rowCount"        column="rowCount"   />
+		<result property="manageDeptNm"    column="MANAGE_DEPT_NM"    />
+	</resultMap>
+
+	<!-- 엑셀 -->
+	<resultMap id="cmnuseAssetsExcelResult" class="CmnuseAssets">
+		<result property="cmnuseassetsId"  column="CMNUSEASSETS_ID"   />
+		<result property="assetsCode"      column="ASSETS_CODE"       />
+		<result property="assetsNm"        column="ASSETS_NM"         />
+		<result property="manageDept"      column="MANAGE_DEPT"       />
+		<result property="frstRegisterId"  column="FRST_REGISTER_ID"  />
+		<result property="frstRegistPnttm" column="FRST_REGIST_PNTTM" />
+		<result property="lastUpdusrId"    column="LAST_UPDUSR_ID"    />
+		<result property="lastUpdtPnttm"   column="LAST_UPDT_PNTTM"   />
+		<result property="manageDeptNm"    column="MANAGE_DEPT_NM"    />
+	</resultMap>
+
+	<resultMap id="assetsHistResult" class="AssetsHistVO">
+		<result property="assetshistId"    column="ASSETSHIST_ID"     />
+		<result property="cmnuseassetsId"  column="CMNUSEASSETS_ID"   />
+		<result property="assetsHistCn"    column="ASSETS_HIST_CN"    />
+		<result property="frstRegisterId"  column="FRST_REGISTER_ID"  />
+		<result property="frstRegisterNm"  column="FRST_REGISTER_NM"  />
+		<result property="frstRegistPnttm" column="FRST_REGIST_PNTTM" />
+		<result property="lastUpdusrId"    column="LAST_UPDUSR_ID"    />
+		<result property="lastUpdtPnttm"   column="LAST_UPDT_PNTTM"   />
+	</resultMap>
+
+	<select id="cmnuseAssetsDAO.selectCmnuseAssetsList" parameterClass="CmnuseAssetsVO" resultMap="cmnuseAssetsResult">
+	<![CDATA[
+		SELECT @RNUM:=@RNUM+1 AS rowCount,
+			CMNUSEASSETS_ID,
+			ASSETS_CODE,
+			ASSETS_NM,
+			MANAGE_DEPT,
+			(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.MANAGE_DEPT) AS MANAGE_DEPT_NM,
+			FRST_REGISTER_ID,
+			FRST_REGIST_PNTTM,
+			LAST_UPDUSR_ID,
+			LAST_UPDT_PNTTM
+		FROM (select @RNUM:=0) R, SP_TNCMNUSEASSETS A 
+		WHERE 1=1 ]]>
+
+		<isEqual prepend="AND" property="searchCondition" compareValue="ALL">
+		<![CDATA[
+			binary(A.ASSETS_CODE) LIKE CONCAT('%', #searchKeyword#, '%')
+			OR binary(A.ASSETS_NM) LIKE CONCAT('%', #searchKeyword#, '%')
+		]]>
+		</isEqual>
+
+		<isEqual prepend="AND" property="searchCondition" compareValue="CODE">
+		<![CDATA[	binary(A.ASSETS_CODE) LIKE CONCAT('%', #searchKeyword#, '%') ]]>
+		</isEqual>
+
+		<isEqual prepend="AND" property="searchCondition" compareValue="NAME">
+		<![CDATA[	binary(A.ASSETS_NM) LIKE CONCAT('%', #searchKeyword#, '%') ]]>
+		</isEqual>
+
+		<![CDATA[
+		ORDER BY FRST_REGIST_PNTTM DESC
+		LIMIT #recordCountPerPage# OFFSET #firstIndex# ]]> 
+	</select>
+
+	<select id="cmnuseAssetsDAO.selectCmnuseAssetsListTotCnt" parameterClass="CmnuseAssets" resultClass="int">
+	<![CDATA[
+		SELECT COUNT(*) totcnt
+		FROM SP_TNCMNUSEASSETS A
+		WHERE 1=1 ]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="ALL">
+		<![CDATA[
+			binary(A.ASSETS_CODE) LIKE CONCAT('%', #searchKeyword#, '%')
+			OR binary(A.ASSETS_NM) LIKE CONCAT('%', #searchKeyword#, '%')
+		]]>
+		</isEqual>
+
+		<isEqual prepend="AND" property="searchCondition" compareValue="CODE">
+		<![CDATA[	binary(A.ASSETS_CODE) LIKE CONCAT('%', #searchKeyword#, '%') ]]>
+		</isEqual>
+
+		<isEqual prepend="AND" property="searchCondition" compareValue="NAME">
+		<![CDATA[	binary(A.ASSETS_NM) LIKE CONCAT('%', #searchKeyword#, '%') ]]>
+		</isEqual>
+	</select>
+
+	<select id="cmnuseAssetsDAO.selectCmnuseAssets" parameterClass="CmnuseAssets" resultClass="CmnuseAssetsVO">
+	<![CDATA[
+		SELECT A.CMNUSEASSETS_ID AS cmnuseassetsId,
+			A.ASSETS_CODE AS assetsCode,
+			A.ASSETS_NM AS assetsNm,
+			A.MANAGE_DEPT AS manageDept,
+			(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.MANAGE_DEPT) AS manageDeptNm,
+			A.FRST_REGISTER_ID AS frstRegisterId,
+			A.FRST_REGIST_PNTTM AS frstRegistPnttm,
+			A.LAST_UPDUSR_ID AS lastUpdusrId,
+			A.LAST_UPDT_PNTTM AS lastUpdtPnttm
+		FROM SP_TNCMNUSEASSETS A
+		WHERE CMNUSEASSETS_ID = #cmnuseassetsId#
+	]]>
+	</select>
+
+	<insert id="cmnuseAssetsDAO.insertCmnuseAssets" parameterClass="CmnuseAssets">
+	<![CDATA[
+		INSERT INTO SP_TNCMNUSEASSETS(
+			CMNUSEASSETS_ID,
+			ASSETS_CODE,
+			ASSETS_NM,
+			MANAGE_DEPT,
+			FRST_REGISTER_ID,
+			FRST_REGIST_PNTTM
+		)
+		VALUES (
+			#cmnuseassetsId#,
+			#assetsCode#,
+			#assetsNm#,
+			#manageDept#,
+			#frstRegisterId#,
+			now()
+		)
+	]]>
+	</insert>
+
+	<update id="cmnuseAssetsDAO.updatecmnuseAssets" parameterClass="CmnuseAssets">
+	<![CDATA[
+		UPDATE SP_TNCMNUSEASSETS
+		SET ASSETS_CODE = #assetsCode#,
+			ASSETS_NM = #assetsNm#,
+			MANAGE_DEPT = #manageDept#,
+			LAST_UPDUSR_ID = #lastUpdusrId#,
+			LAST_UPDT_PNTTM = now()
+		WHERE CMNUSEASSETS_ID = #cmnuseassetsId#
+	]]>
+	</update>
+
+	<delete id="cmnuseAssetsDAO.deleteCmnuseAssets" parameterClass="CmnuseAssets">
+	<![CDATA[
+		DELETE FROM SP_TNCMNUSEASSETS
+		WHERE CMNUSEASSETS_ID = #cmnuseassetsId#
+	]]>
+	</delete>
+
+	<select id="cmnuseAssetsDAO.selectAssetsHistList" parameterClass="AssetsHistVO" resultMap="assetsHistResult">
+	<![CDATA[
+		SELECT
+			a.ASSETSHIST_ID,
+			a.CMNUSEASSETS_ID,
+			a.ASSETS_HIST_CN,
+			a.FRST_REGISTER_ID,
+			(SELECT USER_NM FROM COMTNEMPLYRINFO WHERE ESNTL_ID = a.FRST_REGISTER_ID) AS FRST_REGISTER_NM,
+			a.FRST_REGIST_PNTTM,
+			a.LAST_UPDUSR_ID,
+			a.LAST_UPDT_PNTTM
+		FROM SP_TNASSETSHIST a
+		WHERE a.CMNUSEASSETS_ID = #cmnuseassetsId#
+		ORDER BY a.FRST_REGIST_PNTTM DESC
+	]]>
+	</select>
+
+	<insert id="cmnuseAssetsDAO.insertAssetsHist" parameterClass="AssetsHist">
+	<![CDATA[
+		INSERT INTO SP_TNASSETSHIST(
+			ASSETSHIST_ID,
+			CMNUSEASSETS_ID,
+			ASSETS_HIST_CN,
+			FRST_REGISTER_ID,
+			FRST_REGIST_PNTTM
+		)
+		VALUES (
+			#assetshistId#,
+			#cmnuseassetsId#,
+			#assetsHistCn#,
+			#frstRegisterId#,
+			now()
+		)
+	]]>
+	</insert>
+
+	<update id="cmnuseAssetsDAO.updateAssetsHist" parameterClass="AssetsHist">
+	<![CDATA[
+		UPDATE SP_TNASSETSHIST
+		SET ASSETS_HIST_CN = #assetsHistCn#,
+			LAST_UPDUSR_ID = #lastUpdusrId#,
+			LAST_UPDT_PNTTM = now()
+		WHERE ASSETSHIST_ID = #assetshistId#
+	]]>
+	</update>
+
+	<delete id="cmnuseAssetsDAO.deleteAssetsHist" parameterClass="AssetsHist">
+	<![CDATA[
+		DELETE FROM SP_TNASSETSHIST
+		WHERE ASSETSHIST_ID = #assetshistId#
+	]]>
+	</delete>
+
+	<select id="cmnuseAssetsDAO.cmnuAssetsExcel" resultMap="cmnuseAssetsExcelResult">
+	<![CDATA[
+		SELECT
+			CMNUSEASSETS_ID,
+			ASSETS_CODE,
+			ASSETS_NM,
+			MANAGE_DEPT,
+			(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.MANAGE_DEPT) AS MANAGE_DEPT_NM,
+			FRST_REGISTER_ID,
+			FRST_REGIST_PNTTM,
+			LAST_UPDUSR_ID,
+			LAST_UPDT_PNTTM
+		FROM SP_TNCMNUSEASSETS A 
+		ORDER BY FRST_REGIST_PNTTM DESC
+	]]>
+	</select>
+</sqlMap>

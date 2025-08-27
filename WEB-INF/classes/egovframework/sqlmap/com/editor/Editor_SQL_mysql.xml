@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Editor">
+	<insert id="EditorDAO.insertEditorFile" parameterClass="froala.editor.EditorFileVO">
+		<![CDATA[
+		INSERT INTO TNFILE
+		(
+			FILE_ID
+			, FULL_PATH
+			, ORIGIN_FILE_NM
+			, SYS_FILE_NM
+			, UPLOAD_DIR
+			, FILE_SIZE
+			, MIME
+			, FILE_EXTSN
+			, LINK
+		)
+		VALUES
+		(
+			#fileId#
+			, #fullPath#
+			, #originFileNm#
+			, #sysFileNm#
+			, #uploadDir#
+			, #fileSize#
+			, #mime#
+			, #fileExtsn#
+			, #link#
+		)
+		]]>
+	</insert>
+
+	<update id="EditorDAO.updateEditorFile" parameterClass="froala.editor.EditorFileVO">
+		<![CDATA[
+		UPDATE TNFILE SET
+			LINK = #link#
+		WHERE	FILE_ID = #fileId#
+		]]>
+	</update>
+
+	<delete id="EditorDAO.deleteEditorFile" parameterClass="string">
+		<![CDATA[
+		DELETE FROM TNFILE
+		WHERE	FILE_ID = #fileId#
+		]]>
+	</delete>
+
+	<select id="EditorDAO.selectEditorFile" parameterClass="string" resultClass="froala.editor.EditorFileVO">
+		<![CDATA[
+		SELECT	FILE_ID as "fileId"
+				, LINK as "link"
+				, FULL_PATH as "fullPath"
+				, FILE_EXTSN as "fileExtsn"
+				, ORIGIN_FILE_NM as "originFileNm"
+				, SYS_FILE_NM as "sysFileNm"
+				, UPLOAD_DIR as "uploadDir"
+				, FILE_SIZE as "fileSize"
+				, MIME as "mime"
+		FROM	TNFILE
+		WHERE	FILE_ID = #fileId#
+		]]>
+	</select>
+</sqlMap>

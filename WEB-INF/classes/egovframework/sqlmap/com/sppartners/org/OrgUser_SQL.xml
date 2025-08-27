@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.orgUser">
+
+	<typeAlias alias="OrgUser" type="egovframework.com.sppartners.org.user.vo.User" />
+	<typeAlias alias="OrgUserVO" type="egovframework.com.sppartners.org.user.vo.UserVO" />
+	<resultMap id="orgUserResult" class="OrgUserVO">
+		<result property="fileId"            column="FILE_ID"/>				<!-- 사용자 이미지 -->
+		<result property="offcsId"           column="OFFCS_ID"/>			<!-- 사인 이미지 -->
+		<result property="emplyrId"          column="EMPLYR_ID"/>			<!-- 사용자 로그인 아이디 -->
+		<result property="orgnztId"          column="ORGNZT_ID"/>			<!-- 부서 아이디 -->
+		<result property="orgnztNm"          column="ORGNZT_NM"/>			<!-- 부서명 -->
+		<result property="userNm"            column="USER_NM"/>				<!-- 사용자명 -->
+		<result property="password"          column="PASSWORD"/>			<!-- 패스워드 -->
+		<result property="brthdy"            column="BRTHDY"/>				<!-- 생일 -->
+		<result property="fxnum"             column="FXNUM"/>				<!-- 팩스번호 -->
+		<result property="houseAdres"        column="HOUSE_ADRES"/>			<!-- 주택주소 -->
+		<result property="passwordHint"      column="PASSWORD_HINT"/>		<!-- 패스워드 힌트 -->
+		<result property="passwordCnsr"      column="PASSWORD_CNSR"/>		<!-- 패스워드 확인 -->
+		<result property="offmTelno"         column="OFFM_TELNO"/>			<!-- 사무실 전화번호 -->
+		<result property="mbtlnum"           column="MBTLNUM"/>				<!-- 이동전화번호 -->
+		<result property="systemMail"        column="SYSTEM_MAIL"/>			<!-- 내부메일 -->
+		<result property="emailAdres"        column="EMAIL_ADRES"/>			<!-- 외부메일 -->
+		<result property="ofcpsId"           column="OFCPS_ID"/>			<!-- 직위 아이디 -->
+		<result property="ofcpsNm"           column="OFCPS_NM"/>			<!-- 직위명 -->
+		<result property="rspofcId"          column="RSPOFC_ID"/>			<!-- 직책 아이디 -->
+		<result property="rspofcNm"          column="RSPOFC_NM"/>			<!-- 직책명 -->
+		<result property="emplyrSttusCode"   column="EMPLYR_STTUS_CODE"/>	<!-- 사용자 상태 코드 -->
+		<result property="esntlId"           column="ESNTL_ID"/>			<!-- 고유 ID -->
+		<result property="author"            column="AUTHOR"/>				<!-- 권한 -->
+		<result property="sbscrbDe"          column="SBSCRB_DE"/>			<!-- 가입입자 -->
+		<result property="encpn"             column="ENCPN"/>				<!-- 입사일 -->
+		<result property="ctsId"             column="CTS_ID"/>				<!-- 겸직 ID -->
+		<result property="emplNo"            column="EMPL_NO"/>				<!-- 사원번호 X -->
+		<result property="ihidnum"           column="IHIDNUM"/>				<!-- 주민등록번호 X -->
+		<result property="sexdstnCode"       column="SEXDSTN_CODE"/>		<!-- 성별코드 X -->
+		<result property="houseEndTelno"     column="HOUSE_END_TELNO"/>		<!-- 주택 끝 전화번호 X -->
+		<result property="areaNo"            column="AREA_NO"/>				<!-- 지역번호 X -->
+		<result property="detailAdres"       column="DETAIL_ADRES"/>		<!-- 상세주소 X -->
+		<result property="zip"               column="ZIP"/>					<!-- 우편번호 X -->
+		<result property="houseMiddleTelno"  column="HOUSE_MIDDLE_TELNO"/>	<!-- 주택 중간 전화번호 X -->
+		<result property="groupId"           column="GROUP_ID"/>			<!-- 그룹 아이디 X -->
+		<result property="pstinstCode"       column="PSTINST_CODE"/>		<!-- 소속 기관 코드 X -->
+		<result property="crtfcDnValue"      column="CRTFC_DN_VALUE"/>		<!-- 인증 DN 값 ? -->
+		<result property="transferId"        column="TRANSFER_ID"/>			<!-- 공유자 아이디 -->
+		<result property="transferNm"        column="TRANSFER_NM"/>			<!-- 공유자 이름 -->
+		<result property="cubeId"            column="CUBE_ID"/>				<!-- 전표 관리 아이디 ? -->
+
+		<!-- 학력정보 -->
+		<result property="univNm"            column="UNIV_NM"/>				<!-- 학교명 -->
+		<result property="se"                column="SE"/>					<!-- 구분 -->
+		<result property="grdtnDe"           column="GRDTN_DE"/>			<!-- 졸업일자 -->
+		<result property="major"             column="MAJOR"/>				<!-- 전공 -->
+		<result property="minor"             column="MINOR"/>				<!-- 부전공 -->
+
+		<result property="loginlog"          column="LOGINLOG"/>			<!-- 최근접속일자 -->
+
+		<result property="seq"               column="SEQ"/>					<!-- 순번 -->
+		<result property="isShow"            column="IS_SHOW"/>				<!-- 숨김 여부 -->
+	</resultMap>
+
+	<!-- 겸직 정보 -->
+	<typeAlias alias="OrgCts" type="egovframework.com.sppartners.org.user.vo.OrgCts" />
+	<resultMap id="orgCtsResult" class="OrgCts">
+		<result property="esntlId"          column="ESNTL_ID"/>
+		<result property="ctsEsntlId"       column="CTS_ESNTL_ID"/>
+		<result property="orgnztId"         column="ORGNZT_ID"/>
+		<result property="rspofcId"         column="RSPOFC_ID"/>
+		<result property="orgnztNm"         column="ORGNZT_NM"/>
+		<result property="rspofcNm"         column="RSPOFC_NM"/>
+		<result property="deleteAt"         column="DELETE_AT"/>
+	</resultMap>
+
+	<!-- 사용자 패스워드 -->
+	<typeAlias alias="OrgPassword" type="egovframework.com.sppartners.org.user.vo.OrgPassword" />
+
+	<!-- 사용자 정보 -->
+	<sql id="selectUser">
+		A.FILE_ID,
+		A.OFFCS_ID,
+		A.EMPLYR_ID,
+		A.ORGNZT_ID,
+		(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.ORGNZT_ID) AS ORGNZT_NM,
+		A.USER_NM,
+		A.PASSWORD,
+		A.EMPL_NO,
+		A.IHIDNUM,
+		A.SEXDSTN_CODE,
+		A.BRTHDY,
+		A.FXNUM,
+		A.HOUSE_ADRES,
+		A.PASSWORD_HINT,
+		A.PASSWORD_CNSR,
+		A.HOUSE_END_TELNO,
+		A.AREA_NO,
+		A.DETAIL_ADRES,
+		A.ZIP,
+		A.OFFM_TELNO,
+		A.MBTLNUM,
+		A.SYSTEM_MAIL,
+		A.EMAIL_ADRES,
+		A.OFCPS_ID,
+		(SELECT CODE_NM FROM COMTCCMMNDETAILCODE WHERE CODE = A.OFCPS_ID AND CODE_ID = 'OFCPS') AS OFCPS_NM,
+		A.RSPOFC_ID,
+		(SELECT CODE_NM FROM COMTCCMMNDETAILCODE WHERE CODE = A.RSPOFC_ID AND CODE_ID = 'RSPOFC') AS RSPOFC_NM,
+		A.HOUSE_MIDDLE_TELNO,
+		A.GROUP_ID,
+		A.PSTINST_CODE,
+		A.EMPLYR_STTUS_CODE,
+		A.ESNTL_ID,
+		A.AUTHOR,
+		A.CRTFC_DN_VALUE,
+		A.SBSCRB_DE,
+		A.ENCPN,
+		A.UNIV_NM,
+		A.SE,
+		A.GRDTN_DE,
+		A.MAJOR,
+		A.MINOR,
+		A.TRANSFER_ID,
+		A.TRANSFER_NM,
+		A.CUBE_ID,
+		A.CTS_ID,
+		A.SEQ,
+		A.IS_SHOW,
+		(SELECT IF(CREAT_DT IS NULL, NOW(), CREAT_DT) FROM COMTNLOGINLOG WHERE CONECT_ID = A.ESNTL_ID ORDER BY CREAT_DT DESC LIMIT 1, 1) AS LOGINLOG
+	</sql>
+
+	<!-- 사용자 엑셀다운로드 (하이픈 추가) 정보 -->
+	<sql id="selectExcelUser">
+		A.FILE_ID,
+		A.OFFCS_ID,
+		A.EMPLYR_ID,
+		A.ORGNZT_ID,
+		(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.ORGNZT_ID) AS ORGNZT_NM,
+		A.USER_NM,
+		A.PASSWORD,
+		A.EMPL_NO,
+		A.IHIDNUM,
+		A.SEXDSTN_CODE,
+		A.BRTHDY,
+		A.FXNUM,
+		A.HOUSE_ADRES,
+		A.PASSWORD_HINT,
+		A.PASSWORD_CNSR,
+		A.HOUSE_END_TELNO,
+		A.AREA_NO,
+		A.DETAIL_ADRES,
+		A.ZIP,
+		IF(A.OFFM_TELNO != '', CONCAT(LEFT(A.OFFM_TELNO, 3),'-',LEFT(right(A.OFFM_TELNO, 8), 3),'-',right(A.OFFM_TELNO, 4)), A.OFFM_TELNO) AS OFFM_TELNO,
+		IF(A.MBTLNUM != '', CONCAT(LEFT(A.MBTLNUM, 3),'-',LEFT(right(A.MBTLNUM, 9), 4),'-',right(A.MBTLNUM, 4)), A.MBTLNUM) AS MBTLNUM,
+		A.SYSTEM_MAIL,
+		A.EMAIL_ADRES,
+		A.OFCPS_ID,
+		(SELECT CODE_NM FROM COMTCCMMNDETAILCODE WHERE CODE = A.OFCPS_ID AND CODE_ID = 'OFCPS') AS OFCPS_NM,
+		A.RSPOFC_ID,
+		(SELECT CODE_NM FROM COMTCCMMNDETAILCODE WHERE CODE = A.RSPOFC_ID AND CODE_ID = 'RSPOFC') AS RSPOFC_NM,
+		A.HOUSE_MIDDLE_TELNO,
+		A.GROUP_ID,
+		A.PSTINST_CODE,
+		A.EMPLYR_STTUS_CODE,
+		A.ESNTL_ID,
+		A.AUTHOR,
+		A.CRTFC_DN_VALUE,
+		A.SBSCRB_DE,
+		A.ENCPN,
+		A.UNIV_NM,
+		A.SE,
+		A.GRDTN_DE,
+		A.MAJOR,
+		A.MINOR,
+		A.TRANSFER_ID,
+		A.TRANSFER_NM,
+		A.CUBE_ID,
+		A.CTS_ID,
+		A.SEQ,
+		A.IS_SHOW,
+		(SELECT IF(CREAT_DT IS NULL, NOW(), CREAT_DT) FROM COMTNLOGINLOG WHERE CONECT_ID = A.ESNTL_ID ORDER BY CREAT_DT DESC LIMIT 1, 1) AS LOGINLOG
+	</sql>
+
+	<!-- 사용자 검색 조회. -->
+	<select id="userDAO.selectList" parameterClass="HashMap" resultMap="orgUserResult">
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE 1 = 1
+	]]><isNull property="isDeleteUser">
+	AND EMPLYR_STTUS_CODE != 'D'
+	AND a.IS_SHOW = 'Y'
+	</isNull>
+	<isNotEmpty property="searchKeyword">
+	AND (
+		a.USER_NM LIKE CONCAT('%' , #searchKeyword# , '%')
+		OR a.EMPLYR_ID LIKE CONCAT('%' , #searchKeyword# , '%')
+	)
+	</isNotEmpty>
+	ORDER BY a.SEQ, a.RSPOFC_ID
+	</select>
+
+	<!-- 부서별 사용자 조회 -->
+	<select id="userDAO.selectListByDept" parameterClass="HashMap" resultMap="orgUserResult">
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE a.ORGNZT_ID = #orgnztId#
+	]]><isNull property="isDeleteUser">
+	AND a.EMPLYR_STTUS_CODE != 'D'
+	AND a.IS_SHOW = 'Y'
+	</isNull>
+	ORDER BY SEQ, RSPOFC_ID
+	</select>
+
+	<!-- 로그인 아이디 중복 확인 -->
+	<select id="userDAO.duplicateEmplyrId" parameterClass="String" resultMap="orgUserResult">
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE a.EMPLYR_ID = #emplyrId#
+	]]>
+	</select>
+
+	<!-- 사용자 등록 -->
+	<insert id="userDAO.insertUser" parameterClass="OrgUser">
+	<![CDATA[
+	INSERT INTO COMTNEMPLYRINFO(
+		FILE_ID,
+		OFFCS_ID,
+		EMPLYR_ID,
+		USER_NM,
+		ORGNZT_ID,
+		OFCPS_ID,
+		RSPOFC_ID,
+		SYSTEM_MAIL,
+		EMAIL_ADRES,
+		OFFM_TELNO,
+		MBTLNUM,
+		HOUSE_ADRES,
+		PASSWORD,
+		PASSWORD_HINT,
+		PASSWORD_CNSR,
+		ESNTL_ID,
+		AUTHOR,
+		HOUSE_END_TELNO,
+		HOUSE_MIDDLE_TELNO,
+		AREA_NO,
+		ZIP,
+		SBSCRB_DE,
+		ENCPN,
+		EMPLYR_STTUS_CODE,
+		BRTHDY,
+		UNIV_NM,
+		SE,
+		GRDTN_DE,
+		MAJOR,
+		MINOR,
+		FXNUM,
+		CUBE_ID,
+		CTS_ID,
+		SEQ,
+		IS_SHOW
+	)
+	VALUES (
+		#fileId#,
+		#offcsId#,
+		#emplyrId#,
+		#userNm#,
+		#orgnztId#,
+		#ofcpsId#,
+		#rspofcId#,
+		#systemMail#,
+		#emailAdres#,
+		#offmTelno#,
+		#mbtlnum#,
+		#houseAdres#,
+		#password#,
+		#passwordHint#,
+		#passwordCnsr#,
+		#esntlId#,
+		#author#,
+		#houseEndTelno#,
+		#houseMiddleTelno#,
+		#areaNo#,
+		#zip#,
+		now(),
+		#encpn#,
+		'P',
+		#brthdy#,
+		#univNm#,
+		#se#,
+		#grdtnDe#,
+		#major#,
+		#minor#,
+		#fxnum#,
+		#cubeId#,
+		#ctsId#,
+		#seq#,
+		'Y'
+	)
+	]]>
+	</insert>
+
+	<!-- 사용자 조회 -->
+	<select id="userDAO.selectUser" parameterClass="String" resultMap="orgUserResult">
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE a.ESNTL_ID = #esntlId#
+	]]>
+	</select>
+
+	<!-- 사용자 수정 -->
+	<update id="userDAO.updateUser" parameterClass="OrgUser">
+	<![CDATA[
+	/* 사용자 수정 */
+	UPDATE COMTNEMPLYRINFO
+	SET ]]><isNotEmpty property="emplyrId">EMPLYR_ID = #emplyrId#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="userNm">USER_NM = #userNm#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="orgnztId">ORGNZT_ID = #orgnztId#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="ofcpsId">OFCPS_ID = #ofcpsId#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="systemMail">SYSTEM_MAIL = #systemMail#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="emailAdres">EMAIL_ADRES = #emailAdres#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="offmTelno">OFFM_TELNO = #offmTelno#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="mbtlnum">MBTLNUM = #mbtlnum#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="houseAdres">HOUSE_ADRES = #houseAdres#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="rspofcId">RSPOFC_ID = #rspofcId#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="passwordHint">PASSWORD_HINT = #passwordHint#,</isNotEmpty><![CDATA[
+		]]><isEmpty property="author">AUTHOR = null,</isEmpty><![CDATA[
+		]]><isNotEmpty property="author">AUTHOR = #author#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="brthdy">BRTHDY = #brthdy#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="encpn">ENCPN = #encpn#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="passwordCnsr">PASSWORD_CNSR = #passwordCnsr#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="univNm">UNIV_NM = #univNm#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="se">SE = #se#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="grdtnDe">GRDTN_DE = #grdtnDe#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="major">MAJOR = #major#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="minor">MINOR = #minor#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="fxnum">FXNUM = #fxnum#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="cubeId">CUBE_ID = #cubeId#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="emplyrSttusCode">EMPLYR_STTUS_CODE = #emplyrSttusCode#,</isNotEmpty><![CDATA[
+		]]><isNotEmpty property="seq">SEQ = #seq#,</isNotEmpty><![CDATA[
+		FILE_ID = #fileId#,
+		OFFCS_ID = #offcsId#,
+		TRANSFER_ID = #transferId#,
+		TRANSFER_NM = #transferNm#,
+		BRTHDY = #brthdy#
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+
+	<!-- 사용자 삭제 -->
+	<update id="userDAO.deleteUser" parameterClass="String">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET EMPLYR_STTUS_CODE = 'D'
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+
+	<!-- 사용자 복구 -->
+	<update id="userDAO.restoreUser" parameterClass="String">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET EMPLYR_STTUS_CODE = 'P'
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+
+	<!-- 겸직 목록 조회 -->
+	<select id="userDAO.selectListCts" parameterClass="String" resultMap="orgCtsResult">
+	<![CDATA[
+	SELECT
+		A.ESNTL_ID,
+		A.CTS_ESNTL_ID,
+		A.ORGNZT_ID,
+		A.RSPOFC_ID,
+		(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.ORGNZT_ID) AS ORGNZT_NM,
+		(SELECT CODE_NM FROM COMTCCMMNDETAILCODE WHERE CODE = A.RSPOFC_ID AND CODE_ID = 'RSPOFC') AS RSPOFC_NM,
+		A.DELETE_AT
+	FROM SP_TNCTS A
+	WHERE A.ESNTL_ID = #esntlId#
+	AND A.DELETE_AT = "N"
+	]]>
+	</select>
+
+	<!-- 겸직 삭제된 목록 조회 -->
+	<select id="userDAO.selectDeleteListCts" parameterClass="String" resultMap="orgCtsResult">
+	<![CDATA[
+	SELECT
+		A.ESNTL_ID,
+		A.CTS_ESNTL_ID,
+		A.ORGNZT_ID,
+		A.RSPOFC_ID,
+		(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.ORGNZT_ID) AS ORGNZT_NM,
+		(SELECT CODE_NM FROM COMTCCMMNDETAILCODE WHERE CODE = A.RSPOFC_ID AND CODE_ID = 'RSPOFC') AS RSPOFC_NM,
+		A.DELETE_AT
+	FROM SP_TNCTS A
+	WHERE A.ESNTL_ID = #esntlId#
+	AND A.DELETE_AT = "Y"
+	]]>
+	</select>
+
+	<!-- 겸직 등록 -->
+	<insert id="userDAO.insertCts" parameterClass="OrgCts">
+	<![CDATA[
+	INSERT INTO SP_TNCTS(
+		ESNTL_ID,
+		CTS_ESNTL_ID,
+		ORGNZT_ID,
+		RSPOFC_ID,
+		DELETE_AT
+	)
+	VALUES (
+		#esntlId#,
+		#ctsEsntlId#,
+		#orgnztId#,
+		#rspofcId#,
+		#deleteAt#
+	)
+	]]>
+	</insert>
+
+	<!-- 겸직 삭제 -->
+	<update id="userDAO.deleteCts" parameterClass="OrgCts">
+	<![CDATA[
+	UPDATE SP_TNCTS
+	SET DELETE_AT = 'Y'
+	WHERE ESNTL_ID = #esntlId#
+	AND CTS_ESNTL_ID = #ctsEsntlId#
+	AND ORGNZT_ID = #orgnztId#
+	AND RSPOFC_ID = #rspofcId#
+	]]>
+	</update>
+
+	<!-- 겸직 복구 -->
+	<update id="userDAO.restoreCts" parameterClass="OrgCts">
+	<![CDATA[
+	UPDATE SP_TNCTS
+	SET DELETE_AT = 'N'
+	WHERE ESNTL_ID = #esntlId#
+	AND CTS_ESNTL_ID = #ctsEsntlId#
+	AND ORGNZT_ID = #orgnztId#
+	AND RSPOFC_ID = #rspofcId#
+	]]>
+	</update>
+
+	<!-- 패스워드 변경 -->
+	<update id="userDAO.updatePassword" parameterClass="OrgPassword">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET PASSWORD = #password#
+		,PASSWORD_CNSR = #passwordCnsr#
+	WHERE ESNTL_ID = #esntlId#
+	AND EMPLYR_STTUS_CODE = 'P'
+	]]>
+	</update>
+
+	<!-- 사용자맵 조회 -->
+	<select id="userDAO.selectUserMap" resultMap="orgUserResult">
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE a.EMPLYR_STTUS_CODE = 'P'
+	AND a.IS_SHOW = 'Y'
+	AND a.ESNTL_ID = a.CTS_ID
+	ORDER BY USER_NM
+	]]>
+	</select>
+
+	<!-- 공유 정보 -->
+	<typeAlias alias="OrgTransfer" type="egovframework.com.sppartners.org.user.vo.OrgTransfer" />
+	<!-- <resultMap id="orgTransferResult" class="OrgTransfer">
+		<result property="esntlId"          column="ESNTL_ID"/>
+		<result property="transferEsntlId"  column="TRANSFER_ESNTL_ID"/>
+		<result property="orgnztId"         column="ORGNZT_ID"/>
+		<result property="rspofcId"         column="RSPOFC_ID"/>
+		<result property="orgnztNm"         column="ORGNZT_NM"/>
+		<result property="rspofcNm"         column="RSPOFC_NM"/>
+	</resultMap> -->
+
+	<!-- 문서공유자 정보 조회 -->
+	<select id="userDAO.selectfrmManagerChange" parameterClass="java.util.List" resultMap="orgUserResult">
+	/* 문서공유자 정보 조회 */
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE 1 = 1]]>
+	<iterate prepend="AND a.ESNTL_ID IN" open="(" close=")"  conjunction="," >
+		#esntlIdList[]#
+	</iterate>
+	</select>
+
+	<!-- 문서공유 COUNT(조회) -->
+	<select id="userDAO.selectfrmManagerChangeCount" parameterClass="OrgTransfer" resultClass="int">
+	<![CDATA[
+	/* 문서 공유 COUNT 조회 */
+	SELECT
+	 	COUNT(ESNTL_ID)
+	FROM
+		SP_TNTRANSFER
+	WHERE
+		TRANSFER_ESNTL_ID = #transferEsntlId#
+	]]>
+	</select>
+
+	<!-- 문서공유 삭제 -->
+	<delete id="userDAO.deletefrmManagerChange" parameterClass="OrgTransfer">
+	<![CDATA[
+		/* 문서 공유 삭제 */
+		DELETE 	FROM SP_TNTRANSFER
+		WHERE	TRANSFER_ESNTL_ID = #transferEsntlId#
+	]]>
+	</delete>
+
+	<!-- 문서공유 등록 -->
+	<insert id="userDAO.insertfrmManagerChange" parameterClass="OrgTransfer">
+	<![CDATA[
+		/* 문서 공유 등록 */
+		INSERT INTO SP_TNTRANSFER(
+			ESNTL_ID,
+			TRANSFER_ESNTL_ID,
+			ORGNZT_ID,
+			RSPOFC_ID
+		)
+		VALUES (
+			#esntlId#,
+			#transferEsntlId#,
+			#orgnztId#,
+			#rspofcId#
+		)
+	]]>
+	</insert>
+
+	<!-- 엑셀 다운로드 -->
+	<select id="userDAO.selectListExcel" resultMap="orgUserResult">
+	/* 엑셀다운로드 조회 */
+	<![CDATA[
+	SELECT]]>
+		<include refid="selectExcelUser" />
+	<![CDATA[
+	FROM COMTNEMPLYRINFO a
+	WHERE a.EMPLYR_STTUS_CODE = 'P'
+	AND a.IS_SHOW = 'Y'
+	AND a.ESNTL_ID = a.CTS_ID
+	ORDER BY ORGNZT_ID, USER_NM
+	]]>
+	</select>
+
+	<!-- 사용자 중지 -->
+	<update id="userDAO.suspendUser" parameterClass="String">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET EMPLYR_STTUS_CODE = 'H'
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+
+	<!-- 사용자 중지 복원 -->
+	<update id="userDAO.approvalUser" parameterClass="String">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET EMPLYR_STTUS_CODE = 'P'
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+
+	<!-- 사용자 숨기기 -->
+	<update id="userDAO.hiddenUser" parameterClass="String">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET IS_SHOW = 'N'
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+
+	<!-- 사용자 보이기 -->
+	<update id="userDAO.showUser" parameterClass="String">
+	<![CDATA[
+	UPDATE COMTNEMPLYRINFO
+	SET IS_SHOW = 'Y'
+	WHERE ESNTL_ID = #esntlId#
+	]]>
+	</update>
+</sqlMap>

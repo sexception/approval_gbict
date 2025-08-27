@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.orgCompany">
+
+	<!-- 회사 정보 -->
+	<typeAlias alias="Company" type="egovframework.com.sppartners.org.company.vo.Company" />
+	<resultMap id="orgCompanyResult" class="Company">
+		<result property="repNumber"			column="REP_NUMBER"/>				<!-- 대표 전화번호 -->
+		<result property="infNumber"			column="INF_NUMBER"/>				<!-- 안내실 전화번호 -->
+		<result property="centralAudNumber"		column="CENTRAL_AUD_NUMBER"/>		<!-- 중앙감사실 전화번호 -->
+		<result property="recNumber"			column="REC_NUMBER"/>				<!-- 접견실 전화번호 -->
+		<result property="multiNumber"			column="MULTI_NUMBER"/>				<!-- 다목적실 전화번호 -->
+		<result property="workNumber"			column="WORK_NUMBER"/>				<!-- 작업준비실 전화번호 -->
+		<result property="cantreenNumber"		column="CANTREEN_NUMBER"/>			<!-- 구내식당(풀무원) 전화번호 -->
+		<result property="commonTabNumber"		column="COMMON_TAB_NUMBER"/>		<!-- 공용 갤럭시 탭 전화번호 -->
+		<result property="businessCenterNumber"	column="BUSINESS_CENTER_NUMBER"/>	<!-- 1인창조기업 비즈니스센터 -->
+		<result property="corporateFax"			column="CORPORATE_FAX"/>			<!-- 포항TP (기업지원실) 팩스 -->
+		<result property="managementFax"		column="MANAGEMENT_FAX"/>			<!-- 포항TP (경영지원실) 팩스 -->
+		<result property="softwareFax"			column="SOFTWARE_FAX"/>				<!-- 포항 S/W 지원센터 팩스 -->
+		<result property="bioInformationFax"	column="BIO_INFORMATION_FAX"/>		<!-- 포항 바이오정보지원센터 팩스 -->
+		<result property="businessCenterFax"	column="BUSINESS_CENTER_FAX"/>		<!-- 1인창조기업 비즈니스센터 팩스 -->
+	</resultMap>
+
+	<!-- 회사 정보 조회 -->
+	<select id="companyDAO.selectCompany" parameterClass="String" resultMap="orgCompanyResult">
+	/* 회사 정보 조회 */
+	<![CDATA[
+	SELECT
+		REP_NUMBER,
+		INF_NUMBER,
+		CENTRAL_AUD_NUMBER,
+		REC_NUMBER,
+		MULTI_NUMBER,
+		WORK_NUMBER,
+		CANTREEN_NUMBER,
+		COMMON_TAB_NUMBER,
+		BUSINESS_CENTER_NUMBER,
+		CORPORATE_FAX,
+		MANAGEMENT_FAX,
+		SOFTWARE_FAX,
+		BIO_INFORMATION_FAX,
+		BUSINESS_CENTER_FAX
+	FROM COMTNCOMPANYINFO
+	]]>
+	</select>
+	
+	<!-- 회사 정보 수정 -->
+	<update id="companyDAO.updateCompany" parameterClass="Company">
+	/* 회사 정보 수정 */
+	<![CDATA[
+	UPDATE COMTNCOMPANYINFO
+	SET 
+		REP_NUMBER = #repNumber#,
+		INF_NUMBER = #infNumber#,
+		CENTRAL_AUD_NUMBER = #centralAudNumber#,
+		REC_NUMBER = #recNumber#,
+		MULTI_NUMBER = #multiNumber#,
+		WORK_NUMBER = #workNumber#,
+		CANTREEN_NUMBER = #cantreenNumber#,
+		COMMON_TAB_NUMBER = #commonTabNumber#,
+		BUSINESS_CENTER_NUMBER = #businessCenterNumber#,
+		CORPORATE_FAX = #corporateFax#,
+		MANAGEMENT_FAX = #managementFax#,
+		SOFTWARE_FAX = #softwareFax#,
+		BIO_INFORMATION_FAX = #bioInformationFax#,
+		BUSINESS_CENTER_FAX = #businessCenterFax#,
+		UPDATE_DATE = SYSDATE()
+		]]>
+	</update>
+</sqlMap>

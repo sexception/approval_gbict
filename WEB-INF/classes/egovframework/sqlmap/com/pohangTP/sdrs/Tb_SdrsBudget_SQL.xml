@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbSdrsBudget">
+
+	<typeAlias alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap" />
+	<typeAlias alias="TbSdrsBudgetVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsBudgetVO" />
+
+	<resultMap id="TbSdrsBudgetDetail" class="TbSdrsBudgetVO">
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" />
+		<result property="budgetseq" column="BUDGET_SEQ" />
+		<result property="taskdetail" column="TASK_DETAIL" />
+		<result property="cn" column="CN" />
+		<result property="nxndr" column="NXNDR" />
+		<result property="cash" column="CASH" />
+		<result property="acthng" column="ACTHNG" />
+		<result property="smcoat" column="SM_COAT" />
+		<result property="cdate" column="CDATE" />
+	</resultMap>
+
+	<insert id="TbSdrsBudgetDAO.insertTbSdrsBudget_S">
+		<![CDATA[
+			INSERT INTO tb_sdrsbudgetinfo 
+				(TASK_REQST_SEQ 
+				,BUDGET_SEQ
+				,TASK_DETAIL
+				,CN
+				,NXNDR
+				,CASH
+				,ACTHNG
+				,SM_COAT
+				,CDATE
+				,CNAME )
+			VALUES ( #taskReqstSeq#
+				  , #budgetseq#
+				  , #taskdetail#
+				  , #cn#
+				  , #nxndr#
+				  , #cash#
+				  , #acthng#
+				  , #smcoat#
+				  , now() 
+				  , #cname# )
+		]]>
+	</insert>
+
+	<select id="TbSdrsBudgetDAO.selectTbSdrsBudget_S" parameterClass="TbSdrsBudgetVO" resultMap="TbSdrsBudgetDetail">
+		SELECT
+		TASK_REQST_SEQ
+		,BUDGET_SEQ
+		,TASK_DETAIL
+		,CN
+		,NXNDR
+		,CASH
+		,ACTHNG
+		,SM_COAT
+		,CDATE
+		FROM
+		tb_sdrsbudgetinfo
+		WHERE TASK_REQST_SEQ = #taskReqstSeq#
+		ORDER BY CDATE DESC
+	</select>
+
+
+	<update id="TbSdrsBudgetDAO.modifyTbSdrsBudget_S" parameterClass="TbSdrsBudgetVO">
+		<![CDATA[
+		UPDATE tb_sdrsbudgetinfo SET
+			TASK_DETAIL = #taskdetail#
+			,CN = #cn#
+			,NXNDR = #nxndr#
+			,CASH = #cash#
+			,ACTHNG = #acthng#
+			,SM_COAT = #smcoat#
+			,CDATE = NOW() 
+		WHERE 
+			BUDGET_SEQ = #budgetseq#
+		]]>
+	</update>
+
+	<delete id="TbSdrsBudgetDAO.deleteTbSdrsBudget_S" parameterClass="TbSdrsBudgetVO">
+		DELETE FROM tb_sdrsbudgetinfo
+		WHERE BUDGET_SEQ = #budgetseq#
+	</delete>
+
+</sqlMap>

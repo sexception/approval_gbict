@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMapConfig PUBLIC "-//iBATIS.com//DTD SQL Map Config 2.0//EN"
+    "http://www.ibatis.com/dtd/sql-map-config-2.dtd">
+
+<sqlMapConfig>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/cmnuse/assets/CmnuseAssets_SQL.xml"/>
+	
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/Config_SQL.xml"/>
+	
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/Drafting_SQL.xml"/>
+
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/Approval_SQL.xml"/>
+	
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/PreApproval_SQL.xml"/>
+	
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/Receive_SQL.xml"/>
+
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/ApprovalOther_SQL.xml"/>
+	
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/Complete_SQL.xml"/>
+	
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/efd/Document_SQL.xml"/>
+	
+	<!-- 주소록 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/adb/AdbDept_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/adb/AdbUser_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/adb/AdbTree_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/adb/AdbNcrd_SQL.xml"/>
+	
+	<!-- 휴가 생성 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/vcatn/VcatnCreat_SQL.xml"/>
+	
+	<!-- 외근 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/workout/Workout_SQL.xml"/>
+	
+	<!-- 공통코드 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/admin/comcode/ComCode_SQL.xml"/>
+	
+	<!-- 증명서발급 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/issue/Issue_SQL.xml"/>
+
+	<!-- 조직도 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/org/OrgMain_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/org/OrgCompany_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/org/OrgDept_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/org/OrgUser_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/org/OrgStatus_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/org/OrgEfd_SQL.xml"/>
+
+	<!-- 당직 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/bndt/Bndt_SQL.xml"/>
+
+	<!-- 대결자 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/sanctnAgent/SanctnAgent_SQL.xml"/>
+	
+	<!-- 급여정보 등록 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/paysend/PaySend_SQL.xml"/>
+	
+	<!-- 주간업무보고 -->
+	<sqlMap resource="egovframework/sqlmap/com/sppartners/rep/WeeklyReport_SQL.xml"/>
+	
+</sqlMapConfig>

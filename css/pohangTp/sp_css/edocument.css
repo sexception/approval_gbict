@@ -1,0 +1,91 @@
+﻿@charset "UTF-8";
+/* CSS Document */
+
+/* common */
+/* button */
+.btn_sm { font-size:1.3rem;letter-spacing:-0.1rem; text-align:center; line-height:30px; width:70px; height:30px; }
+.bgcolor10 { background:#fafafa; } /* 테이블 구분 배경 */
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+/* 기안작성 */
+
+/*문서정보*/
+.document_info { width:100%; display: block; padding:20px 0; font-size:1.3rem; background:#fafafa; border-bottom:1px solid #cecece; }
+.document_info td { height:35px; text-align:left; }
+.document_info th { height:35px; text-align:center; } 
+
+/* 문서작성영역-한글 inc */
+.write_Area { background:#f2f2f2;font-size:1.3rem;height:700px;line-height:700px;text-align:center;}
+
+.subcontents h3 { font-size:2rem; font-weight:600; padding:20px 10px 10px;}  
+
+/* list */
+.approval_info { width:100%; font-size:1.2rem}
+.approval_info tbody { border-top:2px solid #588fe3;border-bottom:1px solid #588fe3;  }
+.approval_info th { border-top:1px solid #e5e5e5;  background:rgba(233,248,255,0.8);padding:12px 5px; box-sizing:border-box}
+.approval_info td { text-align:center; padding:10px 5px; height:20px;border-top:1px solid #e5e5e5;vertical-align:middle; color:#8c8c8c}
+.approval_info td a:link, .tablelist td a:visited { color:#000; font-weight:600}
+.approval_info td a:hover { text-decoration:underline;}
+.approval_info tr:hover { background:#fdfdfd;}
+.approval_info td .reply { font-weight:600; color:#588fe3 !important; font-size:1.1rem}
+.approval_info td .btn { width:auto; padding:0 10px; height:30px; border:1px solid #b5b5b5; font-size:1.2rem; vertical-align:middle;}
+.approval_info td:nth-child(5) .btn { width:69px !important;}
+.approval_info td .btn_s { margin:0 auto;}
+.approval_info td button span { font-size:1.2rem; color:#ff7575; margin-left:3px; }
+.approval_info td > .inputFile { border:none; float:left; padding-left:10px;height:25px; }
+.approval_info .verticalM  { vertical-align:middle;height:inherit; }
+.approval_info .input_th {padding:12px 5px 12px 10px; }
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+/* 작성할 문서 선택 */
+.topbtngroup span { line-height:30px; font-size:1.3rem }
+
+.select_document { width:100%; height:125px;position:relative; position:fixed; z-index:1; top:175px; padding:30px; overflow-y:auto;  background:#fafafa; border-bottom:1px solid #cecece; }
+.select_document ul { }
+.select_document ul li { background:url(../../images/main/bg02.png) no-repeat #588fe3 50% 30%; background-size:40%; margin:0 10px; float:left; text-align:center}
+.select_document ul li:hover { background:url(../../images/main/bg02.png) no-repeat #4773b7 50% 30%; background-size:40%; transition-duration:0.5s; }
+.select_document ul li a { display:block; width:125px; height:30px; padding-top:95px; color:#fff; font-size:1.3rem; }
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+
+/* 팝업 */
+.popup_wrap { position:absolute; top:200px; height:auto; width:920px;
+              background: #f2f2f2;
+              left:100px; box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);}
+.popup1 { width:880px; padding:20px; 
+           background: #f2f2f2;
+           }
+.popup2 { width:920px; 
+          background: #f2f2f2;}
+
+
+
+
+/*팝업타이틀*/
+.popup_title { height:60px; line-height:60px; font-size:1.8rem; padding:0 20px;}
+.popup_title a { color:#fff; font-family:Arial, sans-serif; font-size:3rem; }
+.popup_title a:hover { color:#dcdcdc; }
+
+/* */
+
+.approval_title { width:515px; height:30px; font-size:1.3rem; color:#fff; line-height:30px;
+                  padding-left:15px; float:left; }
+
+.members {  padding:15px; height:auto; background:#fff;  }
+.members h4 { font-size:1.6rem; height:50px; line-height:50px; margin:0 auto;}
+
+.approval_edit { width:530px; }
+.approval_edit table td { background:#fff; }
+
+.members_list { display:block;}
+.members_list ul {}
+.members_list ul li { font-size:1.2rem; padding:7px 10px; transition:.5s; }
+.members_list ul li a { color:#3c3c3c; display:block; font-weight:600}
+.members_list ul li:hover, .submenu ul li.actived { background:rgba(208,228,255,0.5); transition:.5s}
+.approval_bottombtn { margin-top:20px; }
+
+.btn_form1 { width: 208px; margin-top:1px; border:1px solid #cecece; }
+.btn_form2 { width: 238px; margin-top:1px; border:1px solid #cecece;}

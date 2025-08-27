@@ -1,0 +1,220 @@
+@charset "UTF-8";
+/* CSS Document */
+
+
+/*****************************************************************************************************************************************
+생성일: 20160621 
+수정일: 20170117
+수정자: dlwodnr@eplatform.co.kr
+주석간 간격 두줄 구분은 한줄사용
+*****************************************************************************************************************************************/
+
+
+ul li.has-subnav .accordion-btn { color: #00acb1; font-size: 1.6rem; position:absolute; top:7px; left:0 }
+
+@media all and (max-height: 780px) {
+.nav img { width:35%; height:auto;}
+.nav li { height:auto !important; display:inline-block; padding:5px 0 !important; }
+.nav li span { font-size:1.4rem !important;}
+}
+
+/* common */
+.header { width:100%; height:auto; color:#fff; position:fixed; z-index:6; top:0px;}
+.header a, .header a:hover, .header:visited { color:#fff;}
+.header h1 { margin:0 0 0 15px;width:auto;display:inline;}
+.header h1 img {padding:5px 0 0 0;width:auto;}
+.topmenu { float:right; position:relative; top:-36px; width:auto; padding-right:50px}
+.topmenu li { float:left; margin-left:15px; line-height:40px; vertical-align:middle !important; height:auto; display:block}
+.topmenu30 { float:right;  position:relative; width:auto; padding-right:7px}
+.topmenu30 #location { position: relative; top:-5px}
+.topmenu30 li { float:left; margin-left:15px; line-height:40px; vertical-align:middle !important; height:auto; display:block}
+/*.topmenu li:last-child { position:relative; }*/
+.main { width:100%;  /* height:calc(100% - 115px); */height:calc(100% - 137px);position:absolute; top:87px;} /*height:calc(100% - 50px);*/
+.nav { height:calc(100% - 0px);width:70px; background:#fff; color:#fff; position:absolute;z-index:4; padding-top:15px;border-right: 1px solid #c3d0d8;}
+.nav li { text-decoration: none; display:inline-block; text-align:center; width:70px; height:auto; padding:15px 0; transition:background-color .5s; -moz-transition:background-color .5s; -webkit-transition:background-color .5s}
+.nav li:hover, .nav li.actived {color:#3ca223; border-right: 1px solid #c3d0d8;text-decoration: none !important; background:#e1ebf9; transition:background-color .5s; -moz-transition:background-color .5s; -webkit-transition:background-color .5s; } 
+.nav span { display:block; font-size:1.3rem; /*line-height:1.2;letter-spacing:-0.5px;*/}
+.nav a { color:#333; }
+.nav a:hover, .nav a.actived {text-decoration: none;color:rgba(29, 75, 144, 1)/*#3ca223*/;}
+
+
+.hidden { display:none;}
+div.hidden { display:none !important;}
+.footer { width:100%; position:absolute; bottom:1px; z-index:999; height:10px; border-top:1px solid #c3d0d8; box-sizing:border-box; background:#f0f3f5;}
+
+
+
+/* 서브메뉴 */
+.submenu { width:184px; /* height:calc(100% - 22px); */height:calc(100% - -1px);/* padding:0px 0 20px 0;*/ border-right:1px solid #cecece; position:absolute; top:0px; left:70px; background:#fafafa; z-index:5;/* box-shadow: -3px -3px 3px rgba(0, 0, 0, 0.1); */overflow-y:auto; display:block;}
+/* .submenu h2 { font-size:1.8rem; text-align:center; padding:10px; font-weight:600; color:#fff; background:#286bc7; margin:8px} */
+.submenu h2 { font-size:2.0rem; text-align:center; /* padding:10px; */ font-weight:600; color:#fff; background:rgba(204, 204, 204, 1); /* margin:8px*/}
+.submenu ul {}
+.submenu > ul > li { font-size:1.2rem; padding:1px 3px; transition:.5s; font-weight:600;}
+.submenu > ul > li > a { color:#3c3c3c; display:block; font-size:1.2rem;}
+.submenu > ul > li > ul > li > a { color:#3c3c3c; display:block; font-size:13px; padding:6px 10px;  font-weight:400}
+.submenu > ul > li > ul > li > a:hover { color:#3ca223; font-weight:400; text-decoration:none;}
+/*
+.submenu > ul > li:hover, .submenu > ul > li.actived { background:rgba(208,228,255,0.5); background:rgba(204,204,204,0.5); transition:.5s}*/
+.submenu ul li span.badge { float:right; position:relative; }
+.submenu > button.btn_b { line-height:45px; margin:10px auto; display:block;}
+.submenu > button.btn_b a { color:#fff;}
+
+
+/* 최근게시물 */
+.rlatest { display:none !important;}
+.rlatest { width:295px; height:100%; background:#588fe3; position:fixed; right:0; z-index:2; display:block}
+.rlatest .rmenu { width:295px; height:20px; text-align:center}
+.rlatest .rmenu li { display:inline-block; width:29px; height:30px; margin-top:20px; cursor:pointer}
+.rlatest .rmenu li a { display:block; width:29px; height:30px; }
+.rlatest .rmenu li.rmenu01 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat 0 0;}
+.rlatest .rmenu li.rmenu01:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat 0 0;}
+.rlatest .rmenu li.rmenu02 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -31px 0}
+.rlatest .rmenu li.rmenu02:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -31px 0}
+.rlatest .rmenu li.rmenu03 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -62px 0}
+.rlatest .rmenu li.rmenu03:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -62px 0}
+.rlatest .rmenu li.rmenu04 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -93px 0}
+.rlatest .rmenu li.rmenu04:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -93px 0}
+.rlatest .rmenu li.rmenu05 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -123px 0}
+.rlatest .rmenu li.rmenu05:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -123px 0}
+.rlatest .rmenu li.rmenu06 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -153px 0}
+.rlatest .rmenu li.rmenu06:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -153px 0}
+.rlatest .rmenu li.rmenu07 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -183px 0}
+.rlatest .rmenu li.rmenu07:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -183px 0}
+.rlatest .rmenu li.rmenu08 { background:url(../../images/pohangTp/common/latestmenu.png) no-repeat -210px 0}
+.rlatest .rmenu li.rmenu08:hover { background:url(../../images/pohangTp/common/latestmenuover.png) no-repeat -210px 0}
+.rlatest .latestwrap { width:295px; height:calc(100% - 125px); float:left; /*overflow-y:auto;*/ position:relative}
+
+.latestwrap .latest { background:#f5f9ff; width:250px; height:260px; margin:0 auto 12px auto; position:relative; padding:15px; box-sizing:border-box;}
+.latestwrap > .latest > h2 { color:#286bc7; font-size:1.5rem; position:absolute; left:15px; font-weight:600;}
+.latestwrap > .latest > .btn_s {position:absolute; right:15px; top:15px}
+
+.latest01list { margin-top:25px; clear:both;}
+.latest01list li { margin-bottom:5px; line-height:1.3}
+.latest01list .latest01title {color:#3c3c3c; font-size:1.2rem}
+.latest01list .latest01date {color:#8c8c8c; font-size:1.1rem}
+
+/* 컨텐츠 영역*/
+.gbictlayout_1 {height:calc(100% - 25px) !important;}
+.gbictlayout_2 {height:calc(100% - -10px) !important;}
+.contents_wrap { /*width:calc(100% - 365px);*/ width:calc(100% - 605px);height:calc(100% - 105px); position:absolute; min-width: 1480px;}
+.contents_wrap > .topbtngroup {position:absolute;width:100%; height:44px; border-bottom:1px solid #cecece; padding:5px; box-sizing:border-box; background:#fdfdfd; z-index:1;top:42px;}
+.topbtngroup input[type="text"] { position:relative; height:35px; padding:5px 5px; top:-1px; margin-right:4px;}
+/*.contents_wrap > .topbtngroup .btn, .contents_wrap > .bottombtngroup .btn { width:auto; padding:0 10px; height:30px; border:1px solid #b5b5b5; font-size:1.2rem; background:#f0f0f0; transition:.5s}*/
+/*.contents_wrap > .bottombtngroup { width:100%; position:fixed; bottom:0; z-index:3; height:40px;  padding:5px; box-sizing:border-box; background:#fff;margin-bottom:-100px;}*/
+.bottombtngroup { width:100%; position:absolute;z-index:3; height:45px;  padding:5px; box-sizing:border-box; background:#f0f3f5; bottom:0; border-top: 1px solid #c3d0d8;margin-bottom:-105px;}
+.bottombtngroup_pop { width:100%; position:absolute;z-index:3; height:44px;  padding:5px; box-sizing:border-box; background:#f0f3f5; bottom:0; border-top: 1px solid #c3d0d8;}
+.contents_wrap > .contents { width:100%; height:calc(100% + 16px); overflow-y:auto; position:fixed; top:0px; background:#fafafa;}
+.contents_wrap > .subcontents { height:calc(100% - 26px) !important; width:100%; overflow-y:auto; position:relative; display:inline-block; margin-top:44px;}
+.contents_wrap > .restart_contents_wrap { padding:10px;height:calc(100%) !important;}
+.contents_wrap > .restart_contents_wrap_2 { padding:10px;height:calc(100% + 19px) !important;}
+.contents_wrap > .top110 { top:110px;}
+.contents_wrap > .top180 { top:180px;}
+.contents_wrap > .top60 { top:60px;}
+.contents_wrap > .calc160 { height:calc(100% - 120px); }
+.contents_wrap > .calc110 { height:calc(100% - 110px);}
+/*.contents_wrap > .contents { width:100%; height:100%; overflow-y:auto; position:relative; top:110px;}*/
+.contents_wrap > .subcontents > .boardinfo { width:100%; height:40px; padding:0 20px; font-size:1.2rem; color:#3c3c3c; line-height:40px;  box-sizing:border-box;}
+.contents_wrap > .subcontents > .boardinfo strong, .contents_wrap > .subcontents > .boardinfo a.actived { color:rgba(60, 60, 60, 1); font-weight:600}
+.contents_wrap > .subcontents > .boardinfo a { color:#3c3c3c}
+.subtitle {  width:100%; border-bottom:1px solid #c3d0d8; background:#f0f3f5; z-index:1; vertical-align:middle;margin-top:0px;height:42px;}
+.subtitle h2 { width:300px; float:left; line-height:42px; font-size:1.5rem; padding-left:15px; font-weight:400; letter-spacing:-0.1rem; display:inline-block;}
+.subtitle .rbtn { border-bottom:1px solid #c3d0d8;float:right; position:relative; top:0; display:inline-block; z-index:3; width:20px; height:39px; background:url(../../images/pohangTp/common/rbtn.png) no-repeat center center; cursor:pointer}
+.subtitle .rbtn.visible { border-bottom:1px solid #c3d0d8;background:url(../../images/pohangTp/common/lbtn.png) no-repeat center center}
+.subtitle .lbtn { border-bottom:1px solid #c3d0d8;float:left; position:relative; top:0; display:inline-block; z-index:3; width:20px; height:42px; background:url(../../images/pohangTp/common/lbtn.png) no-repeat center center; cursor:pointer}
+.subtitle .lbtn.lvisible { border-bottom:1px solid #c3d0d8;background:url(../../images/pohangTp/common/rbtn.png) no-repeat center center}
+.rbtn {display:none !important;}
+
+.topnotice { width:250px; padding:0 1%; box-sizing:border-box; text-align:right; font-size:1.1rem}
+.topnotice li { height:25px; border-bottom:1px solid #ebebeb; line-height:25px;}
+.topnotice li span {display:inline-block !important; margin-right:5px;}
+.topnotice li a { color:#3c3c3c;}
+.topnotice li span.topnotice_title { float:left}
+.topnotice li spantopnotice_name { margin-right:10px;}
+.topnotice li.nodata { height:200px; text-align:center}
+
+
+.subcontents h3.subtitle2 {letter-spacing:-0.1rem; display:block; font-size:1.5rem; font-weight:400; clear:both; margin-bottom:15px; margin-left:5px; color:rgba(102, 102, 102, 1);}
+.subcontents h3.subtitle2 i { font-size:1.6rem; position:relative; top:1px; margin-right:5px;}
+
+
+/* tabmenu */
+.tabmenu { margin-top:5px; }
+.tabmenuline { width:100%; height:1px; background:#dbdbdb; position:relative; z-index:-1; top:49px;}
+.tabmenu li { float:left; text-align:center; font-size:1.4rem; border-left:1px solid #dbdbdb; border-top:1px solid #dbdbdb; background:#f6f6f6}
+.tabmenu li:first-child { border-left:none;}
+.tabmenu li:last-child { border-right:1px solid #dbdbdb;}
+.tabmenu li.actived a { border-bottom:1px solid #fff; background:#fff; color:#3c3c3c !important; font-weight:600}
+.tabmenu li a { display:block; padding:15px 20px;}
+.tabmenu li a:link, .tabmenu li a:hover, .tabmenu li a:visited { color:#8b8b8b;}
+
+
+.tabmenus { margin-top:20px; }
+.tabmenus li { float:left; text-align:center; font-size:1.3rem; border-left:1px solid #dbdbdb; border-top:1px solid #dbdbdb; background:#f6f6f6}
+.tabmenus li:first-child { border-left:none;}
+.tabmenus li:last-child { border-right:1px solid #dbdbdb;}
+.tabmenus li.actived a { border-bottom:1px solid #fff; background:#fff; color:#3c3c3c !important; font-weight:600}
+.tabmenus li a { display:block; padding:10px 20px;}
+.tabmenus li a:link, .tabmenus li a:hover, .tabmenus li a:visited { color:#8b8b8b;}
+
+
+/* .Dash-column {min-width:680px;} */
+
+
+/* main setting */
+/*h3.settingtitle { font-size:1.6rem; display:inline-block; width:100%; padding:20px 10px; box-sizing:border-box; border-top:1px solid #3a3a3a; border-bottom:1px solid #3a3a3a; margin-bottom:20px; vertical-align:middle}
+.mvisible { margin-left:5px; display:inline-block; font-size:1.3rem}
+.mselect { float:left; width:15%; margin-right:2%; text-align:center}
+.mselect.last { margin-right:0 !important;}
+.mselect .mselectwrap {border:3px solid #939393; height:180px; padding:3%; box-sizing:border-box}
+.mselect .mselectwrap ul li { background:#f2f2f2; width:31%; height:50px; margin-right:3%; float:left; margin-bottom:5px}
+.mselect .mselectwrap ul li.actived { background:#f5a623;}
+.mselect .mselectwrap ul li:nth-child(3n) { width:32% !important; margin-right:0 !important}*/
+
+td.Dash-column { /* vertical-align: top;  */}
+
+/*대쉬보드 영역*/
+#Dash { }
+.BoxTitle-title ul li { list-style:none}
+div.BoxTitle-title span.sub-title {display: inline;margin: 0;}
+/*box1 뉴스 출력부분 설정*/
+
+div.DashboardSection {margin: 15px; background: #FCFCFC; border: 1px dashed #BBBBBB;display: none;}
+div.BoxContents {background:#fff ;position: relative;z-index: 5; margin:10px; border:1px solid #eee;  border-radius: 1px;}
+/* div.BoxContents:nth-child(2), div.BoxContents:nth-child(5) {margin:0 2%;} */
+div.BoxContents.dragging { z-index: 10; }
+
+/* 타이틀 */
+.calendarblock h1.BoxTitle {width:100%; height:50px; background:rgba(102, 102, 102, 1); text-align:center; position:relative; line-height:50px; border-bottom:none; border-top:none;}
+.calendartabblock h1.BoxTitle { background:#fff; border-bottom:none; border-top:none; padding-left:0}
+
+.calendarblock .BoxTitle-collapse { border-left:1px solid rgba(204, 204, 204, 1); width: 30px;background: url("../../images/pohangTp/common/arrow-up2.png") no-repeat center center; cursor: default;}
+div.BoxContents.calendarblock.collapse div.BoxTitle-collapse {background: url("../../images/pohangTp/common/arrow-down2.png") no-repeat center center;}
+
+
+
+.calendartabblock .BoxTitle-collapse { border-top:4px solid rgba(102, 102, 102, 1); border-bottom:1px solid rgba(102, 102, 102, 1); border-left:1px solid rgba(102, 102, 102, 1); height: 45px ;width: 30px;background: url("../../images/pohangTp/common/arrow-up.png") no-repeat center center;cursor: default;}
+div.BoxContents.calendartabblock.collapse div.BoxTitle-collapse {background: url("../../images/pohangTp/common/arrow-down.png") no-repeat center center}
+
+h1.BoxTitle {width:100%; height:50px; line-height:45px; border-top:3px solid rgba(102, 102, 102, 1); border-bottom:1px solid rgba(102, 102, 102, 1); font-weight:600; color:#646464; font-size:2rem; padding-left:4%; box-sizing:border-box}
+div.BoxContents.collapse h1.BoxTitle {border-bottom: 0;}
+div.BoxTitle-title {cursor: move;}
+div.BoxTitle-title:hover { }
+div.BoxTitle-title:hover span.sub-title { color: #666666; }
+
+div.BoxTitle-collapse {border-left: 1px solid #fff; height: 25px;width: 30px;background: url("../../images/pohangTp/common/arrow-up2.png") no-repeat center center;cursor: default;}
+div.BoxContents.collapse div.BoxTitle-collapse {background: url("../../images/pohangTp/common/arrow-down.png") no-repeat center center;}
+div.BoxContents:hover div.BoxTitle-collapse { display: block; }
+
+/*툴바*/
+div.BoxToolbar {padding: 6px 2px;margin: 0 7px;font-weight: normal;color: #555555;border-top: 1px solid #DDDDDD;font-family: 돋움;font-size: 12px;text-shadow: none;}
+
+/* 박스 내용 영역 */
+div.BoxBody {background:#fff;}
+
+
+h1.BoxTitle button { -moz-box-shadow: #F5F5F5 1px 1px 0; }
+
+div.Dash.plus-minus div.BoxTitle-collapse {background: url("../../images/pohangTp/common/minus.png") no-repeat center 9px;}
+div.Dash.plus-minus div.BoxContents.collapse div.BoxTitle-collapse {background-image: url("../../common/plus.png");}
+div.Dash.padded div.BoxContents h1.BoxTitle {border: 1px solid #CCCCCC !important;}
+div.Dash.padded div.BoxContents, div.Dash.padded div.DashboardSection { padding: 4px; }

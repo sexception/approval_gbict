@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Config">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="DocFormVO" type="egovframework.com.sppartners.efd.service.DocFormVO"/>
+	<typeAlias  alias="DocForm" type="egovframework.com.sppartners.efd.service.DocForm"/>
+	<typeAlias  alias="DocFormParamVO" type="egovframework.com.sppartners.efd.service.DocFormParamVO"/>
+	<typeAlias  alias="DocFormParam" type="egovframework.com.sppartners.efd.service.DocFormParam"/>
+	<typeAlias  alias="SanctnAgent" type="egovframework.com.sppartners.efd.service.SanctnAgent"/>
+	<typeAlias  alias="DocFormSanctnLn" type="egovframework.com.sppartners.efd.service.DocFormSanctnLn"/>
+	<typeAlias  alias="DocFormSanctnLnVO" type="egovframework.com.sppartners.efd.service.DocFormSanctnLnVO"/>
+		
+	<select id="ConfigDAO.selectDocFormList" parameterClass="DocFormVO" resultClass="DocFormVO">
+		<![CDATA[
+			SELECT	A.DOC_FORM_ID	AS docFormId
+					, A.FORM_TY		AS formTy
+					, B.CODE_NM		AS formTyNm
+			        , A.FORM_SJ		AS formSj
+			        , A.PRSRV_TRM	AS prsrvTrm
+			        , A.SCRTY_AT	AS scrtyAt
+			        , A.USE_AT		AS useAt
+			        , A.TABLE_NAME	AS tableName
+			        , A.FORM_ORDR	AS formOrdr
+			FROM	SP_TNDOCFORM A
+					, COMTCCMMNDETAILCODE B
+			WHERE	A.FORM_TY = B.CODE
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(A.FORM_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isNotEmpty prepend="AND" property="useAt">
+			    <![CDATA[	A.USE_AT = #useAt# 	]]>
+			</isNotEmpty>
+			
+		<![CDATA[
+			ORDER 	BY FORM_ORDR ASC, A.FORM_TY ASC
+		]]>
+			
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+			
+	</select>
+	
+	<select id="ConfigDAO.selectDocFormTotCnt" parameterClass="DocFormVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(DOC_FORM_ID)
+			FROM	SP_TNDOCFORM A
+			WHERE	1=1
+		]]>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[binary(A.FORM_SJ) LIKE CONCAT('%', #searchKeyword#, '%')]]>
+			</isEqual>
+	</select>
+	
+	<select id="ConfigDAO.selectDocForm" parameterClass="DocFormVO" resultClass="DocFormVO">
+		<![CDATA[
+			SELECT	A.DOC_FORM_ID		AS docFormId
+					, B.CODE_NM			AS formTyNm
+					, A.FORM_TY			AS formTy
+			        , A.FORM_SJ			AS formSj
+			        , A.PRSRV_TRM		AS prsrvTrm
+			        , A.SCRTY_AT		AS scrtyAt
+			        , A.USE_AT			AS useAt
+			        , A.ATCH_FILE_ID	AS atchFileId
+			        , A.FORM_DC			AS formDc
+			        , A.TABLE_NAME		AS tableName
+			        , A.FORM_ORDR		AS formOrdr
+			FROM	SP_TNDOCFORM A
+					, COMTCCMMNDETAILCODE B
+			WHERE	A.FORM_TY = B.CODE
+			AND		A.DOC_FORM_ID = #docFormId#
+		]]>
+	</select>
+	
+	<insert id="ConfigDAO.insertDocForm" parameterClass="DocFormVO">
+		<![CDATA[
+			INSERT INTO SP_TNDOCFORM
+			(
+				DOC_FORM_ID
+				, FORM_TY
+				, FORM_SJ
+				, FORM_DC
+				, PRSRV_TRM
+				, SCRTY_AT
+				, USE_AT
+				, ATCH_FILE_ID
+				, TABLE_NAME
+				, FORM_ORDR
+			)
+			VALUES
+			(
+				#docFormId#
+				, #formTy#
+				, #formSj#
+				, #formDc#
+				, #prsrvTrm#
+				, #scrtyAt#
+				, #useAt#
+				, #atchFileId#
+				, #tableName#
+				, #formOrdr#
+			)
+		]]>
+	</insert>
+	
+	<update id="ConfigDAO.updateDocForm" parameterClass="DocFormVO">
+		<![CDATA[
+			UPDATE SP_TNDOCFORM SET
+				FORM_TY			= #formTy#
+				, FORM_SJ		= #formSj#
+				, FORM_DC		= #formDc#
+				, PRSRV_TRM		= #prsrvTrm#
+				, SCRTY_AT		= #scrtyAt#
+				, USE_AT		= #useAt#
+				, ATCH_FILE_ID	= #atchFileId#
+				, TABLE_NAME	= #tableName#
+				, FORM_ORDR		= #formOrdr#
+			WHERE	DOC_FORM_ID = #docFormId#
+		]]>
+	</update>
+	
+	<select id="ConfigDAO.selectDocFormParamList" parameterClass="DocFormVO" resultClass="DocFormParamVO">
+		<![CDATA[
+			SELECT	B.DOC_FORM_PARAM_ID	AS docFormParamId
+					, A.DOC_FORM_ID		AS docFormId
+					, B.HWP_PARAM		AS hwpParam
+			        , B.DB_PARAM		AS dbParam
+			        , B.FNCT			AS fnct
+			FROM	SP_TNDOCFORM A
+					, SP_TNDOCFORMPARAM B
+			WHERE	A.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		A.DOC_FORM_ID = #docFormId#
+		]]>
+	</select>
+	
+	<insert id="ConfigDAO.insertDocFormParam" parameterClass="DocFormParamVO">
+		<![CDATA[
+			INSERT INTO SP_TNDOCFORMPARAM
+			(
+				DOC_FORM_PARAM_ID
+				, DOC_FORM_ID
+				, HWP_PARAM
+				, DB_PARAM
+				, FNCT
+			)
+			VALUES
+			(
+				#docFormParamId#
+				, #docFormId#
+				, #hwpParam#
+				, #dbParam#
+				, #fnct#
+			)
+		]]>
+	</insert>
+	
+	<delete id="ConfigDAO.deleteDocFormParam" parameterClass="DocFormVO">
+		<![CDATA[
+			DELETE	FROM SP_TNDOCFORMPARAM
+			WHERE	DOC_FORM_ID = #docFormId#
+		]]>
+	</delete>
+	
+	<select id="ConfigDAO.selectSanctnAgent" parameterClass="SanctnAgent" resultClass="SanctnAgent">
+		<![CDATA[
+			SELECT	A.SELF_ID		AS selfId
+					, A.AGENT_ID	AS agentId
+					, A.AGENT_AT	AS agentAt
+					, B.USER_NM		AS agentNm
+					, DATE_FORMAT(A.AGENT_SDATE, '%Y-%m-%d %H:%i') AS agentSDate
+					, DATE_FORMAT(A.AGENT_EDATE, '%Y-%m-%d %H:%i') AS agentEDate
+			FROM	SP_TNSANCTNAGENT A,
+					COMTNEMPLYRINFO B
+			WHERE	SELF_ID = #selfId#
+			AND		A.AGENT_ID = B.ESNTL_ID
+		]]>
+	</select>
+	
+	<update id="ConfigDAO.updateSanctnAgent" parameterClass="SanctnAgent">
+		<![CDATA[
+			INSERT INTO SP_TNSANCTNAGENT 
+			(
+				SELF_ID
+				, AGENT_ID
+				, AGENT_AT
+				, AGENT_SDATE
+				, AGENT_EDATE
+			) 
+			VALUES
+			(
+				#selfId#
+				, #agentId#
+				, #agentAt#
+				, STR_TO_DATE(#agentSDate#, '%Y-%m-%d %H:%i')
+				, STR_TO_DATE(#agentEDate#, '%Y-%m-%d %H:%i')
+			)
+			ON DUPLICATE KEY 
+			UPDATE
+				AGENT_ID = #agentId#
+		]]>
+		<isNotEmpty prepend=","  property="agentAt">
+				AGENT_AT	= #agentAt#
+		</isNotEmpty>
+		<isNotEmpty prepend=","  property="agentSDate">
+				AGENT_SDATE	= STR_TO_DATE(#agentSDate#, '%Y-%m-%d %H:%i')
+		</isNotEmpty>
+		<isNotEmpty prepend=","  property="agentEDate">
+				AGENT_EDATE	= STR_TO_DATE(#agentEDate#, '%Y-%m-%d %H:%i')
+		</isNotEmpty>
+	</update>
+	
+	<insert id="ConfigDAO.insertDocFormSanctnLn" parameterClass="DocFormSanctnLn">
+		<![CDATA[
+			INSERT INTO SP_TNDOCFORMSANCTNLN
+			(
+				DOC_FORM_ID
+				, SANCTN_ORDR
+				, SANCTN_TY
+				, SANCTNER_ID
+				, RSPOFC_ID
+			)
+			VALUES
+			(
+				#docFormId#
+				, #sanctnOrdr#
+				, #sanctnTy#
+				, #sanctnerId#
+				, #rspofcId#
+			)
+		]]>
+	</insert>
+	
+	<delete id="ConfigDAO.deleteDocFormSanctnLn" parameterClass="DocFormVO">
+		<![CDATA[
+			DELETE	FROM SP_TNDOCFORMSANCTNLN
+			WHERE	DOC_FORM_ID = #docFormId#
+		]]>
+	</delete>
+	
+	<select id="ConfigDAO.selectDocFormSanctnLnList" parameterClass="DocFormVO" resultClass="DocFormSanctnLnVO">
+		<![CDATA[
+			SELECT	A.DOC_FORM_ID		AS docFormId
+					, A.SANCTN_ORDR		AS sanctnOrdr
+					, A.SANCTN_TY		AS sanctnTy
+			        , D.CODE_NM			AS sanctnTyNm
+					, A.SANCTNER_ID		AS sanctnerId
+					, B.USER_NM			AS userNm
+					, B.ORGNZT_NM		AS orgnztNm
+					, A.RSPOFC_ID		AS rspofcId
+			        , C.CODE_NM			AS rspofcNm
+			FROM	SP_TNDOCFORMSANCTNLN A
+			LEFT OUTER JOIN COMVNUSERMASTER B ON A.SANCTNER_ID = B.ESNTL_ID
+			LEFT OUTER JOIN COMTCCMMNDETAILCODE C ON A.RSPOFC_ID = C.CODE AND C.CODE_ID = 'RSPOFC'
+					, COMTCCMMNDETAILCODE D
+			WHERE	A.DOC_FORM_ID = #docFormId#
+			AND		A.SANCTN_TY = D.CODE
+			AND		D.CODE_ID = 'COM104'
+			ORDER BY 
+				CASE 
+					WHEN A.SANCTN_TY = 'SANCTNER' THEN 1
+					WHEN A.SANCTN_TY = 'SPPRTR' THEN 2
+					WHEN A.SANCTN_TY = 'CC' THEN 3
+					WHEN A.SANCTN_TY = 'RCVER' THEN 4
+					ELSE 5
+				END
+		]]>
+	</select>
+	
+	<!-- 특정 유형만 검색하기 -->
+	<select id="ConfigDAO.selectDocFormOne" parameterClass="DocFormVO" resultClass="DocFormVO">
+		<![CDATA[
+			SELECT	A.DOC_FORM_ID		AS docFormId
+					, B.CODE_NM			AS formTyNm
+					, A.FORM_TY			AS formTy
+			        , A.FORM_SJ			AS formSj
+			        , A.PRSRV_TRM		AS prsrvTrm
+			        , A.SCRTY_AT		AS scrtyAt
+			        , A.USE_AT			AS useAt
+			        , A.ATCH_FILE_ID	AS atchFileId
+			        , A.FORM_DC			AS formDc
+			        , A.TABLE_NAME		AS tableName
+			FROM	SP_TNDOCFORM A
+					, COMTCCMMNDETAILCODE B
+			WHERE	A.FORM_TY = B.CODE
+		]]>
+			<isNotEmpty prepend="AND" property="formTyNm">
+				<![CDATA[	CODE_NM = #formTyNm#	]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="formTy">
+				<![CDATA[	FORM_TY = #formTy#	]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="useAt">
+			    <![CDATA[	A.USE_AT = #useAt# 	]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="formSj">
+				<![CDATA[	FORM_SJ = #formSj#	]]>
+			</isNotEmpty>
+		<![CDATA[
+			ORDER 	BY DOC_FORM_ID DESC
+		]]>
+		LIMIT 1
+			
+	</select>
+</sqlMap>

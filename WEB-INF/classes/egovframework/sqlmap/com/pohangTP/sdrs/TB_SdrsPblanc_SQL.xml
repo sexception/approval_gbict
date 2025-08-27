@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TBSdrsPlanc">
+
+	<typeAlias alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap" />
+	<typeAlias alias="TbSdrsPblancDefaultVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsPblancDefaultVO" />
+	<typeAlias alias="TbSdrsPblancVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsPblancVO" />
+
+	<resultMap id="TbSdrsPblancList" class="egovframework.com.pohangTp.TbSdrs.service.TbSdrsPblancVO">
+		<result property="pblancseq" column="PBLANC_SEQ" columnIndex="0" />
+		<result property="bsnsnum" column="BSNS_NUM" columnIndex="1" />
+		<result property="spnt" column="SPNT" columnIndex="2" />
+		<result property="bsnsname" column="BSNS_NAME" columnIndex="3" />
+		<result property="bsnstotsdate" column="BSNS_TOT_SDATE" columnIndex="4" />
+		<result property="bsnstotedate" column="BSNS_TOT_EDATE" columnIndex="5" />
+		<result property="cdate" column="CDATE" columnIndex="6" />
+		<result property="cname" column="CNAME" columnIndex="7" />
+		<result property="sanctnCode" column="SANCTN_CODE" columnIndex="8" />
+	</resultMap>
+	
+	<resultMap id="TbSdrsPblancDetail" class="egovframework.com.pohangTp.TbSdrs.service.TbSdrsPblancVO">
+		<result property="pblancseq" column="PBLANC_SEQ" columnIndex="0" />
+		<result property="bsnsnum" column="BSNS_NUM" columnIndex="1" />
+		<result property="pblancnum" column="PBLANC_NUM" columnIndex="2" />
+		<result property="spnt" column="SPNT" columnIndex="3" />
+		<result property="bsnstype" column="BSNS_TYPE" columnIndex="4" />
+		<result property="bsnsname" column="BSNS_NAME" columnIndex="5" />
+		<result property="bsnstotsdate" column="BSNS_TOT_SDATE" columnIndex="6" />
+		<result property="bsnstotedate" column="BSNS_TOT_EDATE" columnIndex="7" />
+		<result property="rqstsdate" column="RQST_SDATE" columnIndex="8" />
+		<result property="rqstedate" column="RQST_EDATE" columnIndex="9" />
+		<result property="pblanccn" column="PBLANC_CN" columnIndex="10" />
+		<result property="atchFileId" column="ATCH_FILE_ID" columnIndex="11" />
+		<result property="cdate" column="CDATE" columnIndex="12" />
+		<result property="cname" column="CNAME" columnIndex="13" />
+		<result property="sanctnCode" column="SANCTN_CODE" columnIndex="14" />
+	</resultMap>
+
+	<insert id="TbSdrsPblancDAO.insertTbSdrsPblanc_S">
+		<![CDATA[
+			INSERT INTO tb_sdrspblanc 
+				( PBLANC_SEQ
+				  ,BSNS_NUM
+				  ,PBLANC_NUM
+				  ,SPNT
+				  ,BSNS_TYPE
+				  ,BSNS_NAME
+				  ,BSNS_TOT_SDATE
+				  ,BSNS_TOT_EDATE
+				  ,RQST_SDATE
+				  ,RQST_EDATE
+				  ,PBLANC_CN
+				  ,ATCH_FILE_ID
+				  ,CDATE
+				  ,CNAME
+				  ,SANCTN_CODE
+				  ,ESNTL_ID )
+			VALUES ( #pblancseq#
+				  , #bsnsnum#
+				  , #pblancnum#
+				  , #spnt#
+				  , #bsnstype#
+				  , #bsnsname#
+				  , #bsnstotsdate#
+				  , #bsnstotedate#
+				  , #rqstsdate#
+				  , #rqstedate#
+				  , #pblanccn#
+				  , #atchFileId#
+				  , now() 
+				  , #cname# 
+				  , #sanctnCode#
+				  , #esntlId#)
+		]]>
+	</insert>
+
+	<select id="TbSdrsPblancDAO.selectTbSdrsPblancPopup" parameterClass="TbSdrsPblancDefaultVO" resultMap="TbSdrsPblancList">
+		 SELECT
+			PBLANC_SEQ
+			, BSNS_NUM
+			, SPNT
+			, BSNS_NAME
+			, BSNS_TOT_SDATE
+			, BSNS_TOT_EDATE
+			, CDATE
+			, CNAME
+			, SANCTN_CODE
+		FROM
+			TB_SDRSPBLANC A
+		WHERE 1= AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		AND DEL_TP = 'N' AND SANCTN_CODE = '04' 
+ 		AND NOT EXISTS(SELECT TASK_REQST_SEQ FROM TB_SDRSTASKREQST B where A.PBLANC_SEQ = B.PBLANC_SEQ AND DEL_TP = 'N')
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[ BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[ SPNT LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="3">
+				<![CDATA[ BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		ORDER BY CDATE DESC
+		<![CDATA[ LIMIT #recordCountPerPage# OFFSET #firstIndex# ]]> 
+	</select>
+
+	<select id="TbSdrsPblancDAO.selectTbSdrsPblancPopup_cnt" parameterClass="TbSdrsPblancDefaultVO" resultClass="int">
+		SELECT
+		COUNT(*)
+		FROM
+		TB_SDRSPBLANC A
+		WHERE 1= AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		AND DEL_TP = 'N' AND SANCTN_CODE = '04'
+		AND NOT EXISTS(SELECT TASK_REQST_SEQ FROM TB_SDRSTASKREQST B where A.PBLANC_SEQ = B.PBLANC_SEQ AND DEL_TP = 'N')
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[ BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[ SPNT LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="3">
+				<![CDATA[ BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		ORDER BY CDATE DESC
+	</select>
+
+	<select id="TbSdrsPblancDAO.selectTbSdrsPblanc_S" parameterClass="TbSdrsPblancDefaultVO" resultMap="TbSdrsPblancList">
+		 SELECT
+			PBLANC_SEQ
+			, BSNS_NUM
+			, SPNT
+			, BSNS_NAME
+			, BSNS_TOT_SDATE
+			, BSNS_TOT_EDATE
+			, CDATE
+			, CNAME
+			, SANCTN_CODE
+		FROM
+			TB_SDRSPBLANC
+		WHERE 1= AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		AND DEL_TP = 'N'
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[ BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[ SPNT LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="3">
+				<![CDATA[ BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		ORDER BY CDATE DESC
+		<![CDATA[ LIMIT #recordCountPerPage# OFFSET #firstIndex# ]]> 
+	</select>
+
+	<select id="TbSdrsPblancDAO.selectTbSdrsPblanc_cnt" parameterClass="TbSdrsPblancDefaultVO" resultClass="int">
+		SELECT
+		COUNT(*)
+		FROM
+		TB_SDRSPBLANC
+		WHERE 1= AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		AND DEL_TP = 'N'
+		<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[ BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[ SPNT LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		<isEqual prepend="AND" property="searchCondition" compareValue="3">
+				<![CDATA[ BSNS_NAME LIKE CONCAT('%',#searchKeyword#,'%') ]]> 
+		</isEqual>
+		ORDER BY CDATE DESC
+	</select>
+
+	<select id="TbSdrsPblancDAO.selectTbSdrsPblanc_Detail" parameterClass="TbSdrsPblancVO" resultMap="TbSdrsPblancDetail">
+			SELECT
+				PBLANC_SEQ
+				,BSNS_NUM
+				,PBLANC_NUM
+				,SPNT
+				,BSNS_TYPE
+				,BSNS_NAME
+				,BSNS_TOT_SDATE
+				,BSNS_TOT_EDATE
+				,RQST_SDATE
+				,RQST_EDATE
+				,PBLANC_CN
+				,ATCH_FILE_ID
+				,CDATE
+				,CNAME
+				,SANCTN_CODE
+			FROM
+			 TB_SDRSPBLANC WHERE PBLANC_SEQ = #pblancseq#
+	</select>
+
+	<select id="TbSdrsPblancDAO.selectTbSdrsPblanc_totalCnt" resultClass="int">
+	SELECT COUNT(*) FROM TB_SDRSPBLANC
+	</select>
+
+	<update  id="TbSdrsPblancDAO.modifyTbSdrsPblanc_S" parameterClass="TbSdrsPblancVO">
+		<![CDATA[
+		UPDATE TB_SDRSPBLANC SET 
+			BSNS_NUM = #bsnsnum#
+			,PBLANC_NUM = #pblancnum#
+			,SPNT = #spnt#
+			,BSNS_TYPE = #bsnstype#
+			,BSNS_NAME = #bsnsname#
+			,BSNS_TOT_SDATE = #bsnstotsdate#
+			,BSNS_TOT_EDATE = #bsnstotedate#
+			,RQST_SDATE = #rqstsdate#
+			,RQST_EDATE = #rqstedate#
+			,PBLANC_CN = #pblanccn#
+			,ATCH_FILE_ID = #atchFileId#
+			,SANCTN_CODE = #sanctnCode#
+		WHERE 
+			PBLANC_SEQ = #pblancseq#
+		]]>
+	</update>
+
+	<delete  id="TbSdrsPblancDAO.deleteTbSdrsPblanc_S" parameterClass="TbSdrsPblancVO">
+		UPDATE TB_SDRSPBLANC SET 
+		DEL_TP = 'Y'
+		WHERE PBLANC_SEQ = #pblancseq#
+	</delete>
+	
+</sqlMap>

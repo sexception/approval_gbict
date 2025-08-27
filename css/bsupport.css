@@ -1,0 +1,57 @@
+﻿@charset "UTF-8";
+/* CSS Document */
+
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+.width130 { width:130px; }
+.contents_wrap { min-width:0 !important; position:relative; }
+
+/* 주소록 타이틀 */
+
+.subcontents h3.subtitle2 { display:block; font-size:1.6rem; font-weight:600; clear:both; margin-bottom:15px; margin-left:5px; color:#286bc7}
+.subcontents h3.subtitle2 i { font-size:1.4rem; position:relative; top:1px; margin-right:5px;}
+.picture { border-right:1px solid #e5e5e5;  }
+
+
+/* tabmenu */
+.tabWrap { position:fixed; top:130px; width:calc(100% - 230px); background:#fff; z-index:9999; }
+
+
+
+/* 주소록 */
+.authorJstreeWrap { position:fixed; top:0; height:calc(100% - 185px); padding:10px; width:260px; border-right:1px solid #e5e5e5; box-sizing:border-box; font-size: 11px;}
+.jstreeWrap { position:fixed; top:185px; height:calc(100% - 185px);  width:260px; border-right:1px solid #e5e5e5; box-sizing:border-box; }
+#jstree { border:1px solid #e5e5e5; overflow-y:auto; width:260px;  position:relative; height: calc(100% - 18px); box-sizing:border-box;  overflow-y:scroll;}
+
+/* 개인정보 */
+.subcontents { position:absolute; width:calc(100% - 260px); height:calc(100% - 48px) !important; overflow-y:auto; }
+.submenu { width:184px; height:calc(100% - 0px); padding:10px 0 20px 0; border-right:1px solid #cecece; position:absolute; top:0px; left:70px; background:#fafafa; z-index:5;/* box-shadow: -3px -3px 3px rgba(0, 0, 0, 0.1); */overflow-y:auto; display:block; !important;}
+.bottombtngroup { width:100%; position:absolute;z-index:3; height:40px;  padding:5px; box-sizing:border-box; background:#f0f3f5; bottom:0; border-top: 1px solid #c3d0d8;margin-bottom:-83px;}
+
+.addbookWrap { position:relative; top:0; right:0; width:calc(100% - 260px); height:calc(100%); background:#fff; overflow-y:auto; }
+.footer { width:100%; position:absolute; bottom:0; z-index:999; height:50px !important; border-top:1px solid #c3d0d8; box-sizing:border-box; background:#f0f3f5;}
+.contentsArea { width:100%; }
+
+/*팝업*/
+.jstreePopup { box-sizing:border-box; }
+.jstreePopup #jstree { margin:0; width:100%; height:300px; top:0x; box-sizing:border-box; }
+
+/*결재선지정*/
+.jstreePopup h1 { border-top:2px solid #588fe3;font-size:1.3rem; text-align:center; font-weight:600; border-bottom:1px solid #e5e5e5; background:rgba(233,248,255,0.8); padding:10px 5px; box-sizing:border-box; vertical-align:middle; }
+
+.popup12contents { position:relative; width:500px; height:537px; float:right; box-sizing:border-box; overflow-y:auto; border-top:2px solid #588fe3;border-bottom:1px solid #e5e5e5; }
+
+/*개인기록카드*/
+.personaldetail { position:relative; width:100%; height:430px; top:0; overflow-y:auto; box-sizing:border-box;  border-top:2px solid #588fe3; border-bottom:2px solid #588fe3; }
+
+/*회의관리*/
+/* write */
+.tablechoice td { padding:0;  }
+.tablechoice td:hover { background:#f1f1f1; }
+.tablechoice td a { width:100%; height:20px; display:inline-block; padding:10px 0; }
+.tablechoice td a:link, .tablechoice td a:hover, .tablechoice td a:visited, .tablechoice td a:focus {  text-decoration:none; }
+.tablechoice input { background:transparent; clear:none; border:0px none; float:none; cursor:pointer; }
+
+
+.reservation { background:#e2e2e2; }
+.conference > .btn { margin-bottom:5px; }

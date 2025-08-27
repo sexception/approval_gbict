@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbLocalfund">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="tbLocalfundSerarchVO" type="egovframework.com.pohangTp.fund.service.TbLocalfundDefaultVO"/>
+	<typeAlias  alias="tbLocalfundVO" type="egovframework.com.pohangTp.fund.service.TbLocalfundVO"/>
+	<typeAlias  alias="fundVO" type="egovframework.com.pohangTp.fund.service.FundVO"/>
+	
+	<resultMap id="tbLocalfund" class="egovframework.com.pohangTp.fund.service.TbLocalfundVO">
+		<result property="approKey" column="APPRO_KEY" columnIndex="1"/>
+		<result property="approState" column="APPRO_STATE" columnIndex="2"/>
+		<result property="subject" column="SUBJECT" columnIndex="3"/>
+		<result property="upDate" column="UP_DATE" columnIndex="4"/>
+		<result property="esntlId" column="ESNTL_ID" columnIndex="5"/>
+		<result property="atchFileId" column="ATCH_FILE_ID" columnIndex="6"/>		
+	</resultMap>
+	
+	<insert id="tbLocalfundDAO.insertTbLocalfund_S">
+		<![CDATA[
+			INSERT INTO tb_localfund 
+				( APPRO_KEY
+				  , APPRO_STATE
+				  , SUBJECT
+				  , UP_DATE
+				  , ESNTL_ID
+				  , ATCH_FILE_ID )
+			VALUES ( #approKey#
+				  , #approState#
+				  , #subject#
+				  , #upDate#
+				  , #esntlId#
+				  , #atchFileId# )
+		]]>
+	</insert>
+	
+	<update id="tbLocalfundDAO.updateTbLocalfund_S">
+		<![CDATA[
+			UPDATE tb_localfund
+			SET APPRO_KEY=#approKey#
+				, APPRO_STATE=#approState#
+				, SUBJECT=#subject#
+				, UP_DATE=#upDate#
+				, ESNTL_ID=#esntlId#
+				, ATCH_FILE_ID=#atchFileId#
+			]]>
+	</update>
+	
+	<update id="tbLocalfundDAO.updateTbLocalfund_atchFile">
+		<![CDATA[
+			UPDATE tb_localfund
+			SET ATCH_FILE_ID=#atchFileId#
+			WHERE APPRO_KEY=#approKey#
+			]]>
+	</update>
+	
+	<delete id="tbLocalfundDAO.deleteTbLocalfund_S">
+		<![CDATA[
+			DELETE FROM tb_localfund 
+			WHERE APPRO_KEY = #approKey#
+			]]>
+	</delete>
+	
+	<select id="tbLocalfundDAO.selectTbLocalfund_S" resultMap="tbLocalfund">
+		<![CDATA[
+			SELECT
+				APPRO_KEY
+				, APPRO_STATE
+				, SUBJECT
+				, UP_DATE
+				, ESNTL_ID
+				, ATCH_FILE_ID
+			FROM tb_localfund
+			WHERE ESNTL_ID=#esntlId#
+			  AND APPRO_KEY=#approKey#
+			]]>
+	</select>
+	
+	<select id="tbLocalfundDAO.selectTbLocalfundList_D" parameterClass="tbLocalfundVO" resultClass="egovMap">
+			SELECT
+								APPRO_KEY
+								, APPRO_STATE
+								, SUBJECT
+								, UP_DATE
+								, ESNTL_ID
+								, ATCH_FILE_ID
+					FROM tb_localfund
+			WHERE ESNTL_ID=#esntlId#
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				APPRO_STATE IN (SELECT B.CODE FROM comtccmmncode A , comtccmmndetailcode B 
+											WHERE A.CODE_ID = B.CODE_ID and A.CODE_ID='COM037' 
+												AND B.CODE_NM LIKE CONCAT('%',#searchKeyword#,'%')) 
+						or 		SUBJECT LIKE CONCAT('%' , #searchKeyword# , '%')				
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+					APPRO_STATE IN (SELECT B.CODE FROM comtccmmncode A , comtccmmndetailcode B 
+											WHERE A.CODE_ID = B.CODE_ID and A.CODE_ID='COM037' 
+												AND B.CODE_NM LIKE CONCAT('%',#searchKeyword#,'%')) 
+			</isEqual>	
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+					SUBJECT LIKE CONCAT('%' , #searchKeyword# , '%')
+			</isEqual>	
+			 LIMIT  #recordCountPerPage# OFFSET #firstIndex#
+
+	</select>	
+	<select id="tbLocalfundDAO.selectTbLocalfundListTotCnt_S" parameterClass="tbLocalfundVO" resultClass="int">
+			SELECT COUNT(*) totcnt
+			FROM tb_localfund
+			WHERE ESNTL_ID=#esntlId#
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				APPRO_STATE IN (SELECT B.CODE FROM comtccmmncode A , comtccmmndetailcode B 
+											WHERE A.CODE_ID = B.CODE_ID and A.CODE_ID='COM037' 
+												AND B.CODE_NM LIKE CONCAT('%',#searchKeyword#,'%')) 
+						or 		SUBJECT LIKE CONCAT('%' , #searchKeyword# , '%')				
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+					APPRO_STATE IN (SELECT B.CODE FROM comtccmmncode A , comtccmmndetailcode B 
+											WHERE A.CODE_ID = B.CODE_ID and A.CODE_ID='COM037' 
+												AND B.CODE_NM LIKE CONCAT('%',#searchKeyword#,'%')) 
+			</isEqual>	
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+					SUBJECT LIKE CONCAT('%' , #searchKeyword# , '%')
+			</isEqual>		
+	</select>
+	
+	<select id="tbLocalfundDAO.selectMngNm" parameterClass="tbLocalfundVO" resultClass="String">
+		SELECT
+			B.USER_NM
+			FROM tb_localfund A ,comtnemplyrinfo B
+			where A.ESNTL_ID = B.ESNTL_ID AND A.APPRO_KEY=#approKey#
+	</select>
+	
+	<select id="tbLocalfundDAO.selectCodes" resultClass="egovMap">
+					
+		SELECT CODE,CODE_NM 
+		FROM COMTCCMMNCODE A, COMTCCMMNDETAILCODE B
+		WHERE A.CODE_ID=B.CODE_ID AND A.CODE_ID='COM037'
+		
+	</select>
+	<update id="tbLocalfundDAO.updateTbLocalFund_approState">
+		UPDATE tb_localfund
+		   SET APPRO_STATE = #approState#
+		  WHERE APPRO_KEY=#approKey# 
+	</update>
+
+	<select id="tbLocalfundDAO.selectFindManager" parameterClass="tbLocalfundVO" resultClass="tbLocalfundVO">
+		SELECT A.APPRO_KEY as approKey
+			FROM tb_localfund A , comtnemplyrinfo B 
+			WHERE A.ESNTL_ID = B.ESNTL_ID
+			 AND  B.USER_NM LIKE CONCAT('%',#searchKeyword#,'%')
+			 <isEqual prepend="AND" property="approState" compareValue="0">	
+			 	(A.APPRO_STATE = '0' or A.APPRO_STATE = '2')
+			 </isEqual>
+			 <isEqual prepend="AND" property="approState" compareValue="1">	
+			 		A.APPRO_STATE = '1'
+			 </isEqual>
+			  LIMIT  #recordCountPerPage# OFFSET #firstIndex#
+	</select>
+	<select id="tbLocalfundDAO.selectFindManagerCnt" parameterClass="tbLocalfundVO" resultClass="int">
+		SELECT COUNT(A.APPRO_KEY)
+			FROM tb_localfund A , comtnemplyrinfo B 
+			WHERE A.ESNTL_ID = B.ESNTL_ID
+			 AND  B.USER_NM LIKE CONCAT('%',#searchKeyword#,'%')
+			 <isEqual prepend="AND" property="approState" compareValue="0">	
+			 	(A.APPRO_STATE = '0' or A.APPRO_STATE = '2')
+			 </isEqual>
+			 <isEqual prepend="AND" property="approState" compareValue="1">	
+			 		A.APPRO_STATE = '1'
+			 </isEqual>
+	</select>
+	
+	<select id="tbLocalfundDAO.selectCom108Codes" resultClass="egovMap">
+					
+		SELECT CODE,CODE_NM 
+		FROM COMTCCMMNCODE A, COMTCCMMNDETAILCODE B
+		WHERE A.CODE_ID=B.CODE_ID AND A.CODE_ID='COM108'
+		
+	</select>
+</sqlMap>

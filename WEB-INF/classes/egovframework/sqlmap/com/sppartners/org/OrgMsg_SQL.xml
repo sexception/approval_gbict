@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.orgMsg">
+
+	<typeAlias alias="OrgUserVO" type="egovframework.com.sppartners.org.user.vo.UserVO" />
+
+	<!-- 메신저 사용자 추가 -->
+	<insert id="orgMsgDAO.insertMsg" parameterClass="OrgUserVO">
+	<![CDATA[
+	INSERT INTO user_info (
+		user_id
+		, comp_id
+		, login_id
+		, password
+		, name
+		, join_permit
+		, dept
+		, position
+	)
+	VALUES (
+		(select * from (select (coalesce(max(user_id), 0) + 1) from user_info) as user)
+		, '1610110001'
+		, #systemMail#
+		, #password#
+		, #userNm#
+		, 'Y'
+		, (select * from (select dept_id from dept_info where dept_name = #orgnztNm#) as dept)
+		, (select * from (select position_id from position_info where position_name = #rspofcNm#) as position)
+	)
+	]]>
+	</insert>
+
+	<!-- 부서, 직책 정보 수정 -->
+	<update id="orgMsgDAO.updateMsg" parameterClass="OrgUserVO">
+	<![CDATA[
+	UPDATE user_info
+	SET DEPT = (select * from (select dept_id from dept_info where dept_name = #orgnztNm#) as dept)
+		, position = (select * from (select position_id from position_info where position_name = #rspofcNm#) as position)
+	WHERE login_id = #systemMail#
+	]]>
+	</update>
+
+	<!-- 패스워드 수정 -->
+	<update id="orgMsgDAO.updateMsgPassword" parameterClass="OrgUserVO">
+	<![CDATA[
+	UPDATE user_info
+	SET password = #password#
+	WHERE login_id = #systemMail#
+	]]>
+	</update>
+
+	<!-- 사용자 사용중지 -->
+	<update id="orgMsgDAO.suspendUser" parameterClass="OrgUserVO">
+	<![CDATA[
+	UPDATE user_info
+	SET use_yn = 'N'
+	WHERE login_id = #systemMail#
+	]]>
+	</update>
+
+	<!-- 사용자 중지복원 -->
+	<update id="orgMsgDAO.approvalUser" parameterClass="OrgUserVO">
+	<![CDATA[
+	UPDATE user_info
+	SET use_yn = 'Y'
+	WHERE login_id = #systemMail#
+	]]>
+	</update>
+</sqlMap>

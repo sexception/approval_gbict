@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbMainview">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="tbMainviewVO" type="egovframework.com.pohangTp.service.TbMainviewVO"/>
+	
+	<resultMap id="tbMainview" class="egovframework.com.pohangTp.service.TbMainviewVO">
+		<result property="esntlId" column="ESNTL_ID" columnIndex="1"/>
+		<result property="viewIndex" column="VIEW_INDEX" columnIndex="2"/>
+		<result property="viewHidden" column="VIEW_HIDDEN" columnIndex="3"/>
+		<result property="leftHidden" column="LEFT_HIDDEN" columnIndex="4"/>
+		<result property="rightHidden" column="RIGHT_HIDDEN" columnIndex="5"/>
+	</resultMap>
+	
+	<insert id="tbMainviewDAO.insertTbMainview_S">
+		<![CDATA[
+			INSERT INTO tb_mainview 
+				( ESNTL_ID
+				  , VIEW_INDEX
+				  , VIEW_HIDDEN
+				  , LEFT_HIDDEN
+				  , RIGHT_HIDDEN )
+			VALUES ( #esntlId#
+				  , #viewIndex#
+				  , #viewHidden#
+				  , #leftHidden#
+				  , #rightHidden# )
+		]]>
+	</insert>
+	
+	<update id="tbMainviewDAO.updateTbMainview_S">
+		<![CDATA[
+			UPDATE tb_mainview
+			SET ESNTL_ID=#esntlId#
+				, VIEW_INDEX=#viewIndex#
+				, VIEW_HIDDEN=#viewHidden#
+				, LEFT_HIDDEN=#leftHidden#
+				, RIGHT_HIDDEN=#rightHidden#
+			]]>
+	</update>
+	
+	<update id="tbMainviewDAO.updateTbMainviewIndex">
+		<![CDATA[
+			UPDATE tb_mainview
+			SET VIEW_INDEX=#viewIndex#
+			WHERE ESNTL_ID=#esntlId#	
+			]]>
+	</update>
+	
+	<update id="tbMainviewDAO.updateTbMainviewCollapse">
+		<![CDATA[
+			UPDATE tb_mainview
+			SET VIEW_HIDDEN=#viewHidden#
+			WHERE ESNTL_ID=#esntlId#	
+			]]>
+	</update>
+	
+	<update id="tbMainviewDAO.updateTbMainviewleftHidden">
+		<![CDATA[
+			UPDATE tb_mainview
+			SET LEFT_HIDDEN=#leftHidden#
+			WHERE ESNTL_ID=#esntlId#	
+			]]>
+	</update>
+	
+	<update id="tbMainviewDAO.updateTbMainviewrightHidden">
+		<![CDATA[
+			UPDATE tb_mainview
+			SET RIGHT_HIDDEN=#rightHidden#
+			WHERE ESNTL_ID=#esntlId#	
+			]]>
+	</update>
+	
+	<delete id="tbMainviewDAO.deleteTbMainview_S">
+		<![CDATA[
+			DELETE FROM tb_mainview WHERE ESNTL_ID = #esntlId# 
+			]]>
+	</delete>
+	
+	<select id="tbMainviewDAO.selectTbMainview_S" resultMap="tbMainview">
+		<![CDATA[
+			SELECT
+				ESNTL_ID
+				, VIEW_INDEX
+				, VIEW_HIDDEN
+				, LEFT_HIDDEN
+				, RIGHT_HIDDEN
+			FROM tb_mainview
+			WHERE ESNTL_ID = #esntlId#
+			]]>
+	</select>
+	
+	<select id="tbMainviewDAO.selectTbMainviewList_D" parameterClass="tbMainviewVO" resultClass="egovMap">
+			SELECT
+								ESNTL_ID
+								, VIEW_INDEX
+								, VIEW_HIDDEN
+					FROM tb_mainview
+			WHERE 1=1
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				ESNTL_ID = #searchKeyword#
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				VIEW_INDEX LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+				ORDER BY 
+				limit #firstIndex#, #recordCountPerPage#	
+	</select>	
+	<select id="tbMainviewDAO.selectTbMainviewListTotCnt_S" parameterClass="tbMainviewVO" resultClass="int">
+			SELECT COUNT(*) totcnt
+			FROM tb_mainview
+			WHERE 1=1
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				ESNTL_ID = #searchKeyword#
+			</isEqual>
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				VIEW_INDEX LIKE CONCAT('%',#searchKeyword#,'%')
+			</isEqual>
+	</select>
+
+</sqlMap>

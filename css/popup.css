@@ -1,0 +1,104 @@
+@charset "UTF-8";
+/* CSS Document */
+
+
+.popupwrap { margin:10px auto; width:98%; padding-bottom:10px;}
+.popupwrap .pageNum { margin-top:30px;}
+.btn { width:auto; padding:0 10px; height:30px; border:1px solid #85ade4; font-size:1.2rem; background:#ecf4ff; transition:.5s; color:#4083de}
+.btn:hover, .topbtn .btn:hover { background:#85ade4 !important; transition:.5s; color:#fff !important}
+.topsch input[type="text"] { position:relative; top:-1px;}
+.topsch { margin-bottom:20px; margin-right:5px;}
+h3.subtitle2 { display:block; font-size:1.6rem; font-weight:600; margin-left:5px; color:#286bc7; padding-top:5px}
+h3.subtitle2 i { font-size:1.4rem; position:relative; top:1px; margin-right:5px;}
+
+.popupbtngroup { height:30px; margin-top:20px}
+
+
+
+.profileWrap { position:relative; margin:0 5px; }
+.profilesection { position:fixed; top:115px; left:15px; height:470px; overflow-y:auto; background:#ffc00; border-top:2px solid #286bc7; width:95%; box-sizing:border-box;}
+
+/*tabmenu */
+
+.tabs { position:fixed; top:60px; left:20px;}
+.tabs li { float:left; text-align:center; font-size:1.3rem; border-left:1px solid #dbdbdb;  z-index:2; background:#f6f6f6; }
+.tabs li:not(.actived) { }
+.tabs li:first-child .actived a {  border-left:1px solid #dbdbdb; }
+.tabs li:last-child { border-right:1px solid #dbdbdb;}
+.tabs li.actived a { background:#fff; color:#3c3c3c !important; height:39px; padding-bottom:2px; font-weight:600; border-left:1px solid #dbdbdb; }
+.tabs li a { display:block; padding:10px 12px; border-top:1px solid #dbdbdb;  box-sizing:border-box; }
+.tabs li a:link, .tabs li a:hover, .tabs li a:visited { color:#8b8b8b;}
+
+/* grounds tabmenu */
+
+.groundsTabs { top:60px; left:20px;}
+.groundsTabs li { float:left; text-align:center; font-size:1.3rem; border-left:1px solid #85ade4;  z-index:2; }
+.groundsTabs li:not(.actived) { }
+.groundsTabs li:first-child .actived a {  border-left:1px solid #85ade4; }
+.groundsTabs li:last-child { border-right:1px solid #85ade4;}
+.groundsTabs li.actived a { background:#fff; color:#3c3c3c !important; height:39px; padding-bottom:2px; font-weight:600; border-left:1px solid #85ade4; }
+.groundsTabs li a { display:block; padding:10px 12px; border-top:1px solid #85ade4;  box-sizing:border-box; }
+.groundsTabs li a:link, .groundsTabs li a:hover, .groundsTabs li a:visited { color:#4083de;}
+
+.active {background:#ecf4ff;}
+
+.popupprofilewrap {  width:98%; height:100%; }
+
+.popupprofilewrap h1.subtitle2 { display:block; font-size:1.6rem; font-weight:600; margin-left:10px; color:#286bc7; padding-top:20px }
+.popupprofilewrap h1.subtitle2 i { margin-right:5px; }
+
+
+.tabmenuline { height:1px; width:95%; position:fixed; top:98px; left:15px; box-sizing:border-box; }
+
+
+<!--
+#Layer1 {
+	position:absolute;
+	top:20px;
+	z-index:1;
+	visibility: visible;
+	float:left;
+}
+#Layer2 {
+	position:absolute;
+	top:20px;
+	z-index:2;
+	visibility: hidden;
+	float:left;
+}
+#Layer3 {
+	position:absolute;
+	top:20px;
+	z-index:3;
+	visibility: hidden;
+	float:left;
+}
+#Layer4 {
+	position:absolute;
+	top:20px;
+	z-index:4;
+	visibility: hidden;
+	float:left;
+}
+#Layer5 {
+	position:absolute;
+	top:20px;
+	z-index:5;
+	visibility: hidden;
+	float:left;
+}
+#Layer6 {
+	position:absolute;
+	top:20px;
+	z-index:6;
+	visibility: hidden;
+	float:left;
+}
+#Layer7 {
+	position:absolute;
+	top:20px;
+	z-index:7;
+	visibility: hidden;
+	float:left;
+}
+-->

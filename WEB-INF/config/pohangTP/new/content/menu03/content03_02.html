@@ -1,0 +1,373 @@
+<? include_once("../../inc/header.html") ?>
+<body>
+<? include_once("../../inc/top.html") ?>
+<!-- content wrap start-->
+<section class="sub_content_wrap">
+ <h2 class="hidden">구매자재관리</h2>
+ <article>
+  <h3 class="hidden">자재 구매/계약 현황</h3>
+  
+  <!--Search area Start-->
+  <div class="search_box row2 on">
+   <div class="search_list_area">
+    <table class="table_search">
+     <caption>
+     상세검색
+     </caption>
+     <colgroup>
+     <col class="width130">
+     <col class="widthauto">
+     <col class="width130">
+     <col class="width200">
+     <col class="width130">
+     <col class="width200">
+     <col class="width130">
+     <col class="width400">
+     </colgroup>
+     <tbody>
+      <tr>
+        <th><label for="search0302_01">최종구분</label></th>
+        <td>
+        	<div class="mr20 fl">
+             <input type="radio" id="search0302_01" name="search8">
+             <label for="search0302_01"><span></span> 최신자료</label>
+            </div>
+            <div>
+             <input type="radio" id="search0302_02" name="search8">
+             <label for="search0302_02"><span></span> 이력자료</label>
+            </div>
+        </td>
+        <th><label for="search0302_03">PD그룹</label></th>
+        <td>
+        	<select class="selectText width100p" id="search0302_03">
+             <option>발행목적 선택</option>
+            </select>
+        </td>
+        <th><label for="search0302_04">PO번호</label></th>
+        <td>
+        	<select class="selectText width100p" id="search0302_04">
+             <option>발행목적 선택</option>
+            </select>
+        </td>
+        <th><label for="search0302_05">계약일</label></th>
+        <td>
+        	<div class="fl">
+             <select class="selectText width150" id="search0302_05" title="날짜선택">
+              <option>2019-11-03</option>
+             </select>
+            </div>
+            <em class="between">~</em>
+            <div>
+             <select class="selectText width150" id="search0302_06" title="날짜선택">
+              <option>2019-11-03</option>
+             </select>
+            </div>
+        </td>
+      </tr>
+      <tr>
+        <th><label for="search0302_07">현황구분</label></th>
+        <td>
+        	<div class="mr20 fl">
+             <input type="radio" id="search0302_07" name="search8">
+             <label for="search0302_07"><span></span> 일반현황(구매번호 기준)</label>
+            </div>
+            <div>
+             <input type="radio" id="search0302_08" name="search8">
+             <label for="search0302_08"><span></span> 상세현황(자재번호 기준)</label>
+            </div>
+        </td>
+        <th><label for="search0302_09">계약번호</label></th>
+        <td>
+        	<input type="text" class="inputText width100p" id="search0302_09" placeholder="계약번호를 입력하세요">
+        </td>
+        <th><label for="search0302_10">구매번호</label></th>
+        <td>
+        	<input type="text" class="inputText width100p" id="search0302_10" placeholder="구매번호를 입력하세요">
+        </td>
+        <th><label for="search0302_11">자재번호</label></th>
+        <td>
+        	<input type="text" class="inputText width195" id="search0302_11" placeholder="자재번호를 입력하세요">
+        </td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="search_btn_area">
+    <div class="search_info_wrap">
+     <div class="search_info">총
+      <input type="text" class="inputText" title="조회건수"/>
+      건</div>
+     <button type="button" class="btn_m width90 bgcolor02" title="검색">검색</button>
+    </div>
+   </div>
+  </div>
+  <!--//Search area End-->
+  
+  <!-- content start -->
+  <div class="content row2">
+   <table class="table_list">
+    <caption>
+    상세검색
+    </caption>
+    <colgroup>
+    <col class="width80">
+    <col class="width100">
+    <col class="width100">
+    <col class="width70">
+    <col class="width400">
+    <col class="width200">
+    <col class="width100">
+    <col class="width100">
+    <col class="width100">
+    <col class="width70">
+    <col class="widthauto">
+    </colgroup>
+    <thead>
+     <tr>
+      <th scope="col" class="pt9 pb3"><button type="button" class="btn_cute" title="순번 새로고침"><img src="/img/icon_turn.png" alt="순번 새로고침"></button></th>
+      <th scope="col">PO SPEC NO</th>
+      <th scope="col">계약번호</th>
+      <th scope="col">계약버젼</th>
+      <th scope="col">계약 DESC.</th>
+      <th scope="col">공급사명</th>
+      <th scope="col">계약일</th>
+      <th scope="col">유효시작일</th>
+      <th scope="col">유효종료일</th>
+      <th scope="col">RTM Rev.</th>
+      <th scope="col">계약금액</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>15</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>14</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>13</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>12</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>11</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>10</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>9</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>8</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>7</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>6</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>5</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>4</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>3</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>2</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+     <tr>
+      <td>1</td>
+      <td>C202</td>
+      <td>s03c20010000</td>
+      <td>00</td>
+      <td>안정성,공장제작,배관자재</td>
+      <td>동양시멘트(주)</td>
+      <td>2005-02-15</td>
+      <td>2006-02-28</td>
+      <td>2009-11-00</td>
+      <td></td>
+      <td>25,585,569,000,000</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <!-- conten end --> 
+  
+  <!-- bottom button start -->
+  <div class="bottom_button_wrap">
+   
+   <!-- pagenation -->
+   <div class="page_num">
+    <ul>
+     <li class="page_btn"><img src="/img/double_arrow_l.png" alt="처음으로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/arrow_l.png" alt="이전 페이지로 가기 버튼" /></li>
+     <li class="active">1</li>
+     <li>2</li>
+     <li>3</li>
+     <li>4</li>
+     <li>5</li>
+     <li class="page_btn"><img src="/img/arrow_r.png" alt="다음 페이지로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/double_arrow_r.png" alt="마지막으로 가기 버튼" /></li>
+    </ul>
+    <div class="clear"></div>
+   </div>
+   <!-- pagenation -->
+   
+   <div class="fr">
+    <button type="button" class="btn_s bgcolor01">입력</button>
+   </div>
+  </div>
+  <!-- bottom button end --> 
+ </article>
+</section>
+<!-- content wrap end -->
+
+<? include_once("../../content/popup/popup.html") ?>
+<? include_once("../../inc/footer.html") ?>
+</body>
+</html>

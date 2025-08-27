@@ -1,0 +1,65 @@
+﻿@charset "UTF-8";
+/* CSS Document */
+
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+.egovComFileList_file_title {float:left;}
+.egovComFileList_file_area {float:left;display:inline;}
+.egovComFileList_file_area>div {padding-left:10px;float:left;}
+
+/* 기안작성 */
+
+
+/* 문서작성영역-한글 inc */
+
+.write_Area { width:calc(100% - 250px); height:calc(100% - 114px); font-size:1.3rem; text-align:center; box-sizing:border-box; z-index:-1; overflow:hidden; }
+.contents_wrap { min-width:0; }
+.sidegroup { width:250px; height:100%; float:left; position:relative; top:0; left:0; border-right:1px solid #ccc; box-sizing:border-box; }
+
+.contents_wrap > .subcontents {height:calc(100% - 25px) !important; margin-top:44px !important;}
+.contents_wrap > .restart_subcontents {height:calc(100% - -23px) !important; margin-top:44px !important;}
+.selectdocument { width:249px; height: calc(100% - 371px); box-sizing:border-box;  border-bottom:1px solid #ccc;}
+.signlist {  width:249px; height:310px; box-sizing:border-box; position:absolute; bottom:61px; }
+.signlistgroup { width:249px; height:calc(100% - 69px) !important; overflow-y:auto;}
+.department { width:249px; position:absolute; bottom:0px; background:rgba(233,248,255,0.8); padding:5px 10px 15px 10px; font-size:1.2rem; border-top:1px solid #ccc; box-sizing:border-box; position:absolute; bottom:0;  }
+.department > .selectText { margin-top:5px; }
+
+.boxtitle { padding:10px; height:50px !important; background:rgba(233,248,255,0.8); border-bottom:1px solid #ccc;}
+.boxtitle > h3 { font-size:1.3rem; font-weight:400; float:left; line-height:30px; color:#286bc7; }
+
+.bottomspace { width:calc(100% - 251px); height:114px; position:relative; box-sizing:border-box; overflow-y:auto; z-index:1; border-top:1px solid #cecece !important;}
+.bottomspace>.table_write td, .bottomspace>.table_write th {font-size:1.2rem !important; font-weight:400 !important; border-bottom:none; border-top:1px solid #ccc; padding:7px 10px;}
+.bottomspace>.table_write { border-top:none; min-height:113px;}
+
+.calc210 { height:calc(100% - 80px); }
+.tableview td .btn_s { display:inline-block; }
+
+.tablesignlist { width:249px; text-align:left; width:100%; box-sizing:border-box; }
+.tablesignlist th { font-size:1.4rem; font-weight:400; height:30px; padding:10px 10px 5px; text-align:left;box-sizing:border-box; }
+.tablesignlist th i { font-size:1.4rem; color:#666; }
+.tablesignlist td { font-size:1.3rem;  text-align:left; padding:5px 10px 10px; border-bottom:1px solid #e5e5e5; box-sizing:border-box;}
+.tablesignlist tr:last-child td { border-bottom:none; }
+.tablesignlist td > .inputFile { width:200px; }
+
+.inline > .inputFile { margin-top:-5px !important; }
+
+.jstreeWrap { position:absolute; top:51px; left:10px; height:calc(100% - 423px); width:300px; box-sizing:border-box; font-size: 12px;} 
+#jstree {  overflow-y:auto; width:239px; height:100%; font-size: 12px;}
+
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+/*  결재선 지정 리스트(슬라이드방식) */
+
+.approvalbox { border:1px solid #dbdbdb; background:#fff; }
+.slidehidden > td { text-align:center; background:#f6f6f6; }
+
+/*  결재선 지정 리스트(슬라이드방식) */
+.slidehidden div { float:left;  }
+.approvalbox { width:150px; margin:10px 0; }
+.approvalbox:first-child { border-left:2px solid #286bc7; margin-left:15px;}
+.approvalbox:first-child p { font-weight:600; background:rgba(233,248,255,0.8);}
+.approvalbox p { text-align:left; padding:10px; border-top:1px solid #dbdbdb; }
+.approvalbox p:first-child { border-top:none; }
+.approvalbox p span { margin-right:5px; }
+.arrow { width:30px; height:50px; text-align:center; line-height:125px; font-size:1.5rem; }

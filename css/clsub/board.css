@@ -1,0 +1,151 @@
+@charset "UTF-8";
+/* CSS Document */
+
+.reply { margin-left:2px; color:#ea7240;}
+.nodata { height:150px;}
+.tablelist > tbody > tr.nodata:hover { background:none !important;}
+.totalpage {margin-top:10px; font-size:12px;}
+.currentnum { color:#ea7240; font-weight:600;}
+.textleft { text-align:left !important;}
+.fleft { float:left;}
+.fright { float:right;}
+.width60 { width:60px !important;}
+.width80 { width:80px !important;}
+.width90 { width:90px !important;}
+.width100 { width:100px !important;}
+.width120 { width:120px !important;}
+.width140 { width:140px !important;}
+.width150 { width:150px !important;}
+.width180 { width:180px !important;}
+.width200 { width:200px !important;}
+.width230 { width:230px !important;}
+.width250 { width:250px !important;}
+.width300 { width:300px !important;}
+.width350 { width:350px !important;}
+.width400 { width:400px !important;}
+.width520 { width:520px !important;}
+.width530 { width:530px !important;}
+.width550 { width:550px !important;}
+.width566 { width:566px !important;}
+.width580 { width:580px !important;}
+.widthauto { width:auto !important; min-width:300px !important; }
+.width18p { width:18% !important;}
+.width80p { width:80% !important; }
+.width87p { width:87% !important; }
+.width90p { width:90% !important; }
+.width100p { width:100% !important; }
+
+
+/* height */
+.height80 { height:80px;}
+.height150 { height:150px;}
+.height200 { height:200px;}
+.height250 { height:250px;}
+
+
+/* space */
+.space10 { width:100% !important; height:10px; clear:both; float:left;}
+.space20 { width:100% !important; height:20px; clear:both; float:left;}
+.space30 { width:100% !important; height:30px; clear:both; float:left;}
+.space40 { width:100% !important; height:40px; clear:both; float:left;}
+.space50 { width:100% !important; height:50px; clear:both; float:left;}
+.space60 { width:100% !important; height:60px; clear:both; float:left;}
+.space70 { width:100% !important; height:70px; clear:both; float:left;}
+.space100 { width:100% !important; height:100px; clear:both; float:left;}
+
+
+/* padding */
+.pd20 { padding:20px !important;}
+
+
+/* btn */
+.btn-default { color: #333; background-color: #fff; border-color: #ccc;}
+.btn {display: inline-block; padding: 6px 12px; margin-bottom: 0px; font-size: 13px; line-height: 1.4285; text-align: center; white-space: nowrap; vertical-align: middle; -ms-touch-action: manipulation; touch-action: manipulation; cursor: pointer; -webkit-user-select: none;    -moz-user-select: none; -ms-user-select: none; user-select: none; background-image: none; border: 1px solid #ccc; border-radius: 4px;}
+.btngroup { margin-bottom:30px;}
+.btn01 { font-size:13px; padding:8px 15px;} /* 목록버튼 */
+.btn02 { font-size:13px !important; padding:6px 10px; height:32px; border:1px solid #ff0000;} /* 검색버튼 */
+.btn02:hover { background:#ea7240; transition:.5s; border:1px solid #eeb59e; color:#fff !important}
+.btn_reply { width:auto; padding:6 12px; height:30px; border:1px solid #003d9a; font-size:1.2rem; background:005be7; transition:.5s; color:#fff; margin-left:5px; vertical-align:middle !important; }
+.btn_reply:hover { background:#003d9a !important; transition:.5s; color:#fff; border:1px solid #003d9a;}
+
+
+
+/* sch */
+.bsch { height:32px; position:relative; vertical-align:middle !important}
+.bsch select {font-size:13px; padding:5px 10px; height:32px; border:1px solid #bfbfbf}
+.bsch input {border:1px solid #bfbfbf}
+.bsch input[type="text"] {font-size:13px; padding:5px 10px; height:20px; }
+
+
+/* bgcolor */
+.bgcolor01 { background:#ffece4; transition:.5s; border:1px solid #eeb59e; color:#ea7240 !important;}
+.bgcolor01:hover { background:#ea7240; transition:.5s; border:1px solid #eeb59e; color:#fff !important}
+.bgcolor01 a, .bgcolor01 a:visited {color:#ea7240 !important; transition:.5s;}
+.bgcolor01 a:hover {color:#fff !important; transition:.5s;}
+
+
+/* tablelist */
+.tablelist { width:100%; border-top:2px solid #eeb59e}
+.tablelist thead th { font-size:13px; font-weight:bold; padding:10px; background:#ffece4; color:#ea7240; border-bottom:1px solid #eeb59e; }
+.tablelist tbody tr:hover { background:#f9f9f9;}
+.tablelist tr td { border-bottom:1px solid #e2e5ec; padding:10px 5px; text-align:center; color:#6f6f6f; font-size:13px; vertical-align:middle}
+.tablelist tr td a, .tablelist tr td a:hover, .tablelist tr td a:visited {color:#6f6f6f}
+.tablelist tr td.textleft a:hover { text-decoration:underline;}
+.nohover tr:hover { background:none !important;}
+.tablelist .notice { background:url(../../images/clsub/noticeicon.png) no-repeat center center}
+.textleft i { margin-left:5px;}
+
+
+/* tableview */
+.tableview { width:100%; border-top:2px solid #eeb59e; margin-bottom:20px; }
+.tableview tr th { font-size:13px; font-weight:bold; padding:10px 5px; background:#ffece4; color:#ea7240; text-align:center; border-bottom:1px solid #eeb59e; border-top:1px solid #eeb59e !important; vertical-align:middle; }
+.tableview th a, .tableview th a:hover, .tableview th a:visited {color:#ff0000 !important;}
+.tableview td { border-bottom:1px solid #e2e5ec; padding:10px 5px; color:#6f6f6f; text-align:left; max-width:540px !important; vertical-align:middle}
+.tableview td a, .tableview td a:hover, .tableview td a:visited {color:#6f6f6f}
+.tableview td a:hover { text-decoration:underline;}
+.tableview td img { max-width:682px; }
+.replyview { width:540px !important; vertical-align:middle}
+.replyview > .btn_reply { vertical-align:middle !important; }
+.replyview textarea { box-sizing:border-box; padding:10px; border:1px solid #bfbfbf}
+
+
+/* tablewrite */
+.tablewrite { width:100%; border-top:2px solid #eeb59e; margin-bottom:20px; }
+.tablewrite tr th { font-size:13px; font-weight:bold; padding:10px 5px; background:#ffece4; color:#ea7240; text-align:center; border-bottom:1px solid #eeb59e; border-top:1px solid #eeb59e !important; vertical-align:middle; }
+.tablewrite td { border-bottom:1px solid #e2e5ec; padding:5px; color:#6f6f6f; text-align:left; max-width:540px !important; vertical-align:middle}
+.tablewrite input[type="text"] {font-size:13px; padding:5px 10px; height:20px; } 
+.tablewrite select {font-size:13px; padding:5px 10px; height:32px; border:1px solid #bfbfbf}
+.tablewrite input {border:1px solid #bfbfbf}
+.tablewrite input[type="text"] {font-size:13px; padding:5px 10px; height:20px; }
+.tablewrite textarea { box-sizing:border-box; padding:10px; border:1px solid #bfbfbf}
+
+
+/* faq board */
+.faq { border-top:2px #eeb59e solid; border-bottom:1px #e2e2e2 solid; font-size:14px; width:100%; color:#5f5f5f; letter-spacing:0; float:left; margin-bottom:50px;}
+.faq .faqHeader{position:relative;zoom:1}
+.faq .faqBody{ margin:0;padding:0;}
+.faq .faqBody .article{list-style:none}
+.faq .q { border-top:1px #e2e2e2 solid; width:702px !important; height:40px; line-height:40px; padding:5px 5px 5px 15px; font-size:13px;}
+.faqView { float:right; cursor:pointer; position:relative; top:-1px; left:-15px }
+.faqView img { position:relative; top:13px;}
+.faq .q a{ text-align:left; color:#6f6f6f;text-decoration:none !important; height:50px; display:block; font-size:13px; }
+.faq .q img { position:relative; top:6px;}
+.faq .a{ margin:0;padding:5px 5px 5px 15px; width:722px; height:auto; line-height:1.8; border-top:1px #e2e2e2 solid; background:#f8f8f8; box-sizing:border-box;  font-size:13px;}
+.faq .a img { position:relative; top:4px;}
+.faqbtn { position:relative; display:inline-block; top:-5px; left:780px}
+
+
+/* pagination */
+.pageNum { width: 100%; text-align: center; float: left; }
+.pagination { margin-top: 10px; }
+.pagination { display: inline-block; padding-left: 0px; margin: 20px 0; border-radius: 4px; }
+.pagination > li { display: inline; }
+.pagination-sm { text-align: center; }
+.pagination-sm > li > a, .pagination-sm > li > span { padding: 5px 10px; font-size: 12px; display: inline-block; }
+.pagination > li > a, .pagination > li > span { position: relative; float: left; padding: 6px 10px 4px 10px; margin-left: -1px;  text-decoration: none; background-color: #ffffff; border: 1px solid #dddddd; color: #7a7a7a; margin-right: 5px;  transition:.5s }
+.pagination-sm > li:first-child > a, .pagination-sm > li:first-child > span { }
+.pagination > li:first-child > a, .pagination > li:first-child > span { margin-left: 0px; transition:.5s}
+.pagination > .active > a, .pagination > .active > span, .pagination > .active > a:hover, .pagination > .active > span:hover, .pagination > .active > a:focus, .pagination > .active > span:focus { z-index: 2; color: #ea7240; cursor: default; background-color: #ffece4; border-color: #ee9f7d; font-weight: 600; }
+.pagination-sm > li:last-child > a, .pagination-sm > li:last-child > span { }
+.pagination > .disabled > span, .pagination > .disabled > a, .pagination > .disabled > a:hover, .pagination > .disabled > a:focus { color: #c9c9c9; cursor: not-allowed; background-color: #ffffff; border-color: #dddddd; }
+.pagination > li > a:hover, .pagination > li > span:hover, .pagination > li > a:focus, .pagination > li > span:focus { background-color: #eeeeee; transition:.5s }

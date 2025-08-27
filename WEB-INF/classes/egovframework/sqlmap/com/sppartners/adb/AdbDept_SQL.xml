@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.addressbook">
+
+	<typeAlias alias="AdbDept" type="egovframework.com.sppartners.adb.vo.AdbDept" />
+	<typeAlias alias="AdbDeptMvmn" type="egovframework.com.sppartners.adb.vo.AdbDeptMvmn" />
+
+	<resultMap id="adbDeptResult" class="AdbDept">
+		<result property="orgnztId"        column="ORGNZT_ID"/>
+		<result property="orgnztNm"        column="ORGNZT_NM"/>
+		<result property="orgnztDc"        column="ORGNZT_DC"/>
+		<result property="parentOrgnztId"  column="PARENT_ORGNZT_ID"/>
+	</resultMap>
+
+	<resultMap id="adbDeptMvmnResult" class="AdbDeptMvmn">
+		<result property="esntlId"          column="ESNTL_ID"/>
+		<result property="beforeOrgnztId"   column="BEFORE_ORGNZT_ID"/>
+		<result property="beforeOrgnztNm"   column="BEFORE_ORGNZT_NM"/>
+		<result property="nowOrgnztId"      column="NOW_ORGNZT_ID"/>
+		<result property="nowOrgnztNm"      column="NOW_ORGNZT_NM"/>
+		<result property="frstRegistPnttm"  column="FRST_REGIST_PNTTM"/>
+		<result property="frstRegisterId"   column="FRST_REGISTER_ID"/>
+	</resultMap>
+
+	<!-- 부서 전부 조회 -->
+	<select id="addressBookDAO.selectAdbDeptListALL" resultMap="adbDeptResult">
+	<![CDATA[
+		SELECT
+			ORGNZT_ID,
+			ORGNZT_NM,
+			ORGNZT_DC,
+			PARENT_ORGNZT_ID
+		FROM COMTNORGNZTINFO
+	]]>
+	</select>
+
+	<!-- 상위 부서 조회 -->
+	<select id="addressBookDAO.selectAdbDeptParentList" resultMap="adbDeptResult">
+	<![CDATA[
+		SELECT
+			z.ORGNZT_ID,
+			z.ORGNZT_NM,
+			z.ORGNZT_DC,
+			z.PARENT_ORGNZT_ID
+		FROM COMTNORGNZTINFO z
+		WHERE ORGNZT_ID = #orgnztId#
+	]]>
+	</select>
+
+	<!-- 부서 조회 -->
+	<select id="addressBookDAO.selectAdbDept" parameterClass="String" resultMap="adbDeptResult">
+	<![CDATA[
+		SELECT
+			ORGNZT_ID,
+			ORGNZT_NM,
+			ORGNZT_DC,
+			PARENT_ORGNZT_ID
+		FROM COMTNORGNZTINFO
+		WHERE ORGNZT_ID = #orgnztId#
+	]]>
+	</select>
+
+	<!-- 부서 등록 -->
+	<insert id="addressBookDAO.insertAdbDept" parameterClass="AdbDept">
+	<![CDATA[
+		INSERT INTO COMTNORGNZTINFO(
+			ORGNZT_ID,
+			ORGNZT_NM,
+			ORGNZT_DC,
+			PARENT_ORGNZT_ID
+		)
+		VALUES (
+			#orgnztId#,
+			#orgnztNm#,
+			#orgnztDc#,
+			#parentOrgnztId#
+		)
+	]]>
+	</insert>
+
+	<!-- 부서 수정 -->
+	<update id="addressBookDAO.updateAdbDept" parameterClass="AdbDept">
+	<![CDATA[
+		UPDATE COMTNORGNZTINFO
+		SET ORGNZT_NM = #orgnztNm#,
+			]]><isNotEmpty property="parentOrgnztId">PARENT_ORGNZT_ID = #parentOrgnztId#,</isNotEmpty><![CDATA[
+			ORGNZT_DC = #orgnztDc#
+		WHERE ORGNZT_ID = #orgnztId#
+	]]>
+	</update>
+
+	<!-- 부서 삭제 -->
+	<delete id="addressBookDAO.deleteAdbDept" parameterClass="String">
+	<![CDATA[
+		DELETE FROM COMTNORGNZTINFO
+		WHERE ORGNZT_ID = #orgnztId#
+	]]>
+	</delete>
+
+	<!-- 부서이동 목록 조회 -->
+	<select id="addressBookDAO.selectAdbDeptMvmnList" parameterClass="AdbDeptMvmn" resultMap="adbDeptMvmnResult">
+	<![CDATA[
+	/* 부서이동 목록 조회 */
+		SELECT
+			ESNTL_ID,
+			BEFORE_ORGNZT_ID,
+			NOW_ORGNZT_ID,
+			FRST_REGIST_PNTTM,
+			FRST_REGISTER_ID,
+			(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.BEFORE_ORGNZT_ID) AS BEFORE_ORGNZT_NM,
+			(SELECT ORGNZT_NM FROM COMTNORGNZTINFO WHERE ORGNZT_ID = A.NOW_ORGNZT_ID) AS NOW_ORGNZT_NM
+		FROM SP_TNDEPTMVMN A
+		WHERE ESNTL_ID = #esntlId#
+	]]>
+	</select>
+
+	<!-- 부서이동 등록 -->
+	<insert id="addressBookDAO.insertAdbDeptMvmn" parameterClass="AdbDeptMvmn">
+	<![CDATA[
+	/* 부서이동 등록 */
+		INSERT INTO SP_TNDEPTMVMN(
+			ESNTL_ID,
+			BEFORE_ORGNZT_ID,
+			NOW_ORGNZT_ID,
+			FRST_REGIST_PNTTM,
+			FRST_REGISTER_ID
+		)
+		VALUES (
+			#esntlId#,
+			#beforeOrgnztId#,
+			#nowOrgnztId#,
+			now(),
+			#frstRegisterId#
+		)
+	]]>
+	</insert>
+
+	<!-- 부서 이동 삭제 -->
+	<delete id="addressBookDAO.deleteAdbDeptMvmn" parameterClass="AdbDeptMvmn">
+	<![CDATA[
+		DELETE FROM SP_TNDEPTMVMN
+		WHERE ESNTL_ID = #esntlId#
+		AND FRST_REGIST_PNTTM = #frstRegistPnttm#
+	]]>
+	</delete>
+</sqlMap>

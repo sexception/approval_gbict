@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.paySend">
+
+	<typeAlias alias="ExcelVO" type="egovframework.com.sppartners.paySend.vo.Excel" />
+	<typeAlias alias="PayInfoVO" type="egovframework.com.sppartners.paySend.vo.PayInfoVO" />
+	<typeAlias alias="PayEmplyVO" type="egovframework.com.sppartners.paySend.vo.PayEmplyVO" />
+	
+	<resultMap id="payInfo" class="PayInfoVO">
+		<result property="payInfoNo"     column="PAYINFONO"/>
+		<result property="registDate" column="REGIST_DATE"/>
+	</resultMap>
+	
+	<resultMap id="paySendInfo" class="ExcelVO">
+		<result property="payInfoDetailNo" column="PAYINFODETAILNO"/>
+		<result property="teamNm" column="TEAMNM"/>
+		<result property="position" column="POSITION"/>
+		<result property="basePay" column="BASEPAY"/>
+		<result property="holidayPay" column="HOLIDAYPAY"/>
+		<result property="extendedPay" column="EXTENDEDPAY"/>
+		<result property="annualAllowance" column="ANNUALALLOWANCE"/>
+		<result property="bonus" column="BONUS"/>
+		<result property="dispatchPay" column="DISPATCHPAY"/>
+		<result property="otherAllowance" column="OTHERALLOWANCE"/>
+		<result property="incomeTax" column="INCOMETAX"/>
+		<result property="residenceTax" column="RESIDENCETAX"/>
+		<result property="incomeRefund" column="INCOMEREFUND"/>
+		<result property="residentRefund" column="RESIDENTREFUND"/>
+		<result property="nationalPension" column="NATIONALPENSION"/>
+		<result property="healthInsurance" column="HEALTHINSURANCE"/>
+		<result property="longRecuperation" column="LONGRECUPERATION"/>
+		<result property="unemploymentInsurance" column="UNEMPLOYMENTINSURANCE"/>
+		<result property="otherDeductions" column="OTHERDEDUCTIONS"/>
+		<result property="total" column="TOTAL"/>
+		<result property="deductionTotal" column="DEDUCTIONTOTAL"/>
+		<result property="allowanceTotal" column="ALLOWANCETOTAL"/>
+		<result property="emplyInfo.name" column="NAME"/>
+		<result property="emplyInfo.emplyId" column="EMPLYID"/>
+		<result property="emplyInfo.account" column="ACCOUNT"/>
+		<result property="emplyInfo.email" column="EMAIL"/>
+	</resultMap>
+	
+	<!-- 급여정보 상세 등록 -->
+	<insert id="paySendDAO.insertPayInfo" parameterClass="PayInfoVO">
+		<selectKey resultClass="java.lang.String" keyProperty="payInfoNo">
+			SELECT	IFNULL(MAX(payInfoNo),100000)+1 AS payInfoNo  
+			FROM	SP_TNPAYINFO
+		</selectKey>
+		
+		<![CDATA[
+			INSERT 	INTO SP_TNPAYINFO (
+					PAYINFONO
+					, REGIST_DATE
+			) VALUES(
+				#payInfoNo#
+				, now()
+			)
+		]]>
+	</insert>
+
+
+	<!-- 급여정보 상세 등록 -->
+	<insert id="paySendDAO.insertDetailPayInfo" parameterClass="ExcelVO">
+		<selectKey resultClass="java.lang.String" keyProperty="payInfoDetailNo">
+			SELECT	IFNULL(MAX(PAYINFODETAILNO),100000)+1 AS PAYINFODETAILNO  
+			FROM	SP_TNPAYINFODETAIL
+		</selectKey>
+		<![CDATA[
+			INSERT 	INTO SP_TNPAYINFODETAIL (
+					PAYINFODETAILNO
+					, NAME
+					, TEAMNM
+					, EMPLYID
+					, POSITION
+					, BASEPAY
+					, HOLIDAYPAY
+					, EXTENDEDPAY
+					, ANNUALALLOWANCE
+					, BONUS
+					, DISPATCHPAY
+					, OTHERALLOWANCE
+					, INCOMETAX
+					, RESIDENCETAX
+					, INCOMEREFUND
+					, RESIDENTREFUND
+					, NATIONALPENSION
+					, HEALTHINSURANCE
+					, LONGRECUPERATION
+					, UNEMPLOYMENTINSURANCE
+					, OTHERDEDUCTIONS
+					, TOTAL
+					, DEDUCTIONTOTAL
+					, ALLOWANCETOTAL
+					, PAYINFONO
+			) VALUES(
+				#payInfoDetailNo#
+				, #name#
+				, #teamNm#
+				, #emplyId#
+				, #position#
+				, #basePay#
+				, #holidayPay#
+				, #extendedPay#
+				, #annualAllowance#
+				, #bonus#
+				, #dispatchPay#
+				, #otherAllowance#
+				, #incomeTax#
+				, #residenceTax#
+				, #incomeRefund#
+				, #residentRefund#
+				, #nationalPension#
+				, #healthInsurance#
+				, #longRecuperation#
+				, #unemploymentInsurance#
+				, #otherDeductions#
+				, #total#
+				, #deductionTotal#
+				, #allowanceTotal#
+				, #payInfoNo#
+			)
+		]]>
+	</insert>
+	
+	<select id="paySendDAO.selectPayInfo" resultMap="payInfo">
+		<![CDATA[
+			SELECT
+				 PAYINFONO
+				 , REGIST_DATE
+			FROM SP_TNPAYINFO
+			WHERE 1 = 1
+			ORDER BY REGIST_DATE DESC
+		]]>
+	</select>
+	
+	<select id="paySendDAO.selectDetailPayInfo" parameterClass="PayInfoVO" resultMap="paySendInfo">
+		<![CDATA[
+			SELECT A.PAYINFODETAILNO
+			     , A.TEAMNM
+			     , A.POSITION
+			     , A.BASEPAY
+			     , A.HOLIDAYPAY
+			     , A.EXTENDEDPAY
+			     , A.ANNUALALLOWANCE
+			     , A.BONUS
+			     , A.DISPATCHPAY
+			     , A.OTHERALLOWANCE
+			     , A.INCOMETAX
+			     , A.RESIDENCETAX
+			     , A.INCOMEREFUND
+			     , A.RESIDENTREFUND
+			     , A.NATIONALPENSION
+			     , A.HEALTHINSURANCE
+			     , A.LONGRECUPERATION
+			     , A.UNEMPLOYMENTINSURANCE
+			     , A.OTHERDEDUCTIONS
+			     , A.TOTAL
+			     , A.DEDUCTIONTOTAL
+			     , A.ALLOWANCETOTAL
+			     , B.NAME
+			     , B.EMPLYID
+			     , B.ACCOUNT
+			     , B.EMAIL
+			  FROM SP_TNPAYINFODETAIL A
+			       INNER JOIN SP_TNPAYEMPLY B
+			          ON B.EMPLYID = A.EMPLYID
+			         AND B.NAME = A.NAME
+			 WHERE 1 = 1
+			   AND A.PAYINFONO = #payInfoNo#
+			 ORDER BY A.PAYINFODETAILNO ASC
+		]]>
+	</select>
+	
+	<select id="paySendDAO.selectPayEmply" resultClass="PayEmplyVO">
+		<![CDATA[
+			SELECT	EMPLYID
+			        , ACCOUNT
+					, NAME
+					, EMAIL
+			FROM 	SP_TNPAYEMPLY
+			WHERE	1 = 1
+		]]>
+	</select>
+	
+	<!-- 급여정보 상세 등록 -->
+	<insert id="paySendDAO.insPayEmply" parameterClass="PayEmplyVO">
+		<![CDATA[
+			Insert Into SP_TNPAYEMPLY
+			       (EMPLYID, NAME, ACCOUNT, EMAIL)
+			Values
+			    ( 
+			    	#emplyId#
+			    	, #name#
+			    	, #account#
+			    	, #email#)
+			 On Duplicate Key Update
+			    NAME = #name#
+			    , ACCOUNT = #account#
+			    , EMAIL = #email#
+		]]>
+	</insert>
+	
+	<delete id="paySendDAO.delPayEmply" parameterClass="PayEmplyVO">
+	<![CDATA[
+		DELETE FROM SP_TNPAYEMPLY
+		WHERE EMPLYID = #emplyId#
+	]]>
+	</delete>
+	
+	<update id="paySendDAO.modPayEmply" parameterClass="PayEmplyVO">
+	<![CDATA[
+		UPDATE SP_TNPAYEMPLY
+		SET 	name = #name#
+				, email = #email#
+		WHERE 	EMPLYID = #emplyId#
+	]]>
+	</update>
+	
+	<select id="paySendDAO.selectPayEmplyInfo" parameterClass="java.util.List" resultMap="paySendInfo">
+		    SELECT	A.EMPLYID
+		    		, A.NAME
+		    		, A.EMAIL
+		    		, A.ACCOUNT
+		    		, B.PAYINFODETAILNO
+					, B.TEAMNM
+					, B.POSITION
+					, IF(B.BASEPAY = '', 0, B.BASEPAY) AS BASEPAY 
+					, IF(B.HOLIDAYPAY = '', 0, B.HOLIDAYPAY) AS HOLIDAYPAY 
+					, IF(B.EXTENDEDPAY = '', 0, B.EXTENDEDPAY) AS EXTENDEDPAY
+					, IF(B.ANNUALALLOWANCE = '', 0, B.ANNUALALLOWANCE) AS ANNUALALLOWANCE
+					, IF(B.BONUS = '', 0, B.BONUS) AS BONUS
+					, IF(B.DISPATCHPAY = '', 0, B.DISPATCHPAY) AS DISPATCHPAY
+					, IF(B.OTHERALLOWANCE = '', 0, B.OTHERALLOWANCE) AS OTHERALLOWANCE
+					, IF(B.INCOMETAX = '', 0, B.INCOMETAX) AS INCOMETAX
+					, IF(B.RESIDENCETAX = '', 0, B.RESIDENCETAX) AS RESIDENCETAX
+					, IF(B.INCOMEREFUND = '', 0, B.INCOMEREFUND) AS INCOMEREFUND
+					, IF(B.RESIDENTREFUND = '', 0, B.RESIDENTREFUND) AS RESIDENTREFUND
+					, IF(B.NATIONALPENSION = '', 0, B.NATIONALPENSION) AS NATIONALPENSION
+					, IF(B.HEALTHINSURANCE = '', 0, B.HEALTHINSURANCE) AS HEALTHINSURANCE
+					, IF(B.LONGRECUPERATION = '', 0, B.LONGRECUPERATION) AS LONGRECUPERATION
+					, IF(B.UNEMPLOYMENTINSURANCE = '', 0, B.UNEMPLOYMENTINSURANCE) AS UNEMPLOYMENTINSURANCE
+					, IF(B.OTHERDEDUCTIONS = '', 0, B.OTHERDEDUCTIONS) AS OTHERDEDUCTIONS
+					, IF(B.TOTAL = '', 0, B.TOTAL) AS TOTAL
+					, IF(B.DEDUCTIONTOTAL = '', 0, B.DEDUCTIONTOTAL) AS DEDUCTIONTOTAL
+					, IF(B.ALLOWANCETOTAL = '', 0, B.ALLOWANCETOTAL) AS ALLOWANCETOTAL
+		    FROM	SP_TNPAYEMPLY A
+		    		INNER JOIN SP_TNPAYINFODETAIL B ON B.PAYINFODETAILNO IN
+										    			<iterate open="(" close=")" conjunction=",">
+													        #list[]#
+													    </iterate>
+					    							AND B.EMPLYID = A.EMPLYID
+	</select>
+	
+	<delete id="paySendDAO.delPayInfo" parameterClass="ExcelVO">
+		<![CDATA[
+			DELETE A, B FROM SP_TNPAYINFO A
+						LEFT OUTER JOIN SP_TNPAYINFODETAIL B ON B.PAYINFONO = A.PAYINFONO
+			WHERE 	A.PAYINFONO = #payInfoNo#
+		]]>
+	</delete>
+</sqlMap>

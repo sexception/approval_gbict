@@ -1,0 +1,51 @@
+<%@ page contentType="text/html; charset=utf-8"%>
+<script id="adbCtsListTmpl" type="text/x-jsrender">
+<table class="tableview">
+	<colgroup>
+		<col class="width130">
+		<col class="widthauto">
+		<col class="width130">
+	</colgroup>
+	<tbody>
+	<tr>
+		<td colspan="3">
+			부서 : <select id="orgntList" class="selectText">
+				{{for orgntList}}
+				<option value="{{:orgnztId}}">{{:orgnztNm}}</option>
+				{{/for}}
+			</select>
+			직책 : <select id="rspofcList" class="selectText">
+				{{for rspofcList}}
+				<option value="{{:code}}">{{:codeNm}}</option>
+				{{/for}}
+			</select>
+			<button type="button" class="btn create fr">추가</button>
+		</td>
+	<tr>
+	<tr>
+		<th>부서</th>
+		<th>직책</th>
+		<th></th>
+	</tr>
+	{{for adbCtsList}}
+	<tr>
+		<td style="text-align: center;">{{:orgnztNm}}</td>
+		<td style="text-align: center;">{{:rspofcNm}}</td>
+		<td style="text-align: center;">
+			<div>
+				<div class="fr">
+					<button type="button" class="btn delete" ctsEsntlId={{:ctsEsntlId}} orgnztId="{{:orgnztId}}" rspofcId="{{:rspofcId}}">삭제</button>
+				</div>
+			</div>
+		</td>
+	</tr>
+	{{/for}}
+	</tbody>
+</table>
+<div style="margin: 10px">
+	<div class="fr">
+		<button type="button" class="btn cancel">닫기</button>
+	</div>
+</div>
+</script>
+

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd">
+
+	<!-- 지원사업 -접수현황 -->
+	<bean class="egovframework.rte.fdl.excel.download.ReceptListExcelView" id="receptListExcelView"/>
+	
+	<!-- 지원사업 - 평가관리 -->
+	<bean class="egovframework.rte.fdl.excel.download.EvlReceptListExcelView" id="evlReceptListExcelView"/>
+	
+	<!-- 지원사업 - 수요조사 접수현황 -->
+	<bean class="egovframework.rte.fdl.excel.download.DtiReceptListExcelView" id="dtiReceptListExcelView"/>
+	
+	<bean id="excelZipService" class="egovframework.rte.fdl.excel.impl.EgovExcelServiceImpl">
+		<property name="mapClass" value="egovframework.com.sym.ccm.zip.service.impl.EgovCcmExcelZipMapping" />
+		<property name="sqlMapClient" ref="egov.sqlMapClient" />
+	</bean>
+	
+	<bean id="excelRdnmadZipService" class="egovframework.rte.fdl.excel.impl.EgovExcelServiceImpl">
+		<property name="mapClass" value="egovframework.com.sym.ccm.zip.service.impl.EgovCcmExcelRdnmadZipMapping" />
+		<property name="sqlMapClient" ref="egov.sqlMapClient" />
+	</bean>
+	
+</beans>

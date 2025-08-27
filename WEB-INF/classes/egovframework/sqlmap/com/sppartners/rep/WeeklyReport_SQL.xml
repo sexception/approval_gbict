@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="WeeklyReport">
+
+	<typeAlias alias="WeeklyReportVO" type="egovframework.com.sppartners.rep.week.service.WeeklyReportVO" />
+	<typeAlias alias="WeeklyReport" type="egovframework.com.sppartners.rep.week.service.WeeklyReport" />
+	<typeAlias alias="WRDetail" type="egovframework.com.sppartners.rep.week.service.WRDetail" />
+	
+	<resultMap id="mapWeeklyReportList" class="WeeklyReportVO">
+		<result property="wrId"     column="WR_ID"/>
+		<result property="wrYear"     column="WR_YEAR"/>
+		<result property="wrMonth"     column="WR_MONTH"/>
+		<result property="wrWeek"     column="WR_WEEK"/>
+		<result property="wrRegDate"     column="WR_REG_DATE"/>
+		<result property="wrWriterId"     column="WR_WRITER_ID"/>
+		<result property="loginVO.name"     column="USER_NM"/>
+</resultMap>
+	
+	<resultMap id="mapWeeklyReportDetail" class="WeeklyReportVO">
+		<result property="wrId"     column="WR_ID"/>
+		<result property="wrYear"     column="WR_YEAR"/>
+		<result property="wrMonth"     column="WR_MONTH"/>
+		<result property="wrWeek"     column="WR_WEEK"/>
+		<result property="wrRegDate"     column="WR_REG_DATE"/>
+		<result property="wrWriterId"     column="WR_WRITER_ID"/>
+		<result property="loginVO.name"     column="USER_NM"/>
+		<result property="loginVO.orgnztNm"     column="ORGNZT_NM"/>
+		<result property="wrDetailList" column="{wrId = WR_ID}" select="WeeklyReport.selectWRDetail"/>
+	</resultMap>
+	
+	
+	<select id="WeeklyReport.selectWeeklyReportList" parameterClass="WeeklyReportVO" resultMap="mapWeeklyReportList">
+		<![CDATA[
+			SELECT	A.WR_ID
+					, A.WR_YEAR
+					, A.WR_WEEK
+					, A.WR_MONTH
+					, A.WR_REG_DATE
+					, A.WR_WRITER_ID
+					, B.USER_NM
+			FROM 	SP_TNWEEKLYREPORT A
+					, COMTNEMPLYRINFO B
+			WHERE	A.WR_WRITER_ID = B.ESNTL_ID
+		]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="0">
+			<isNotEmpty property="searchKeyword" >
+				B.USER_NM LIKE '%' || #searchKeyword# || '%'
+			</isNotEmpty>
+		</isEqual>
+		<isNotEmpty prepend="AND" property="wrYear" >
+			A.WR_YEAR = #wrYear#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="wrMonth" >
+			A.WR_MONTH = #wrMonth#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="wrWeek" >
+			A.WR_WEEK = #wrWeek#
+		</isNotEmpty>
+		<![CDATA[
+			ORDER BY A.WR_YEAR DESC, A.WR_MONTH DESC, A.WR_WEEK DESC, B.SEQ ASC
+		]]>
+		<isEqual property="pagingAt" compareValue="Y">
+			<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+		</isEqual>
+	</select>
+	
+	<select id="WeeklyReport.selectWeeklyReportTotCnt" parameterClass="WeeklyReportVO" resultClass="java.lang.Integer">
+		<![CDATA[
+			SELECT	COUNT(A.WR_ID)
+			FROM 	SP_TNWEEKLYREPORT A
+					, COMVNUSERMASTER B
+			WHERE	A.WR_WRITER_ID = B.ESNTL_ID
+		]]>
+		<isEqual prepend="AND" property="searchCondition" compareValue="0">
+			<isNotEmpty property="searchKeyword" >
+				B.USER_NM LIKE '%' || #searchKeyword# || '%'
+			</isNotEmpty>
+		</isEqual>
+		<isNotEmpty prepend="AND" property="wrYear" >
+			A.WR_YEAR = #wrYear#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="wrMonth" >
+			A.WR_MONTH = #wrMonth#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="wrWeek" >
+			A.WR_WEEK = #wrWeek#
+		</isNotEmpty>
+	</select>
+	
+	<select id="WeeklyReport.selectWeeklyReport" parameterClass="WeeklyReportVO" resultMap="mapWeeklyReportDetail">
+		SELECT	A.WR_ID
+				, A.WR_YEAR
+				, A.WR_MONTH
+				, A.WR_WEEK
+				, A.WR_WRITER_ID
+				, A.WR_REG_DATE
+				, B.USER_NM
+				, B.ORGNZT_NM
+		from 	SP_TNWEEKLYREPORT A
+				, COMVNUSERMASTER B
+		WHERE	A.WR_WRITER_ID = B.ESNTL_ID
+		AND		A.WR_ID = #wrId#
+	</select>
+	
+	<select id="WeeklyReport.selectWeeklyReportMergeList" parameterClass="java.util.Map" resultMap="mapWeeklyReportDetail">
+		SELECT	A.WR_ID
+				, A.WR_YEAR
+				, A.WR_MONTH
+				, A.WR_WEEK
+				, A.WR_WRITER_ID
+				, A.WR_REG_DATE
+				, B.USER_NM
+				, B.ORGNZT_NM
+		from 	SP_TNWEEKLYREPORT A
+				, COMVNUSERMASTER B
+				, COMTNEMPLYRINFO C
+		WHERE	A.WR_WRITER_ID = B.ESNTL_ID
+		AND		B.ESNTL_ID = C.ESNTL_ID
+		<isNotEmpty prepend="AND" property="arrWrId">
+			<iterate prepend="A.WR_ID IN" property="arrWrId" open="(" close=")" conjunction=",">
+				#arrWrId[]#
+			</iterate>
+		</isNotEmpty>
+		ORDER BY C.SEQ ASC
+	</select>
+	
+	<select id="WeeklyReport.selectWRDetail" parameterClass="WeeklyReportVO" resultClass="WRDetail">
+		SELECT	WR_ID			AS wrId
+				, PROJECT_NM	AS projectNm
+				, DETAIL_CN		AS detailCn
+				, WRD_GUBUN		As wrdGubun
+		FROM	SP_TNWRDETAIL
+		WHERE	WR_ID = #wrId#
+	</select>
+	
+	<insert id="WeeklyReport.insertWeeklyReport" parameterClass="WeeklyReport">
+		INSERT	INTO SP_TNWEEKLYREPORT
+		(
+			WR_ID
+			, WR_YEAR
+			, WR_MONTH
+			, WR_WEEK
+			, WR_REG_DATE
+			, WR_WRITER_ID
+		)
+		VALUES
+		(
+			#wrId#
+			, #wrYear#
+			, #wrMonth#
+			, #wrWeek#
+			, NOW()
+			, #wrWriterId#
+		)
+	</insert>
+	
+	<insert id="WeeklyReport.insertWRDetail" parameterClass="WRDetail">
+		INSERT	INTO SP_TNWRDETAIL
+		(
+			WR_ID
+			, PROJECT_NM
+			, DETAIL_CN
+			, WRD_GUBUN
+		)
+		VALUES
+		(
+			#wrId#
+			, #projectNm#
+			, #detailCn#
+			, #wrdGubun#
+		)
+	</insert>
+	
+	<update id="WeeklyReport.updateWeeklyReport" parameterClass="WeeklyReport">
+		UPDATE	SP_TNWEEKLYREPORT SET
+				WR_YEAR = #wrYear#
+				, WR_MONTH = #wrMonth#
+				, WR_WEEK = #wrWeek#
+				, WR_REG_DATE = NOW()
+		WHERE	WR_ID = #wrId#
+	</update>
+	
+	<delete id="WeeklyReport.deleteWRDetail" parameterClass="WRDetail">
+		DELETE	FROM SP_TNWRDETAIL
+		WHERE	WR_ID = #wrId#
+	</delete>
+	
+	<delete id="WeeklyReport.deleteWeeklyReport" parameterClass="WeeklyReportVO">
+		DELETE	FROM SP_TNWEEKLYREPORT
+		WHERE	WR_ID = #wrId#
+	</delete>
+</sqlMap>

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.addressbook">
+
+	<typeAlias alias="AdbNcrd" type="egovframework.com.sppartners.adb.vo.AdbNcrd" />
+	
+	<resultMap id="adbNcrdResult" class="AdbNcrd">
+		<result property="ncrdId"           column="NCRD_ID"/>
+		<result property="ncrdTrgterId"     column="NCRD_TRGTER_ID"/>
+		<result property="nm"               column="NM"/>
+		<result property="telno"            column="TELNO"/>
+		<result property="nationNo"         column="NATION_NO"/>
+		<result property="areaNo"           column="AREA_NO"/>
+		<result property="middleTelno"      column="MIDDLE_TELNO"/>
+		<result property="endTelno"         column="END_TELNO"/>
+		<result property="mbtlnum"          column="MBTLNUM"/>
+		<result property="idntfcNo"         column="IDNTFC_NO"/>
+		<result property="middleMbtlnum"    column="MIDDLE_MBTLNUM"/>
+		<result property="endMbtlnum"       column="END_MBTLNUM"/>
+		<result property="emailAdres"       column="EMAIL_ADRES"/>
+		<result property="cmpnyNm"          column="CMPNY_NM"/>
+		<result property="deptNm"           column="DEPT_NM"/>
+		<result property="adres"            column="ADRES"/>
+		<result property="detailAdres"      column="DETAIL_ADRES"/>
+		<result property="ofcpsNm"          column="OFCPS_NM"/>
+		<result property="clsfNm"           column="CLSF_NM"/>
+		<result property="extrlUserAt"      column="EXTRL_USER_AT"/>
+		<result property="othbcAt"          column="OTHBC_AT"/>
+		<result property="rm"               column="RM"/>
+		<result property="frstRegistPnttm"  column="FRST_REGIST_PNTTM"/>
+		<result property="frstRegisterId"   column="FRST_REGISTER_ID"/>
+		<result property="lastUpdtPnttm"    column="LAST_UPDT_PNTTM"/>
+		<result property="lastUpdusrId"     column="LAST_UPDUSR_ID"/>
+	</resultMap>
+	
+	<!-- 명함 목록 조회 -->
+	<select id="addressBookDAO.selectAdbNcrdList" parameterClass="AdbNcrd" resultMap="adbTreeResult">
+	<![CDATA[
+		SELECT
+			TREE_ID,
+			NODE_ID,
+			NODE_NAME,
+			NODE_TYPE,
+			PARENT_ID,
+			HAS_CHILD,
+			IS_ACTIVE,
+			DEPTH,
+			SEQ
+		FROM SP_TNTREE A, (
+			SELECT NCRD_ID FROM COMTNNCRD WHERE NCRD_TRGTER_ID = #ncrdTrgterId#
+			) B
+		WHERE A.TREE_ID = #treeId#
+		AND A.NODE_ID = B.NCRD_ID
+	]]>
+	</select>
+	
+	<!-- 명함 조회 -->
+	<select id="addressBookDAO.selectAdbNcrd" parameterClass="String" resultMap="adbNcrdResult">
+	<![CDATA[
+		SELECT
+			NCRD_ID,
+			NCRD_TRGTER_ID,
+			NM,
+			TELNO,
+			NATION_NO,
+			AREA_NO,
+			MIDDLE_TELNO,
+			END_TELNO,
+			MBTLNUM,
+			IDNTFC_NO,
+			MIDDLE_MBTLNUM,
+			END_MBTLNUM,
+			EMAIL_ADRES,
+			CMPNY_NM, DEPT_NM,
+			ADRES,
+			DETAIL_ADRES,
+			OFCPS_NM,
+			CLSF_NM,
+			EXTRL_USER_AT,
+			OTHBC_AT,
+			RM,
+			FRST_REGIST_PNTTM,
+			FRST_REGISTER_ID,
+			LAST_UPDT_PNTTM,
+			LAST_UPDUSR_ID
+		FROM COMTNNCRD
+		WHERE NCRD_ID = #ncrdId#
+	]]>
+	</select>
+	
+	<!-- 명함 등록 -->
+	<insert id="addressBookDAO.insertAdbNcrd" parameterClass="AdbNcrd">
+	<![CDATA[
+		INSERT INTO COMTNNCRD(
+			NCRD_ID,
+			NCRD_TRGTER_ID,
+			NM,
+			TELNO,
+			NATION_NO,
+			AREA_NO,
+			MIDDLE_TELNO,
+			END_TELNO,
+			MBTLNUM,
+			IDNTFC_NO,
+			MIDDLE_MBTLNUM,
+			END_MBTLNUM,
+			EMAIL_ADRES,
+			CMPNY_NM,
+			DEPT_NM,
+			ADRES,
+			DETAIL_ADRES,
+			OFCPS_NM,
+			CLSF_NM,
+			EXTRL_USER_AT,
+			OTHBC_AT,
+			RM,
+			FRST_REGIST_PNTTM,
+			FRST_REGISTER_ID
+		)
+		VALUES (
+			#ncrdId#,
+			#ncrdTrgterId#,
+			#nm#,
+			#telno#,
+			#nationNo#,
+			#areaNo#,
+			#middleTelno#,
+			#endTelno#,
+			#mbtlnum#,
+			#idntfcNo#,
+			#middleMbtlnum#,
+			#endMbtlnum#,
+			#emailAdres#,
+			#cmpnyNm#,
+			#deptNm#,
+			#adres#,
+			#detailAdres#,
+			#ofcpsNm#,
+			#clsfNm#,
+			#extrlUserAt#,
+			#othbcAt#,
+			#rm#,
+			now(),
+			#frstRegisterId#
+		)
+	]]>
+	</insert>
+	
+	<!-- 명함 수정 -->
+	<update id="addressBookDAO.updateAdbNcrd" parameterClass="AdbNcrd">
+	<![CDATA[
+		UPDATE COMTNNCRD
+		SET 
+			]]><isNotEmpty property="ncrdTrgterId">NCRD_TRGTER_ID = #ncrdTrgterId#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="nm">NM = #nm#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="telno">TELNO = #telno#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="nationNo">NATION_NO = #nationNo#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="areaNo">AREA_NO = #areaNo#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="middleTelno">MIDDLE_TELNO = #middleTelno#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="endTelno">END_TELNO = #endTelno#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="mbtlnum">MBTLNUM = #mbtlnum#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="idntfcNo">IDNTFC_NO = #idntfcNo#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="middleMbtlnum">MIDDLE_MBTLNUM = #middleMbtlnum#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="endMbtlnum">END_MBTLNUM = #endMbtlnum#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="emailAdres">EMAIL_ADRES = #emailAdres#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="cmpnyNm">CMPNY_NM = #cmpnyNm#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="deptNm">DEPT_NM = #deptNm#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="adres">ADRES = #adres#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="detailAdres">DETAIL_ADRES = #detailAdres#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="ofcpsNm">OFCPS_NM = #ofcpsNm#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="clsfNm">CLSF_NM = #clsfNm#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="extrlUserAt">EXTRL_USER_AT = #extrlUserAt#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="othbcAt">OTHBC_AT = #othbcAt#,</isNotEmpty><![CDATA[
+			]]><isNotEmpty property="rm">RM = #rm#,</isNotEmpty><![CDATA[
+			LAST_UPDUSR_ID = #lastUpdusrId#,
+			LAST_UPDT_PNTTM = now()
+		WHERE NCRD_ID = #ncrdId#
+	]]>
+	</update>
+	
+	<!-- 명함 삭제 -->
+	<delete id="addressBookDAO.deleteAdbNcrd" parameterClass="String">
+	<![CDATA[
+		DELETE FROM COMTNNCRD
+		WHERE NCRD_ID = #ncrdId#
+	]]>
+	</delete>
+	
+	<!-- 명함 목록 조회(엑셀) -->
+	<select id="addressBookDAO.selectAdbNcrdListExcel" parameterClass="AdbNcrd" resultMap="adbNcrdResult">
+	<![CDATA[
+		SELECT
+			NCRD_ID,
+			NCRD_TRGTER_ID,
+			NM,
+			TELNO,
+			NATION_NO,
+			AREA_NO,
+			MIDDLE_TELNO,
+			END_TELNO,
+			MBTLNUM,
+			IDNTFC_NO,
+			MIDDLE_MBTLNUM,
+			END_MBTLNUM,
+			EMAIL_ADRES,
+			CMPNY_NM,
+			DEPT_NM, ADRES,
+			DETAIL_ADRES,
+			OFCPS_NM,
+			CLSF_NM,
+			EXTRL_USER_AT,
+			OTHBC_AT,
+			RM,
+			FRST_REGIST_PNTTM,
+			FRST_REGISTER_ID,
+			LAST_UPDT_PNTTM,
+			LAST_UPDUSR_ID
+		FROM COMTNNCRD WHERE NCRD_TRGTER_ID = #ncrdTrgterId#
+	]]>
+	</select>
+</sqlMap>

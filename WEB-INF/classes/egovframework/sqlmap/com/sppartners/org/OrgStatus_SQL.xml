@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.orgStatus">
+
+	<typeAlias alias="OrgStatusVO" type="egovframework.com.sppartners.org.status.vo.StatusVO" />
+	<resultMap id="orgStatusResult" class="OrgStatusVO">
+		<result property="frstRegisterId" column="FRST_REGISTER_ID"/>
+		<result property="schdulSe"       column="SCHDUL_SE"/>
+	</resultMap>
+
+	<!-- 사용자 상태  조회 -->
+	<select id="statusDAO.selectStatusById" parameterClass="String" resultMap="orgStatusResult">
+	SELECT a.FRST_REGISTER_ID, a.SCHDUL_SE
+	FROM COMTNSCHDULINFO a
+	WHERE a.LAST_UPDUSR_ID = #esntlId#
+	AND DATE_FORMAT(CURRENT_TIMESTAMP( ), '%Y%m%d%H%i%s') BETWEEN a.SCHDUL_BGNDE and if (substr(a.SCHDUL_ENDDE, 9, 12) = '0000', CONCAT(substr(a.SCHDUL_ENDDE, 1, 8), '2400'), a.SCHDUL_ENDDE)
+	ORDER BY LAST_UPDT_PNTTM DESC
+	</select>
+</sqlMap>

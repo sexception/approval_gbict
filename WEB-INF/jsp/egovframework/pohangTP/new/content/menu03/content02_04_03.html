@@ -1,0 +1,130 @@
+<? include_once("../../inc/header.html") ?>
+<body>
+<? include_once("../../inc/top.html") ?>
+<!-- content wrap start-->
+<section class="sub_content_wrap">
+ <h2 class="hidden">TAG 자재</h2>
+ <article>
+  <h3 class="hidden">TAG 자재 납품 현황</h3>
+  <div class="search_box row1 on">
+   <div class="search_list_area">
+    <table class="table_search">
+     <caption>
+     상세검색
+     </caption>
+     <colgroup>
+     <col class="width130">
+     <col class="width190">
+     <col class="width130">
+     <col class="width190">
+     <col class="width130">
+     <col class="width190">
+     <col class="width130">
+     <col class="width190">
+     <col class="width130">
+     <col class="widthauto">
+     </colgroup>
+     <tbody>
+      <tr>
+       <th scope="row"><label for="search1">자재종류</label></th>
+       <td><select class="selectText width100p" id="search1" title="자재종류 선택">
+         <option>선택</option>
+        </select></td>
+       <th scope="row"> <label for="search2">CP NO</label></th>
+       <td><select class="selectText width100p" id="search2" title="CP NO 선택">
+         <option>선택</option>
+        </select></td>
+       <th scope="row"> <label for="search3">입고기준</label></th>
+       <td><select class="selectText width100p" id="search3" title="입고기준 선택">
+         <option>선택</option>
+        </select></td>
+       <th scope="row"> <label for="search4">PO SPEC NO</label></th>
+       <td><select class="selectText width100p" id="search4" title="PO SPEC NO 선택">
+         <option>선택</option>
+        </select></td>
+        
+        <th scope="row"><input type="checkbox" id="search5" title="납기지연" /><label for="search5"><span></span> 납기지연</label></th>
+       <td><select class="selectText width100p" title="납기지연 선택">
+         <option>선택</option>
+        </select></td>
+        
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="search_btn_area">
+    <div class="search_info_wrap">
+     <div class="search_info">총
+      <input type="text" class="inputText" title="조회건수"/>
+      건</div>
+     <button type="button" class="btn_m width90 bgcolor02" title="검색">검색</button>
+    </div>
+   </div>
+  </div>
+  <!-- content start -->
+  <div class="content row1">
+   <table class="table_list">
+    <caption>
+    상세검색
+    </caption>
+    <colgroup>
+    <col class="width80">
+    <col class="width80">
+    <col class="width150">
+    <col class="width100">
+    <col class="width150">
+    <col class="widthauto">
+    <col class="width150">
+    <col class="width150">
+    <col class="width150">
+    <col class="width100">
+    </colgroup>
+    <thead>
+     <tr>
+      <th scope="col" class="pt9 pb3"><button type="button" class="btn_cute" title="순번 새로고침"><img src="/img/icon_turn.png" alt="순번 새로고침"></button></th>
+      <th scope="col">선택</th>
+      <th scope="col">도면번호</th>
+      <th scope="col">개정번호</th>
+      <th scope="col">교신문서번호</th>
+      <th scope="col">제목</th>
+      <th scope="col">개접일자</th>
+      <th scope="col">접수일자</th>
+      <th scope="col">배부일자</th>
+      <th scope="col">안전등급</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>1</td>
+      <td><input type="checkbox" id="checkbox1" title="순번선택" />
+       <label for="checkbox1"><span></span></label></td>
+      <td>1-205-C118-501</td>
+      <td>04 </td>
+      <td>RES/KS-090963T</td>
+      <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+      <td>2019-11-03 </td>
+      <td>2019-11-04</td>
+      <td></td>
+      <td>N</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <!-- conten end --> 
+  
+  <!-- bottom button start -->
+  <div class="bottom_button_wrap">
+   <div class="fr">
+    <button type="button" class="btn_s bgcolor01 openpopup" name="popup19" title="정렬">정렬</button>
+    <button type="button" class="btn_s btn_img bgcolor01" title="엑셀 다운로드"><img src="/img/icon_excel.svg" alt="엑셀 다운로드" />엑셀다운로드</button>
+   </div>
+  </div>
+  <!-- bottom button end --> 
+ </article>
+</section>
+<!-- content wrap end -->
+
+<? include_once("../../content/popup/popup.html") ?>
+<? include_once("../../inc/footer.html") ?>
+</body>
+</html>

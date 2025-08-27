@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="sppartners.orgEfd">
+
+	<!-- 완료되지 않은 전자결재 문서 개 수 조회 -->
+	<select id="orgEfdDAO.selectNotComplete" parameterClass="java.util.List" resultClass="Integer">
+	SELECT COUNT(CNSUL_ID)
+	FROM SP_TNCNSUL a 
+	WHERE a.CNSUL_ID IN (
+		SELECT b.CNSUL_ID
+		FROM SP_TNSANCTNHIST b
+		<iterate prepend="WHERE b.SANCTNER_ID in " open="(" close=")" conjunction=",">
+			#esntlIds[]#
+		</iterate>
+		)
+	AND (CNSUL_STTUS != '01' AND CNSUL_STTUS != '03' AND CNSUL_STTUS != '04');
+	</select>
+</sqlMap>

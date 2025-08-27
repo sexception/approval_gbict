@@ -1,0 +1,31 @@
+<%@ page contentType="text/html; charset=utf-8"%>
+<script id="adbDeptMvmnListTmpl" type="text/x-jsrender">
+	<table class="tableview">
+		<colgroup>
+			<col class="widthauto">
+			<col class="widthauto">
+			<col class="widthauto">
+		</colgroup>
+		<tbody>
+			<tr>
+				<th>전부서</th>
+				<th>현부서</th>
+				<th>날짜</th>
+			</tr>
+			{{for adbDeptMvmnList}}
+			<tr>
+				<td>{{:beforeOrgnztNm}}</td>
+				<td>{{:nowOrgnztNm}}</td>
+				<td>{{:frstRegistPnttm}}</td>
+			</tr>
+			{{/for}}
+		</tbody>
+	</table>
+
+	<div class="bottombtngroup" style="margin: 10px">
+		<div class="fr">
+			<button type="button" class="btn cancel">닫기</button>
+		</div>
+	</div>
+</script>
+

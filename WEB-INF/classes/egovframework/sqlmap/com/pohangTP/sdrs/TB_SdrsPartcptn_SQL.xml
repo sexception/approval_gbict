@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TBSdrsPartcptn">
+
+	<typeAlias alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap" />
+	<typeAlias alias="TbPartcptnVO" type="egovframework.com.pohangTp.TbSdrs.service.TbPartcptnVO" />
+
+	<resultMap id="TbPartcptnList" class="egovframework.com.pohangTp.TbSdrs.service.TbPartcptnVO">
+		<result property="usernm" column="USER_NM" columnIndex="1" />
+		<result property="partcptnpt" column="PARTCPTN_PT" columnIndex="2" />
+		<result property="partcptnsdate" column="PARTCPTN_SDATE" columnIndex="3" />
+		<result property="partcptnedate" column="PARTCPTN_EDATE" columnIndex="4" />
+		<result property="rm" column="RM" columnIndex="5" />
+		<result property="cdate" column="CDATE" columnIndex="6" />
+		<result property="esntlid" column="ESNTL_ID" columnIndex="7" />
+	</resultMap>
+	
+	<resultMap id="TbPartcptnPopupList" class="egovframework.com.pohangTp.TbSdrs.service.TbPartcptnVO">
+		<result property="usernm" column="USER_NM" />
+		<result property="task_name" column="task_name" />
+		<result property="partcptnsdate" column="PARTCPTN_SDATE"/>
+		<result property="partcptnedate" column="PARTCPTN_EDATE"/>
+		<result property="partcptnpt" column="PARTCPTN_PT"/>
+		<result property="rm" column="RM"/>
+		<result property="cdate" column="CDATE" />
+	</resultMap>
+
+	
+	<resultMap id="TbPartcptnlist" class="egovframework.com.pohangTp.TbSdrs.service.TbPartcptnVO">
+		<result property="esntlid" column="ESNTL_ID" columnIndex="1" />
+	</resultMap>
+
+
+	<insert id="TbPartcptnDAO.insertTbPartcptn_S">
+		<![CDATA[
+			INSERT INTO tb_sdrspartcptn 
+				( TASK_REQST_SEQ
+				,PARTCPTN_SEQ
+				,ESNTL_ID
+				,USER_NM
+				,PARTCPTN_PT
+				,PARTCPTN_SDATE
+				,PARTCPTN_EDATE
+				,RM
+				,CDATE
+				,CNAME )
+			VALUES ( #taskReqstSeq#
+				  , #partcptnseq#
+				  , #esntlid#
+				  , #usernm#
+				  , #partcptnpt#
+				  , #partcptnsdate#
+				  , #partcptnedate#
+				  , #rm#
+				  , now() 
+				  , #cname# )
+		]]>
+	</insert>
+
+	<select id="TbPartcptnDAO.selectTbSdrsPartcptn_S" parameterClass="TbPartcptnVO" resultMap="TbPartcptnList">
+		 SELECT
+		 	PARTCPTN_SEQ
+			, USER_NM
+			, PARTCPTN_PT
+			, PARTCPTN_SDATE
+			, PARTCPTN_EDATE
+			, RM
+			, CDATE
+			, ESNTL_ID
+		FROM
+			tb_sdrspartcptn
+		WHERE TASK_REQST_SEQ = #taskReqstSeq#
+		ORDER BY ESNTL_ID, CDATE desc
+	</select>
+	
+	<select id="TbPartcptnDAO.selectTbSdrsPartcptnLast" parameterClass="TbPartcptnVO" resultMap="TbPartcptnList">
+		SELECT a.USER_NM
+			, a.task_name	
+			, a.PARTCPTN_SDATE
+			, a.PARTCPTN_EDATE
+			, a.PARTCPTN_PT
+			, a.RM
+			, a.cdate
+			, a.ESNTL_ID
+		FROM 
+			(SELECT USER_NM
+			, (SELECT b.TASK_NAME_KO FROM tb_sdrstaskreqst b WHERE c.TASK_REQST_SEQ = b.TASK_REQST_SEQ ) as task_name	
+			, PARTCPTN_SDATE
+			, PARTCPTN_EDATE
+			, PARTCPTN_PT
+			, RM
+			, cdate
+			, TASK_REQST_SEQ
+			, ESNTL_ID
+		FROM tb_sdrspartcptn c where TASK_REQST_SEQ = #taskReqstSeq#		 ORDER BY cdate desc) as a		
+		GROUP BY a.ESNTL_ID
+		ORDER BY cdate desc		
+	</select>
+	
+	<select id="TbPartcptnDAO.selectTbSdrsPartcptnID" parameterClass="TbPartcptnVO" resultClass="int">
+		 SELECT
+		 	COUNT(ESNTL_ID)
+		FROM
+			tb_sdrspartcptn
+		WHERE
+			TASK_REQST_SEQ = #taskReqstSeq#
+		AND
+			ESNTL_ID = #esntlid#
+	</select>
+
+
+	<update  id="TbPartcptnDAO.modifyTbPartcptn_S" parameterClass="TbPartcptnVO">
+		<![CDATA[
+		UPDATE tb_sdrspartcptn SET 
+			USER_NM = #usernm#
+			,ESNTL_ID = #esntlid#
+			,PARTCPTN_PT = #partcptnpt#
+			,PARTCPTN_SDATE = #partcptnsdate#
+			,PARTCPTN_EDATE = #partcptnedate#
+			,CDATE = NOW() 
+		WHERE 
+			PARTCPTN_SEQ = #partcptnseq#
+		]]>
+	</update>
+
+	<delete  id="TbPartcptnDAO.deleteTbPartcptn_S" parameterClass="TbPartcptnVO">
+		DELETE FROM tb_sdrspartcptn
+			WHERE PARTCPTN_SEQ = #partcptnseq#
+	</delete>
+	
+	<select id="TbPartcptnDAO.selectPopupTbPartcptn_S" parameterClass="TbPartcptnVO" resultMap="TbPartcptnPopupList">
+		select a.USER_NM
+			, a.task_name	
+			, a.PARTCPTN_SDATE
+			, a.PARTCPTN_EDATE
+			, a.PARTCPTN_PT
+			, a.RM
+			, a.cdate
+		FROM 
+			(SELECT USER_NM
+			, (SELECT b.TASK_NAME_KO FROM tb_sdrstaskreqst b WHERE c.TASK_REQST_SEQ = b.TASK_REQST_SEQ ) as task_name	
+			, PARTCPTN_SDATE
+			, PARTCPTN_EDATE
+			, PARTCPTN_PT
+			, RM
+			, cdate
+			, TASK_REQST_SEQ
+		FROM tb_sdrspartcptn c ORDER BY cdate desc) as a
+		WHERE 
+			1 = 1
+		<isNotNull prepend="AND" property="esntlid">
+			<![CDATA[ 	a.ESNTL_ID = #esntlid#  ]]> 
+		</isNotNull>
+		GROUP BY a.TASK_REQST_SEQ
+		<![CDATA[ LIMIT #recordCountPerPage# OFFSET #firstIndex# ]]>
+	</select>
+
+
+
+	<select id="TbPartcptnDAO.selectPopupTbPartcptn_cnt" parameterClass="TbPartcptnVO" resultClass="int">
+		select  count(*) as count		
+		FROM 
+		(
+			SELECT USER_NM
+				, (SELECT b.TASK_NAME_KO FROM tb_sdrstaskreqst b WHERE c.TASK_REQST_SEQ = b.TASK_REQST_SEQ ) as task_name	
+				, PARTCPTN_SDATE
+				, PARTCPTN_EDATE
+				, PARTCPTN_PT
+				, RM
+				, cdate
+				, TASK_REQST_SEQ
+		FROM tb_sdrspartcptn c 
+		GROUP BY TASK_REQST_SEQ
+		) as x		
+		<isNotEmpty prepend="AND" property="esntlid">
+			<![CDATA[ 	ESNTL_ID = #esntlid# ]]> 
+		</isNotEmpty>
+	</select>
+	
+	<select id="TbPartcptnDAO.selectPopupTbPartcptn_lastList" parameterClass="TbPartcptnVO" resultMap="TbPartcptnPopupList">
+		select a.USER_NM
+			, a.task_name	
+			, a.PARTCPTN_SDATE
+			, a.PARTCPTN_EDATE
+			, a.PARTCPTN_PT
+			, a.RM
+			, a.cdate
+		FROM 
+			(SELECT USER_NM
+			, (SELECT b.TASK_NAME_KO FROM tb_sdrstaskreqst b WHERE c.TASK_REQST_SEQ = b.TASK_REQST_SEQ ) as task_name	
+			, PARTCPTN_SDATE
+			, PARTCPTN_EDATE
+			, PARTCPTN_PT
+			, RM
+			, cdate
+			, TASK_REQST_SEQ
+		FROM tb_sdrspartcptn c where ESNTL_ID = #esntlid# ORDER BY cdate desc) as a
+		GROUP BY a.TASK_REQST_SEQ; 
+	</select>
+	
+	<select id="TbPartcptnDAO.selectPopupTbPartcptn_lastList_cnt" parameterClass="TbPartcptnVO" resultClass="int">
+		select count(*) as count
+		FROM 
+		(
+			SELECT USER_NM
+				, (SELECT b.TASK_NAME_KO FROM tb_sdrstaskreqst b WHERE c.TASK_REQST_SEQ = b.TASK_REQST_SEQ ) as task_name	
+				, PARTCPTN_SDATE
+				, PARTCPTN_EDATE
+				, PARTCPTN_PT
+				, RM
+				, cdate
+				, TASK_REQST_SEQ
+		FROM tb_sdrspartcptn c where ESNTL_ID = #esntlid#
+		GROUP BY TASK_REQST_SEQ
+		) as f
+	</select>
+	
+	<select id="TbPartcptnDAO.selectTbPartcptn_Group" parameterClass="TbPartcptnVO" resultMap="TbPartcptnlist">
+		SELECT ESNTL_ID
+		FROM 
+			tb_sdrspartcptn a 
+		 WHERE TASK_REQST_SEQ = #taskReqstSeq# group by ESNTL_ID
+	</select>
+
+</sqlMap>

@@ -1,0 +1,220 @@
+<? include_once("../../inc/header.html") ?>
+<body>
+<? include_once("../../inc/top.html") ?>
+<!-- content wrap start-->
+<section class="sub_content_wrap">
+ <h2 class="hidden">사업문서관리 (사업전/송부전)</h2>
+ <article>
+  <h3 class="hidden">설계사도면등록</h3>
+  
+  <!-- content start -->
+  <div class="content atst row0">
+   <div class="content_left width50p">
+    <table class="table_write">
+     <caption>
+     설계사도면 건별입력
+     </caption>
+     <colgroup>
+     <col class="width130">
+     <col class="calc50-130">
+     <col class="width130">
+     <col class="calc50-130">
+     </colgroup>
+     <tbody>
+      <tr>
+       <th scope="row"><label for="pop2_01">도면번호</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_01" /></td>
+       <th scope="row"> <label for="pop2_02">Sheet No.</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_02" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_03">개정번호</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_03" /></td>
+       <th scope="row"><label for="pop2_04">개정일자</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_04" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_05">접수일자</label></th>
+       <td colspan="3"><input type="text" class="inputText width200" id="pop2_05" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_06">제목</label></th>
+       <td colspan="3"><textarea class="textArea width100p height50" id="pop2_06"></textarea></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_07">발행목적</label></th>
+       <td><select class="selectText width100p" id="pop2_07">
+         <option>선택</option>
+        </select></td>
+       <th scope="row"><label for="pop2_08">안전등급</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_08" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_09">교신문서</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_09" /></td>
+       <th scope="row"><label for="pop2_10">활동</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_10" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_11">CP No.</label></th>
+       <td><select class="selectText width100p" id="pop2_11">
+         <option>선택</option>
+        </select></td>
+       <th scope="row"><label for="pop2_12">SubSystem No.</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_12" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_13">System</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_13" /></td>
+       <th scope="row"><label for="pop2_14">AREVBLOG</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_14" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_15">FBS No.</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_15" /></td>
+       <th scope="row"><label for="pop2_16">PBS No.</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_16" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_17">자료등급</label></th>
+       <td><select class="selectText width100p" id="pop2_17">
+         <option>선택</option>
+        </select></td>
+       <th scope="row"><label for="pop2_18">배부여부</label></th>
+       <td><select class="selectText width100p" id="pop2_18">
+         <option>선택</option>
+        </select></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_19">AS-BUILT</label></th>
+       <td colspan="3"><select class="selectText width200" id="pop2_19">
+         <option>선택</option>
+        </select></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_filename">이미지 Code</label></th>
+       <td colspan="3"><div class="filebox">
+         <input class="upload-name width300" value="파일선택" disabled="disabled">
+         <label for="pop2_filename" class="fl mr2">업로드</label>
+         <input type="file" id="pop2_filename" class="upload-hidden">
+         <button type="button" class="btn_m bgcolor01" title="지우기">지우기</button>
+        </div></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_21">Void/eup 여부</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_21" /></td>
+       <th scope="row"><label for="pop2_22">도면크기</label></th>
+       <td><select class="selectText width100p" id="pop2_22">
+         <option>선택</option>
+        </select></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_23">비고</label></th>
+       <td colspan="3"><input type="text" class="inputText width100p" id="pop2_23" /></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="pop2_24">분야</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_24" /></td>
+       <th scope="row"><label for="pop2_25">품질등급</label></th>
+       <td><input type="text" class="inputText width100p" id="pop2_25" /></td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="content_right width50p"><strong class="article_title">연결문서</strong>
+    <table class="table_list">
+     <caption>
+     상세검색
+     </caption>
+     <colgroup>
+     <col class="width80">
+     <col class="width120">
+     <col class="widthauto">
+     <col class="width100">
+     </colgroup>
+     <thead>
+      <tr>
+       <th scope="col" class="pt9 pb3">번호</th>
+       <th scope="col">도면/자료번호</th>
+       <th scope="col">제목</th>
+       <th scope="col">파일</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>5</td>
+       <td>1-205-C118-501</td>
+       <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+       <td><button type="button" class="btn_s bgcolor01 openpopup" name="popup02" title="파일">파일</button></td>
+      </tr>
+      <tr>
+       <td>4</td>
+       <td>1-205-C118-501</td>
+       <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+       <td><button type="button" class="btn_s bgcolor01 openpopup" name="popup02" title="파일">파일</button></td>
+      </tr>
+      <tr>
+       <td>3</td>
+       <td>1-205-C118-501</td>
+       <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+       <td><button type="button" class="btn_s bgcolor01 openpopup" name="popup02" title="파일">파일</button></td>
+      </tr>
+      <tr>
+       <td>2</td>
+       <td>1-205-C118-501</td>
+       <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+       <td><button type="button" class="btn_s bgcolor01 openpopup" name="popup02" title="파일">파일</button></td>
+      </tr>
+      <tr>
+       <td>1</td>
+       <td>1-205-C118-501</td>
+       <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+       <td><button type="button" class="btn_s bgcolor01 openpopup" name="popup02" title="파일">파일</button></td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+  <!-- conten end --> 
+  
+  <!-- bottom button start -->
+  <div class="bottom_button_wrap">
+   <div class="fl">
+    <button type="button" class="btn_s bgcolor01 openpopup" name="popup01" title="일괄입력" >일괄입력</button>
+    <button type="button" class="btn_s bgcolor01 openpopup" name="popup02" title="건별입력">건별입력</button>
+    <button type="button" class="btn_s bgcolor01" title="전체선택">전체선택</button>
+    <button type="button" class="btn_s bgcolor01" title="전체선택해제">전체선택해제</button>
+   </div>
+   
+   <!-- pagenation -->
+   <div class="page_num">
+    <ul>
+     <li class="page_btn"><img src="/img/double_arrow_l.png" alt="처음으로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/arrow_l.png" alt="이전 페이지로 가기 버튼" /></li>
+     <li class="active">1</li>
+     <li>2</li>
+     <li>3</li>
+     <li>4</li>
+     <li>5</li>
+     <li class="page_btn"><img src="/img/arrow_r.png" alt="다음 페이지로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/double_arrow_r.png" alt="마지막으로 가기 버튼" /></li>
+    </ul>
+    <div class="clear"></div>
+   </div>
+   <!-- pagenation -->
+   
+   <div class="fr">
+    <button type="button" class="btn_s bgcolor01 openpopup" name="popup03" title="일괄수정">일괄수정</button>
+    <button type="button" class="btn_s bgcolor01" title="건별수정">건별수정</button>
+    <button type="button" class="btn_s bgcolor01" title="삭제">삭제</button>
+   </div>
+  </div>
+  <!-- bottom button end --> 
+ </article>
+</section>
+<!-- content wrap end -->
+
+<? include_once("../../content/popup/popup.html") ?>
+<? include_once("../../inc/footer.html") ?>
+</body>
+</html>

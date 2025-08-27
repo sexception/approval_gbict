@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMapConfig PUBLIC "-//iBATIS.com//DTD SQL Map Config 2.0//EN"
+    "http://www.ibatis.com/dtd/sql-map-config-2.dtd">
+
+<sqlMapConfig>
+
+	<!-- 공통DB  -->
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/inc/MenuCom_SQL.xml"/>
+	<!-- 로그인시 메인화면  -->
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/tbMainview/TbMainview_SQL.xml"/>
+	<!-- 연구성과 DB  -->
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/sdrs/TB_SdrsPblanc_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/sdrs/Tb_SdrsTaskReqst_SQL.xml"/>	
+ 	<sqlMap resource="egovframework/sqlmap/com/pohangTP/sdrs/TB_SdrsPartcptn_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/sdrs/Tb_SdrsRecs_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/sdrs/Tb_SdrsBudget_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/sdrs/Tb_SdrsResult_SQL.xml"/>
+	<!-- 지원사업관리 DB  -->
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/spmg/Tb_SpmgBsnsblanc_SQL.xml"/>
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/spmg/Tb_Spmgsuprealm_SQL.xml"/>
+	
+	<!-- 수요조사관리DB  -->											
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/tbDti/Tb_Dti_SQL.xml"/>
+	<!-- 전표관리 DB  -->											
+	<sqlMap resource="egovframework/sqlmap/com/pohangTP/cube/tbLocalfund/TbLocalfund_SQL.xml"/>
+	
+</sqlMapConfig>

@@ -1,0 +1,173 @@
+<? include_once("../../inc/header.html") ?>
+<body>
+<? include_once("../../inc/top.html") ?>
+<!-- content wrap start-->
+<section class="sub_content_wrap">
+ <h2 class="hidden">TAG 자재</h2>
+ <article>
+  <h3 class="hidden">EQUIPMENT PART 검색</h3>
+  <div class="search_box row3 on">
+   <div class="search_list_area">
+    <table class="table_search">
+     <caption>
+     상세검색
+     </caption>
+     <colgroup>
+     <col class="width130">
+     <col class="width600">
+     <col class="width130">
+     <col class="width210">
+     <col class="width130">
+     <col class="width210">
+     <col class="widthauto">
+     </colgroup>
+     <tbody>
+      <tr>
+       <th scope="row"><label for="search1">조건검색</label></th>
+       <td colspan="3"><select class="selectText width250 fl mr5" id="search1" title="조건 선택">
+         <option>선택</option>
+        </select>
+        <select class="selectText width150 fl mr5"  title="검색 방식 선택">
+         <option>like</option>
+        </select>
+        <select class="selectText width250 fl mr10" title="조건 선택">
+         <option>선택</option>
+        </select>
+        <button type="button" class="btn_m width90 bgcolor01" title="AND">AND</button>
+        <button type="button" class="btn_m width90 bgcolor01" title="OR">OR</button></td>
+       <th scope="row"><label for="search2">항목선택</label></th>
+       <td class="pr10"><select class="selectText width200" id="search2" title="항목선택">
+         <option>선택</option>
+        </select></td>
+       <td rowspan="3" class="bb0"><div class="search_list_box"> <strong>검색항목 전체 선택</strong>
+         <ul>
+          <li>1. 프로젝트코드</li>
+          <li>2. 프로젝트코드</li>
+          <li>3. 프로젝트코드</li>
+          <li>4. 프로젝트코드</li>
+          <li>5. 프로젝트코드</li>
+          <li>6. 프로젝트코드</li>
+          <li>7. 프로젝트코드</li>
+         </ul>
+        </div></td>
+      </tr>
+      <tr>
+       <th rowspan="2" scope="row" class="bb0"><label for="search3">조건식</label></th>
+       <td rowspan="4" class="bb0 pr10 lh0"><textarea class="textArea width100p height80"  title="조건식" id="search3"></textarea></td>
+       <th scope="row"><label for="search4">ROOM NO.</label></th>
+       <td><input type="text" class="inputText width200" id="search4" title="ROOM NO."/></td>
+       <th scope="row"> <label for="search5">CP NO.</label></th>
+       <td><input type="text" class="inputText width200" id="search5" title="CP NO."/></td>
+      </tr>
+      <tr>
+       <th scope="row"><label for="search6">PO SPEC NO.</label></th>
+       <td><input type="text" class="inputText width200" id="search6" title="PO SPEC NO."/></td>
+       <th scope="row"><label for="search7">PBS NO.</label></th>
+       <td><input type="text" class="inputText width200" id="search7" title="PBS NO."/></td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="search_btn_area">
+    <div class="search_info_wrap">
+     <div class="search_info">총
+      <input type="text" class="inputText" title="조회건수"/>
+      건</div>
+     <button type="button" class="btn_m width90 bgcolor02" title="검색">검색</button>
+     <button type="button" class="btn_m width90 bgcolor03" title="검색">조건지움</button>
+    </div>
+   </div>
+  </div>
+  <!-- content start -->
+  <div class="content row3">
+   <table class="table_list">
+    <caption>
+    상세검색
+    </caption>
+    <colgroup>
+    <col class="width80">
+    <col class="width80">
+    <col class="width150">
+    <col class="width100">
+    <col class="width150">
+    <col class="widthauto">
+    <col class="width150">
+    <col class="width150">
+    <col class="width150">
+    <col class="width100">
+    </colgroup>
+    <thead>
+     <tr>
+      <th scope="col" class="pt9 pb3"><button type="button" class="btn_cute" title="순번 새로고침"><img src="/img/icon_turn.png" alt="순번 새로고침"></button></th>
+      <th scope="col">선택</th>
+      <th scope="col">도면번호</th>
+      <th scope="col">개정번호</th>
+      <th scope="col">교신문서번호</th>
+      <th scope="col">제목</th>
+      <th scope="col">개접일자</th>
+      <th scope="col">접수일자</th>
+      <th scope="col">배부일자</th>
+      <th scope="col">안전등급</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>1</td>
+      <td><input type="checkbox" id="checkbox1" title="순번선택" />
+       <label for="checkbox1"><span></span></label></td>
+      <td>1-205-C118-501</td>
+      <td>04 </td>
+      <td>RES/KS-090963T</td>
+      <td>SITE ROAD DESIGN - MOLE DRAINAGE</td>
+      <td>2019-11-03 </td>
+      <td>2019-11-04</td>
+      <td></td>
+      <td>N</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <!-- conten end --> 
+  
+  <!-- bottom button start -->
+  <div class="bottom_button_wrap">
+   <div class="fl">
+    <button type="button" class="btn_s bgcolor01" title="정렬">정렬</button>
+    <button type="button" class="btn_s bgcolor01" title="신규입력">신규입력</button>
+    <button type="button" class="btn_s bgcolor01" title="상세정보">상세정보</button>
+    <button type="button" class="btn_s bgcolor01" title="제안이력조회">제안이력조회</button>
+   </div>
+   
+   <!-- pagenation -->
+   <div class="page_num">
+    <ul>
+     <li class="page_btn"><img src="/img/double_arrow_l.png" alt="처음으로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/arrow_l.png" alt="이전 페이지로 가기 버튼" /></li>
+     <li class="active">1</li>
+     <li>2</li>
+     <li>3</li>
+     <li>4</li>
+     <li>5</li>
+     <li class="page_btn"><img src="/img/arrow_r.png" alt="다음 페이지로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/double_arrow_r.png" alt="마지막으로 가기 버튼" /></li>
+    </ul>
+    <div class="clear"></div>
+   </div>
+   <!-- pagenation -->
+   
+   <div class="fr">
+    <button type="button" class="btn_s bgcolor01" title="일괄입력다운로드">일괄입력다운로드</button>
+    <button type="button" class="btn_s btn_img bgcolor01" title="전체출력"><img src="/img/icon_print.svg" alt="전체출력" />전체출력</button>
+    <button type="button" class="btn_s btn_img bgcolor01" title="설계출력"><img src="/img/icon_print.svg" alt="설계출력" />설계출력</button>
+    <button type="button" class="btn_s btn_img bgcolor01" title="엑셀 다운로드"><img src="/img/icon_excel.svg" alt="엑셀 다운로드" />엑셀다운로드</button>
+   </div>
+  </div>
+  <!-- bottom button end --> 
+ </article>
+</section>
+<!-- content wrap end -->
+
+<? include_once("../../content/popup/popup.html") ?>
+<? include_once("../../inc/footer.html") ?>
+</body>
+</html>

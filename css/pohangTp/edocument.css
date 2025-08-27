@@ -1,0 +1,160 @@
+@charset "UTF-8";
+/* CSS Document */
+
+/* common */
+.bgcolor10 { background:#ededed; }
+
+/* margin */
+.ml5 { margin-left:5px;}
+.m_auto { margin:0 auto;}
+.mb10 { margin-bottom:10px;}
+.mb20 { margin-bottom:20px;}
+.mb30 { margin-bottom:30px;}
+.mb40 { margin-bottom:40px;}
+.mb50 { margin-bottom:50px;}
+.mr10 { margin-right:10px;}
+.mt10 { margin-top:10px;}
+
+/* boader */
+.border_l_no { border-left:none; }
+.border01 {border-bottom:2px solid #cecece;}
+.border02 {border-right:1px solid #f3f3f3;}
+.border03 { border-top:3px solid #588fe3; }
+.border04 { border-bottom:1px solid #588fe3; }
+.border05 { border-top:2px solid #588fe3; }
+
+
+
+/* width */
+.width20 { width:20px; }
+.width30 { width:30px; }
+.width40 { width:40px; }
+
+.width65 { width:65px; }
+.width95 { width:95px; }
+
+.width500 { width:500px; }
+.width500 { width:600px; }
+.width1000 { width:1000px; }
+.widthfull { width:100%; }
+
+/* button */
+.btn_sm { font-size:1.3rem;letter-spacing:-0.1rem; text-align:center; line-height:30px; width:70px; height:30px; }
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+/* layout */
+.contents_wrap > .bottombtngroup_sp .btn { width:auto; padding:0 10px; height:30px; border:1px solid #b5b5b5; font-size:1.2rem}
+.contents_wrap > .bottombtngroup_sp { width:100%; position:fixed; bottom:0; z-index:3; height:50px; border-top:1px solid #cecece; padding:10px; box-sizing:border-box; background:#fdfdfd;}
+
+.contents_wrap > .top50 { top:50px;}
+.contents_wrap > .top70 { top:70px;}
+.contents_wrap > .top80 { top:80px;}
+.contents_wrap > .top90 { top:90px;}
+
+.height700 { height:700px; line-height:700px;}
+
+.btn2 { height:34px; border:1px solid #cecece; border-left:0; }
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+/* board */
+
+.tablelist_2 td > .textArea { width:100%; height:300px;}
+.tablelist_2 td > .inputText { width:100%;}
+.tablelist_2 td > .inputFile { width:30%; height: 30px; background:none; border:none;}
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+/* 문서선택 */
+.select_document { width:100%; height:125px;position:relative; position:fixed; z-index:1; top:175px; padding:30px; overflow-y:auto;  background:#fafafa; border-bottom:1px solid #cecece; }
+.select_document ul { }
+.select_document ul li { background:url(../images/main/bg02.png) no-repeat #588fe3 50% 30%; background-size:40%; margin:0 10px; float:left; text-align:center}
+.select_document ul li:hover { background:url(../images/main/bg02.png) no-repeat #4773b7 50% 30%; background-size:40%; }
+.select_document ul li a { display:block; width:125px; height:30px; padding-top:95px; color:#fff; font-size:1.3em; }
+
+/*전자문서 메인*/
+.docu_contents { position:absolute; top:295px; width:100%; height:1000px; box-sizing:border-box; overflow:scroll;  background:#e9f2ff;  }
+.edocu_least { margin:0 30px 30px; height:290px; background:#fff; box-sizing:border-box;  }
+.topbtngroup p { height:30px; line-height:30px; font-size:1.3rem; }
+
+/* main_least */
+.tablename { font-size:2rem; margin-top:40px; border-top:3px solid #588fe3;
+             padding:10px 0;  padding-left:20px; border-bottom:1px solid #588fe3;
+              }  
+.tablename a { color:#3c3c3c; } 
+.tablename_deco { background:#fff;  }
+
+.tablelist_2 { width:100%;  font-size:1.3rem; box-sizing:border-box; overflow-y:auto;  }
+.tablelist_2 tbody tr { border-bottom:1px dashed #acacac; }
+.tablelist_2 th { font-weight:700; height:20px; background:#fff;
+                  padding:10px 0; box-sizing:border-box;  border-bottom:1px solid #588fe3;}
+.tablelist_2 td a { color:#3c3c3c; }
+.tablelist_2 td { text-align:center; padding:10px 5px; height:20px;  vertical-align:middle}
+.tablelist_2 td a:link, .tablelist td a:visited { color:#3c3c3c; }
+.tablelist_2 td a:hover { text-decoration:underline;}
+.tablelist_2 tr:hover { background:#fdfdfd;}
+.tablelist_2 td .reply { font-weight:600; color:#588fe3 !important; font-size:1.1rem }
+
+.tablelist_2 .input_table { height:30px; line-height:30px; }
+
+/*기안작성*/
+/*문서정보*/
+.document_info { width:100%; display: block; height:120px; padding:20px 0; font-size:1.3rem; background:#fafafa; border-bottom:1px solid #cecece; }
+.document_info td { height:35px; text-align:left; }
+.document_info td select { margin-right:10px;}
+.document_info th { height:35px; text-align:right; } 
+.document_info p { height:35px; line-height:35px; }
+
+/* 팝업 */
+.popup_wrap { position:absolute; top:200px; height:auto; width:920px;
+              background: #f2f2f2;
+              left:100px; box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);}
+.popup1 { width:880px; padding:20px; 
+           background: #f2f2f2;
+           }
+.popup2 { width:920px; 
+          background: #f2f2f2;}
+
+
+
+
+/*팝업타이틀*/
+.popup_title { height:60px; line-height:60px; font-size:1.8rem; padding:0 20px;}
+.popup_title a { color:#fff; font-family:Arial, sans-serif; font-size:3rem; }
+.popup_title a:hover { color:#dcdcdc; }
+
+/* */
+
+
+
+.approval_title { width:515px; height:30px; font-size:1.3rem; color:#fff; line-height:30px;
+                  padding-left:15px; float:left; }
+
+.members {  padding:15px; height:auto; background:#fff;  }
+.members h4 { font-size:1.6rem; height:50px; line-height:50px; margin:0 auto;}
+
+.approval_edit { width:530px; }
+.approval_edit table td { background:#fff; }
+
+.members_list { display:block;}
+.members_list ul {}
+.members_list ul li { font-size:1.2rem; padding:7px 10px; transition:.5s; }
+.members_list ul li a { color:#3c3c3c; display:block; font-weight:600}
+.members_list ul li:hover, .submenu ul li.actived { background:rgba(208,228,255,0.5); transition:.5s}
+.approval_bottombtn { margin-top:20px; }
+
+.btn_form1 { width: 208px; margin-top:1px; border:1px solid #cecece; }
+.btn_form2 { width: 238px; margin-top:1px; border:1px solid #cecece;}
+
+
+/* write */
+.tablewrite2 { width:100%; font-size:1.2rem; background:#f2f2f2;}
+.tablewrite2 th {   height:18px; padding:10px 5px; box-sizing:border-box; vertical-align:middle}
+.tablewrite2 td { padding:10px; height:18px; border-bottom:1px solid #f3f3f3; vertical-align:middle}
+.tablewrite2 td a:link, .tablewrite td a:visited { color:#3c3c3c}
+.tablewrite2 td a:hover { text-decoration:underline;}
+.tablewrite2 td > .textArea { width:100%; height:300px;}
+.tablewrite2 td > .inputText { width:100%;}
+.tablewrite2 td > .inputFile { width:30%; background:none; border:none;}
+.tablewrite2 td > .btn { padding:5px 10px; border:1px solid #cecece; float:right; }

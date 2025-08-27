@@ -1,0 +1,155 @@
+@charset "UTF-8";
+/* CSS Document */
+
+
+/*****************************************************************************************************************************************
+생성일: 20160621 
+수정일: 20170117
+수정자: dlwodnr@eplatform.co.kr
+주석간 간격 두줄 구분은 한줄사용
+*****************************************************************************************************************************************/
+
+@media all and (max-width: 1374px) {
+.profile, .latestmail, .progressdoc, .approvaldoc, .returndoc, .maincalendar, .calendartab, .latestdoc, .latestnotice, .latestknowledge, .latestsurvey { width:49% } 
+.latestmail, .calendartab, .latestnotice { margin-right:0%;}
+.approvaldoc, .latestdoc { margin-right:2%;}
+.mlatestlist li { font-size:1.1rem;}
+.tab-pane > table { font-size:1.1rem;}
+}
+
+@media all and (min-width: 1375px) and (max-width: 1511px) {
+.profile, .latestmail, .progressdoc, .approvaldoc, .returndoc, .maincalendar, .calendartab, .latestdoc, .latestnotice, .latestknowledge, 
+.latestsurvey { width:32% } 
+.profile > .photo { position:absolute; right:10px; top:20px; width:50px !important; height:50px !important;}
+.profile > .photo img { height:50px !important; width:auto !important}
+.profile > .profile_info { float:left !important; width:100% !important}
+.profile > .profile_info > .member_sch > input[type="text"] { width: calc(100% - 110px) !important;}
+.latestmail, .calendartab, .approvaldoc, .latestnotice { margin-right:2%;}
+.mlatestlist li, .tab-pane > table { font-size:1.1rem; letter-spacing:-0.05rem}
+}
+
+
+@media all and (min-width: 1512px) {
+.profile, .latestmail, .progressdoc, .approvaldoc, .returndoc, .maincalendar, .calendartab, .latestdoc, .latestnotice, .latestknowledge, .latestsurvey { width:32% } 
+.latestmail, .calendartab, .approvaldoc, .latestnotice { margin-right:2%;}
+.mlatestlist li { font-size:1.2rem;}
+}
+
+
+/* contents */
+.mainbg {background:#e9f2ff;}
+.contents { width:100%; height:auto; display:inline-block; position:absolute; top:60px; right:0px; bottom:0; left:0; overflow:auto; padding:22px; box-sizing:border-box; }
+.contents > div, .contents > a > div { margin-bottom:22px !important;}
+h2.latest_t { width:100%; height:50px; line-height:45px; border-top:4px solid #588fe3; border-bottom:1px solid #588fe3; font-weight:600; color:#646464; font-size:2rem; padding-left:4%; box-sizing:border-box}
+a.morebtn { font-size:2.0rem; position:absolute; top:13px; right:3%; display:block; width:auto; height:auto; color:#646464 !important;}
+
+
+/* 프로필 */
+.profile {  height:235px; margin-right:2%; float:left; background:#fff; position:relative; padding:20px; box-sizing:border-box;}
+.profile > .photo { float:left; width:140px; max-width:32%}
+.profile > .photo img { max-width:140px; max-height:195px; width:100%; height:auto;}
+.profile > .profile_info { float:right; width:63%;}
+.profile > .profile_info > .name { font-size:2.0rem; font-weight:600; color:#646464; margin-bottom:5px;}
+.profile > .profile_info > .log { font-size:1.2rem; color:#8c8c8c;}
+.profile > .profile_info > hr { border:0; border-top:1px solid #ccc; margin-top:10px; margin-bottom:9px;}
+.profile > .profile_info > dl { font-size:1.2rem; color:#646464; line-height:1.7}
+.profile > .profile_info > dl > dt { width:50px; text-align:left; font-weight:600; float:left; margin-right:3px; clear:both}
+.profile > .profile_info > dl > dd { text-align:left; float:left; display:block;}
+.profile > .profile_info > .member_sch { position:absolute; bottom:20px; width: 100%; text-align:left; display:inline-block; z-index:9999}
+.profile > .profile_info > .member_sch > input[type="text"] { border:1px solid #ccc; height:35px; padding:5px; font-size:1.4rem; width: calc(63% - 100px);}
+.profile > .profile_info > .member_sch > .btn_m { width:70px; vertical-align:bottom}
+
+
+/* 새로운 메일 */
+.latestmail { height:106px; float:left; background-image:url(../../images/pohangTp/main/bg01.png); background-repeat:no-repeat; background-position:5% center; position:relative}
+.latestmail h2 { position:absolute; width:auto; left:calc(2% + 90px); line-height:106px; font-weight:600; color:#fff; font-size:2rem}
+
+
+/* 진행중 문서 */
+.progressdoc { height:106px; float:left; background-image:url(../../images/pohangTp/main/bg02.png); background-repeat:no-repeat; background-position:5% center; position:relative}
+.progressdoc h2 { position:absolute; width:auto; left:calc(2% + 90px); line-height:106px; font-weight:600; color:#fff; font-size:2rem}
+
+
+/* 결재할 문서*/
+.approvaldoc { height:106px; float:left; background-image:url(../../images/pohangTp/main/bg03.png); background-repeat:no-repeat; background-position:5% center; position:relative}
+.approvaldoc h2 { position:absolute; width:auto; left:calc(2% + 90px); line-height:106px; font-weight:600; color:#fff; font-size:2rem}
+
+
+/* 반려 문서 */
+.returndoc { height:106px; float:left; background-image:url(../../images/pohangTp/main/bg04.png); background-repeat:no-repeat; background-position:5% center; position:relative}
+.returndoc h2 { position:absolute; width:auto; left:calc(2% + 90px); line-height:106px; font-weight:600; color:#fff; font-size:2rem}
+
+
+/* 전자문서 */
+.latestdoc { height:315px; float:left; background:#fff; position:relative; }
+
+
+/* 공지사항 */
+.latestnotice { height:315px; float:left; background:#fff; position:relative}
+
+
+/* 지식관리 */
+.latestknowledge { height:315px; margin-right:2%; float:left; background:#fff; position:relative}
+
+
+/* 설문조사 */
+.latestsurvey { height:315px; float:left; background:#fff; position:relative}
+
+
+/* 일정 */
+.maincalendar { height:315px; margin-right:2%; float:left; background:#fff; clear:both}
+.calender_s_herder { width:100%; height:50px; background:#003d85; text-align:center; position:relative; line-height:50px}
+.calender_s_herder strong { font-size:2.0rem; font-weight:600; margin:0 10px;}
+.calender_s_herder a { color:#fff;}
+.calender_s_herder img { position:relative; top:2px;}
+.calender_s_today { position:absolute; top:4px; right:3%; width:28px; height:50px; background:url(../../images/pohangTp/main/calender_s_today.png) no-repeat center 6px; font-size:1.3rem; font-weight:600; color:#fff;} /* 스케줄 현자 날짜 출력 */
+.calender_s { width:100%; height:265px; border:1px solid #ebebeb}
+.calender_s th { width:14.3%; height:25px; line-height:25px; text-align:center;}
+.calender_s th, .calender_s td { border:1px solid #ebebeb; font-size:1.1rem; color:#646464}
+.calender_s th a, .calender_s td a { color:#646464;}
+.calender_s th:first-child, .calender_s th:first-child a, .calender_s td:first-child a, .calender_s td:first-child { color:#ff7f7f !important}
+.calender_s th:last-child, .calender_s th:last-child a, .calender_s td:last-child a, .calender_s td:last-child { color:#27c0dc !important}
+.calender_s td .p_schedule, .calender_s td .s_schedule { display:inline-block; width:5px; height:5px; border-radius:5px; margin:0 2px}
+.calender_s td .p_schedule { background:#8dc63f;}
+.calender_s td .s_schedule { background:#20c1fa;}
+.calender_s_day { position:relative; top:2px; left:2px; width:20px; height:20px; cursor:pointer; text-align:center; line-height:20px; clear:both; margin-bottom:2px;}
+.calender_s_day.actived, .calender_s_day:hover { background:#ebebeb; border-radius:15px; font-weight:600}
+.calendartab { height:315px; float:left; background:#fff;}
+
+
+/* 일정 탭 */
+.nav-tabs > li { width:50%; float:left}
+.nav-tabs > li:first-child { border-right:1px solid #588fe3; box-sizing:border-box}
+.nav-tabs > li > a { display:block; border-bottom:1px solid #588fe3; width:100%; height:50px !important; border-top:4px solid #588fe3; text-align:center; line-height:45px; font-weight:600; color:#acacac; font-size:2rem; background:#f9f9f9; box-sizing:border-box}
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover { color: #646464; cursor: default; background-color: #fff; border-bottom: 1px solid #fff !important; }
+.fade { opacity: 0; -webkit-transition: opacity .15s linear; -o-transition: opacity .15s linear; transition: opacity .15s linear }
+.fade.in { opacity: 1 }
+.tab-content { clear:both; font-size:1.2rem;}
+.tab-content > .tab-pane { display: none;}
+.tab-content > .active { display: block;}
+/*.tab-content > .tab-pane { display: none; visibility: hidden;}
+.tab-content > .active { display: block; visibility: visible; }*/
+.tab-pane { height:265px; overflow-y:auto; box-sizing:border-box}
+.tab-pane > .select_day { font-size:1.4rem; color:#646464; font-weight:600; padding:10px 4%}
+.tab-pane > table { width:100%;}
+.tab-pane > .p_day td:first-child { border-left:none; width:20%; min-width:100px;}
+.tab-pane > .p_day td:last-child { border-right:none; width:80%}
+.tab-pane > .s_day td:first-child { border-left:none; width:10%; min-width:90px;}
+.tab-pane > .s_day td:nth-child(2) { width:20%; min-width:100px;}
+.tab-pane > .s_day td:last-child { border-right:none; width:70%}
+.tab-pane > table td > span { display:block; text-align:center; font-size:1.0rem !important}
+.tab-pane > table td > span.etime { color:#ccc}
+.tab-pane > table > tbody > tr > td { min-height:50px; vertical-align:middle; padding:5px 10px; box-sizing:border-box; border:1px solid #ccc; color:#646464}
+.tab-pane > table .no_schedule { text-align:center; border:none !important; height:210px; font-size:1.4rem; font-weight:600}
+
+
+/* 최근게시물 공통 */
+.mlatestlist { width:100%; height:265px; padding:0 1%; box-sizing:border-box; overflow-y:auto; text-align:right;}
+.mlatestlist li { border-bottom:1px dashed #acacac; height:40px; line-height:40px; width:100%; }
+.mlatestlist li a { color:#3c3c3c;}
+.mlatestlist li a .mlatestlist_date { color:#8c8c8c !important}
+.mlatestlist li span {display:inline-block !important; margin-right:5px;}
+.mlatestlist li span.btn_s { float:left; position:relative; top:11px;}
+.mlatestlist li span.mlatestlist_title { float:left}
+.mlatestlist li span.mlatestlist_name { margin-right:10px;}
+.mlatestlist li span.mlatestlist_date { text-align:right }

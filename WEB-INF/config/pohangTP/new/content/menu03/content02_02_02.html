@@ -1,0 +1,256 @@
+<? include_once("../../inc/header.html") ?>
+<body>
+<? include_once("../../inc/top.html") ?>
+<!-- content wrap start-->
+<section class="sub_content_wrap">
+ <h2 class="hidden">TAG 자재</h2>
+ <article>
+  <h3 class="hidden">INSTRUMENT 정보 입력/수정</h3>
+  <div class="search_box row1 on">
+   <div class="search_list_area">
+    <table class="table_search">
+     <caption>
+     상세검색
+     </caption>
+     <colgroup>
+     <col class="width130">
+     <col class="width210">
+     <col class="width170">
+     <col class="width170">
+     <col class="width130">
+     <col class="widthauto">
+     </colgroup>
+     <tbody>
+      <tr>
+       <th scope="row"><label for="search1">Tag No</label></th>
+       <td><input type="text" class="inputText width200" id="search1" title="입력"/></td>
+       <th scope="row"><label for="search2">Tag Status Code</label></th>
+       <td><select class="selectText width150" id="search2" title="Tag Status Code 선택">
+         <option>CH</option>
+        </select></td>
+       <th scope="row"><label for="search3">Description</label></th>
+       <td><input type="text" class="inputText width500" id="search3" title="Description"/></td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="search_btn_area">
+    <div class="search_info_wrap">
+     <div class="search_info">총
+      <input type="text" class="inputText" title="조회건수"/>
+      건</div>
+     <button type="button" class="btn_m width90 bgcolor02" title="검색">검색</button>
+    </div>
+   </div>
+  </div>
+  <!-- content start -->
+  <div class="content row1">
+   <div class="tab_container">
+    <ul class="tabs">
+     <li><a href="#tab1">설계 및 구매정보</a></li>
+     <li><a href="#tab2">입출고 및 시공정보</a></li>
+     <li><a href="#tab3">Captive List</a></li>
+    </ul>
+    <div id="tab1" class="tab_content">
+     <div class="width50p fl pr15">
+      <table class="table_write">
+       <caption>
+       상세검색
+       </caption>
+       <colgroup>
+       <col class="width200">
+       <col class="widthauto">
+       <col class="width200">
+       <col class="widthauto">
+       </colgroup>
+       <tbody>
+        <tr>
+         <th scope="row"><label for="input1">자재 TYPE</label></th>
+         <td><input type="text" class="inputText width100p" id="input1" title="자재 TYPE"/></td>
+         <th scope="row"><label for="input2">자재번호</label></th>
+         <td><input type="text" class="inputText width100p" id="input2" title="자재번호"/></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input3">SYSTEM PBS NO</label></th>
+         <td><input type="text" class="inputText width100p" id="input3" title="SYSTEM PBS NO"/></td>
+         <th scope="row"><label for="input4">CP 번호</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input4" title="CP 번호"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input5">START-UP SUB SYSTEM NO</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input5" title="START-UP SUB SYSTEM NO"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input6">ROOM No.</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input6" title="ROOM No."/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input7">BUILDING</label></th>
+         <td><input type="text" class="inputText width100p" id="input7" title="BUILDING"/></td>
+         <th scope="row"><label for="input8">BUILDING CODE</label></th>
+         <td><input type="text" class="inputText width100p" id="input8" title="BUILDING CODE"/></td>
+        </tr>
+        <tr>
+         <td colspan="4"></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input9">QUALITY CLASS</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input9" title="QUALITY CLASS"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input10">ELECTRICAL CLASS</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input10" title="ELECTRICAL CLASS"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input11">SAFETY CLASS</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input11" title="SAFETY CLASS"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input12">SAFETY CATEGORY</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input12" title="SAFETY CATEGORY"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input13">ENV ZONE</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input13" title="ENV ZONE"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input14">SESMIC CATEGORY</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input14" title="SESMIC CATEGORY"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input15">SEPARATION CRITERIA CODE</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input15" title="SEPARATION CRITERIA CODE"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input16">RELATED EQUIPMENY No</label></th>
+         <td><input type="text" class="inputText width100p" id="input16" title="RELATED EQUIPMENY No"/></td>
+        <tr>
+         <td colspan="4"></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input17">P&ID COORDINATES No</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input17" title="P&ID COORDINATES No"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input18">PIPE LINE NO</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input18" title="PIPE LINE NO"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        <tr>
+        <tr>
+         <th scope="row"><label for="input19">P&ID NO / Rev NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width200 fl mr2" title="P&ID NO / Rev NO"/>
+          <input type="text" class="inputText width80 fl mr2" id="input19" title="입력"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+       <th scope="row"><label for="input20">LOGIC DIAGRAM NO / Rev NO</label></th>
+        <td colspan="3"><input type="text" class="inputText width200 fl mr2" title="LOGIC DIAGRAM NO / Rev NO"/>
+         <input type="text" class="inputText width80 fl mr2" id="input20" title="입력"/>
+         <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+       </tr>
+       <tr>
+        <th scope="row"><label for="input21">DATA DATE</label></th>
+        <td colspan="3"><input type="text" class="inputText width200 fl mr2" id="input21" title="DATA DATE"/>
+         <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+       </tr>
+        </tbody>
+       
+      </table>
+     </div>
+     <div class="width50p fl pl15">
+      <table class="table_write">
+       <caption>
+       상세검색
+       </caption>
+       <colgroup>
+       <col class="width300">
+       <col class="widthauto">
+       <col class="width200">
+       <col class="widthauto">
+       </colgroup>
+       <tbody>
+        <tr>
+         <th scope="row"><label for="input22">INST. LOCATION DWG No / Rev NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width180 fl mr2" id="input22" title="INST. LOCATION DWG No / Rev NO"/>
+          <input type="text" class="inputText width70 fl mr5" title="코드"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input23">INST. INSTAL. DETAIL DWG NO / Rev NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width180" id="input23" title="INST. INSTAL. DETAIL DWG NO / Rev NO"/></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input24">PO SPEC NO</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input24" title="PO SPEC NO"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+         <th scope="row"><label for="input25">PO SPEC ITEM NO</label></th>
+         <td><input type="text" class="inputText calc60 fl mr2" id="input25" title="PO SPEC ITEM NO"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input26">INSTRUMENT PURNISHED SPEC NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width180" id="input26" title="Tag"/></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input27">CONTRACT LEAD TIME</label></th>
+         <td colspan="3"><input type="text" class="inputText width180 fl mr2" id="input27" title="CONTRACT LEAD TIME"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input28">CONTRACT SITE DELIVERY DATE</label></th>
+         <td colspan="3"><input type="text" class="inputText width180 fl mr2" id="input28" title="CONTRACT SITE DELIVERY DATE"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input29">ENGINEERING RTM NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width180" id="input29" title="ENGINEERING RTM NO"/></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input30">ENGINEERING RTM DATE</label></th>
+         <td colspan="3"><input type="text" class="inputText width180" id="input30" title="ENGINEERING RTM DATE"/></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input31">VENDOR TAG No.</label></th>
+         <td colspan="3"><input type="text" class="inputText width180" id="input31" title="VENDOR TAG No."/></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input32">VENDOR DWG NO / Rev NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width180 fl mr2" id="input32" title="VENDOR DWG NO / Rev NO"/>
+          <input type="text" class="inputText width70 fl mr2" title="입력"/>
+          <button type="button" class="btn_s bgcolor01" title="코드">코드</button></td>
+        </tr>
+        <tr>
+         <th scope="row"><label for="input33">DATA SHEET NO</label></th>
+         <td colspan="3"><input type="text" class="inputText width180" id="input33" title="DATA SHEET NO"/></td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div id="tab2" class="tab_content"> tab2 </div>
+    <div id="tab3" class="tab_content"> tab3 </div>
+   </div>
+  </div>
+  <!-- conten end --> 
+  
+  <!-- bottom button start -->
+  <div class="bottom_button_wrap">
+   <div class="fl">
+    <p class="notice color_blue"><strong class="fl mr20">ENGINEERING REMARKS</strong>
+     <input type="text" class="inputText width500" title="ENGINEERING REMARKS"/>
+    </p>
+   </div>
+   <div class="fr">
+    <button type="button" class="btn_s bgcolor01" title="신규입력">신규입력</button>
+    <button type="button" class="btn_s bgcolor01" title="저장">저장</button>
+    <button type="button" class="btn_s bgcolor01" title="삭제">삭제</button>
+    <button type="button" class="btn_s bgcolor01" title="PART 정보">PART 정보</button>
+   </div>
+  </div>
+  <!-- bottom button end --> 
+ </article>
+</section>
+<!-- content wrap end -->
+
+<? include_once("../../content/popup/popup.html") ?>
+<? include_once("../../inc/footer.html") ?>
+</body>
+</html>

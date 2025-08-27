@@ -1,0 +1,2948 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Drafting">
+
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="FileVO" type="egovframework.com.cmm.service.FileVO"/>
+	<typeAlias  alias="CnsulVO" type="egovframework.com.sppartners.efd.service.CnsulVO"/>
+	<typeAlias  alias="Cnsul" type="egovframework.com.sppartners.efd.service.Cnsul"/>
+	<typeAlias  alias="SanctnVO" type="egovframework.com.sppartners.efd.service.SanctnVO"/>
+	<typeAlias  alias="Sanctn" type="egovframework.com.sppartners.efd.service.Sanctn"/>
+	<typeAlias  alias="SanctnerLn" type="egovframework.com.sppartners.efd.service.SanctnerLn"/>
+	<typeAlias  alias="SanctnerLnVO" type="egovframework.com.sppartners.efd.service.SanctnerLnVO"/>
+	<typeAlias  alias="SanctnHist" type="egovframework.com.sppartners.efd.service.SanctnHist"/>
+	<typeAlias  alias="SanctnHistVO" type="egovframework.com.sppartners.efd.service.SanctnHistVO"/>
+	<typeAlias  alias="SanctnAgent" type="egovframework.com.sppartners.efd.service.SanctnAgent"/>
+	<typeAlias  alias="CnsulCnrs" type="egovframework.com.sppartners.efd.service.CnsulCnrs"/>
+	<typeAlias  alias="LoginVO" type="egovframework.com.cmm.LoginVO"/>
+	<typeAlias  alias="DtCnsul" type="egovframework.com.sppartners.efd.service.DtCnsul"/>
+	<typeAlias  alias="DtCnsulDetail" type="egovframework.com.sppartners.efd.service.DtCnsulDetail"/>
+	<typeAlias  alias="BtCnsul" type="egovframework.com.sppartners.efd.service.BtCnsul"/>
+	<typeAlias  alias="BtResult" type="egovframework.com.sppartners.efd.service.BtResult"/>
+	<typeAlias  alias="BtResultDetail" type="egovframework.com.sppartners.efd.service.BtResultDetail"/>
+	<typeAlias  alias="OtoCnsul" type="egovframework.com.sppartners.efd.service.OtoCnsul"/>
+	<typeAlias  alias="OtoCnsulDetail" type="egovframework.com.sppartners.efd.service.OtoCnsulDetail"/>
+	<typeAlias  alias="OtsCnsul" type="egovframework.com.sppartners.efd.service.OtsCnsul"/>
+	<typeAlias  alias="OtsCnsulDetail" type="egovframework.com.sppartners.efd.service.OtsCnsulDetail"/>
+	<typeAlias  alias="ErCnsul" type="egovframework.com.sppartners.efd.service.ErCnsul"/>
+	<typeAlias  alias="EduCnsul" type="egovframework.com.sppartners.efd.service.EduCnsul"/>
+	<typeAlias  alias="EduCnsulDetail" type="egovframework.com.sppartners.efd.service.EduCnsulDetail"/>
+
+
+	<resultMap id="mapCnsul" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="cnsulSttusNm" column="CNSUL_STTUS_NM"/>
+		<result property="docFormId" column="DOC_FORM_ID"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="transusrId" column="TRANSUSR_ID"/>
+		<result property="transDt" column="TRANS_DT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="docNoYear" column="DOC_NO_YEAR"/>
+		<result property="docNoSeq" column="DOC_NO_SEQ"/>
+		<result property="basisDoc" column="BASIS_DOC"/>
+		<result property="rcverCnsulId" column="RCVER_CNSUL_ID"/>
+		<result property="docFormVO.tableName" column="TABLE_NAME"/>
+		<result property="docFormVO.formSj" column="FORM_SJ"/>
+		<result property="docFormVO.formTy" column="FORM_TY"/>
+		<result property="docFormVO.atchFileId" column="DOC_ATCH_FILE_ID"/>
+		<result property="loginVO.id" column="USER_ID"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+
+		<result property="sanctnVO" column="{sanctnId=SANCTN_ID}" select="DraftingDAO.selectSanctn"/>
+		<result property="historyList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectApprovalHistory"/>
+	</resultMap>
+
+	<resultMap id="mapCnsulList" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="applcntdeptId" column="APPLCNTDEPT_ID"/>
+		<result property="applcntdeptName" column="APPLCNTDEPT_NAME"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="docFormId" column="DOC_FORM_ID"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="transusrId" column="TRANSUSR_ID"/>
+		<result property="transDt" column="TRANS_DT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="docFormVO.tableName" column="TABLE_NAME"/>
+		<result property="docFormVO.formSj" column="FORM_SJ"/>
+		<result property="docFormVO.formTy" column="FORM_TY"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+
+		<result property="historyList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectApprovalHistory"/>
+
+	</resultMap>
+
+	<select id="DraftingDAO.selectCnsul" parameterClass="CnsulVO" resultMap="mapCnsul">
+		<![CDATA[
+		/* 품의정보 */
+			SELECT	CNSUL_ID
+					, SANCTN_ID
+					, A.ATCH_FILE_ID
+					, CNSUL_SJ
+					, APPLCNT_ID
+					, REQST_DT
+					, CNSUL_STTUS
+					, D.CODE_NM		AS CNSUL_STTUS_NM
+					, A.DOC_FORM_ID
+					, KNWLDG_CNRS_AT
+					, TRANSUSR_ID
+					, TRANS_DT
+					, DOC_NO
+					, DOC_NO_YEAR
+					, DOC_NO_SEQ
+					, B.TABLE_NAME
+					, B.FORM_SJ
+					, B.FORM_TY
+					, B.ATCH_FILE_ID AS DOC_ATCH_FILE_ID
+					, C.ORGNZT_NM
+					, C.USER_NM
+					, A.BASIS_DOC
+					, A.RCVER_CNSUL_ID
+					, C.USER_ID
+			FROM	SP_TNCNSUL A
+					, SP_TNDOCFORM B
+					, COMVNUSERMASTER C
+					, COMTCCMMNDETAILCODE D
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		A.APPLCNT_ID = C.ESNTL_ID
+			AND		D.CODE_ID = 'COM102'
+			AND		A.CNSUL_STTUS = D.CODE
+		]]>
+	</select>
+
+	<!-- 기안문서, 임시저장문서 (본인이 기안한 문서만 표시) -->
+	<select id="DraftingDAO.selectDraftingList" parameterClass="CnsulVO" resultMap="mapCnsulList">
+		<![CDATA[
+		/* 기안문서 조회 */
+			SELECT	*
+			FROM	(
+					SELECT	CNSUL_ID
+							, SANCTN_ID
+							, A.ATCH_FILE_ID
+							, CNSUL_SJ
+							, APPLCNT_ID
+							, APPLCNTDEPT_ID
+							, APPLCNTDEPT_NAME
+							, REQST_DT
+							, CNSUL_STTUS
+							, A.DOC_FORM_ID
+							, KNWLDG_CNRS_AT
+							, TRANSUSR_ID
+							, TRANS_DT
+							, DOC_NO
+							, B.TABLE_NAME
+							, B.FORM_SJ
+							, B.FORM_TY
+							, C.ORGNZT_NM
+		   					, C.USER_NM
+		   					, A.BASIS_DOC
+					FROM	SP_TNCNSUL A
+							, SP_TNDOCFORM B
+							, COMVNUSERMASTER C
+					WHERE	A.APPLCNT_ID IN (
+												SELECT	CTS_ESNTL_ID
+												FROM	SP_TNCTS
+												WHERE	ESNTL_ID = #applcntId#
+												UNION
+												SELECT	TRANSFER_ESNTL_ID AS CTS_ESNTL_ID
+												FROM	SP_TNTRANSFER
+												WHERE	ESNTL_ID = #applcntId#
+												UNION
+												SELECT	#applcntId#
+											)
+					AND		A.DOC_FORM_ID = B.DOC_FORM_ID
+					AND		A.APPLCNT_ID = C.ESNTL_ID
+
+					UNION ALL
+					SELECT	DocumentID
+							, ''
+							, ''
+							, SUBJECT
+							, AccountUserID
+							, ''
+							, ''
+							, WriteTime
+							, '04' AS CNSUL_STTUS
+							, ''
+							, ''
+							, ''
+							, ''
+							, DocNumber
+							, ''
+							, Number3
+							, ''
+							, AccountDeptName
+							, AccountUserName
+							, ''
+					FROM	DP_APPROVAL_DOCUMENTS A
+					WHERE	Docnumber <> ''
+					AND		AccountUserId = #applcntId#
+					OR AccountUserId = (SELECT
+							TRANSFER_ESNTL_ID
+							FROM	SP_TNTRANSFER
+							WHERE	ESNTL_ID = #applcntId#)
+				) T
+			WHERE 1=1
+		]]>
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="04">
+				T.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="03">
+				T.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+
+			<isNotEqual property="cnsulSttus" compareValue="04">
+				<isNotEqual property="cnsulSttus" compareValue="03">
+					<isNotEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						/*A.CNSUL_STTUS IN ('02', '05', '06')*/
+						T.CNSUL_STTUS NOT IN ('01', '0')
+					</isNotEqual>
+					<isEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						T.CNSUL_STTUS = #cnsulSttus#
+					</isEqual>
+				</isNotEqual>
+			</isNotEqual>
+
+			<isNotEmpty prepend="AND" property="docFormId">
+				T.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[
+					( binary(T.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(T.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )
+				]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(T.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(T.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+<!-- 			ORDER BY T.CNSUL_STTUS = '03' DESC , T.REQST_DT DESC -->
+		<![CDATA[
+			ORDER BY T.REQST_DT DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+
+	<select id="DraftingDAO.selectDraftingTotCnt" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(T.CNSUL_ID)
+			FROM	(
+					SELECT	CNSUL_ID
+							, CNSUL_SJ
+							, A.CNSUL_STTUS
+							, A.DOC_FORM_ID
+		   					, C.USER_NM
+					FROM	SP_TNCNSUL A
+							, COMVNUSERMASTER C
+					WHERE	A.APPLCNT_ID IN (
+												SELECT	CTS_ESNTL_ID
+												FROM	SP_TNCTS
+												WHERE	ESNTL_ID = #applcntId#
+												UNION
+												SELECT	TRANSFER_ESNTL_ID AS CTS_ESNTL_ID
+												FROM	SP_TNTRANSFER
+												WHERE	ESNTL_ID = #applcntId#
+												UNION
+												SELECT	#applcntId#
+											)
+					AND		A.APPLCNT_ID = C.ESNTL_ID
+
+					UNION ALL
+					SELECT	DocumentID
+							, SUBJECT
+							, '04' AS CNSUL_STTUS
+							, ''
+							, AccountUserName
+					FROM	DP_APPROVAL_DOCUMENTS A
+					WHERE	Docnumber <> ''
+					AND		AccountUserId = #applcntId#
+					OR AccountUserId = (SELECT
+							TRANSFER_ESNTL_ID
+							FROM	SP_TNTRANSFER
+							WHERE	ESNTL_ID = #applcntId#)
+					) T
+			WHERE 1=1
+		]]>
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="04">
+				T.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+
+			<isEqual prepend="AND" property="cnsulSttus" compareValue="03">
+				T.CNSUL_STTUS IN ('03', '04')
+			</isEqual>
+
+			<isNotEqual property="cnsulSttus" compareValue="04">
+				<isNotEqual property="cnsulSttus" compareValue="03">
+					<isNotEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						/*A.CNSUL_STTUS IN ('02', '05', '06')*/
+						T.CNSUL_STTUS NOT IN ('01', '0')
+					</isNotEqual>
+					<isEqual prepend="AND" property="cnsulSttus" compareValue="01">
+						T.CNSUL_STTUS = #cnsulSttus#
+					</isEqual>
+				</isNotEqual>
+			</isNotEqual>
+
+			<isNotEmpty prepend="AND" property="docFormId">
+				T.DOC_FORM_ID = #docFormId#
+			</isNotEmpty>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[
+					( binary(T.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(T.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%') )
+				]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(T.CNSUL_SJ) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(T.USER_NM) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+
+	<select id="DraftingDAO.selectSanctnHist" parameterClass="CnsulVO" resultClass="HashMap" remapResults="true">
+		<![CDATA[
+		/* 현재 결재선 조회 */
+			SELECT	*
+			FROM	SP_TNSANCTNHIST A
+					, TB_POTALFILEDETAIL B
+		]]>
+			<isNotEmpty property="docFormVO.tableName">
+					, $docFormVO.tableName$ C
+			</isNotEmpty>
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.HWP_FILE_ID = B.ATCH_FILE_ID
+			AND		A.HWP_FILE_SN = B.FILE_SN
+			AND		A.HWP_FILE_SN IS NOT NULL
+			<isNotEmpty prepend="AND" property="docFormVO.tableName">
+				A.SANCTN_HIST_ID = C.SANCTN_HIST_ID
+			</isNotEmpty>
+			ORDER BY SANCTN_DT DESC
+			<!-- ORDER BY A.HIST_ORDR DESC, A.HWP_FILE_SN DESC, A.SANCTN_ORDR DESC -->
+			LIMIT 1;
+	</select>
+
+	<select id="DraftingDAO.selectSanctnPrevHist" parameterClass="CnsulVO" resultClass="HashMap" remapResults="true">
+		<![CDATA[
+		/* 상위 문서 결재선에서 수신자 조회 */
+			SELECT	*
+			FROM	SP_TNSANCTNHIST A
+			WHERE	A.CNSUL_ID = #rcverCnsulId#
+			AND  	A.SANCTN_TY = 'RCVER'
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectSanctnMeHist" parameterClass="CnsulVO" resultClass="HashMap" remapResults="true">
+		<![CDATA[
+		/* 문서에 본인(겸직자포함) 결재선 정보를 조회한다. */
+			SELECT * FROM
+			(
+				SELECT	*
+				FROM	SP_TNSANCTNHIST A
+				WHERE  	A.SANCTNER_ID IN
+				(SELECT
+					CTS_ESNTL_ID
+					FROM SP_TNCTS A
+					WHERE ESNTL_ID = #applcntId#
+					AND   DELETE_AT = "N")
+				OR	  A.SANCTNER_ID = #applcntId#) T
+			WHERE	T.CNSUL_ID = #cnsulId#
+			AND	 T.SANCTN_TY = 'CC'
+		]]>
+	</select>
+
+	<select id="DraftingDAO.isApprovalCancel" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(SANCTN_HIST_ID)
+			FROM	SP_TNSANCTNHIST A
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = A.CNSUL_ID)
+			AND		CONFM_TY IS NOT NULL;
+		]]>
+	</select>
+
+	<resultMap id="mapSanctn" class="SanctnVO">
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="bkmkSj" column="BKMK_SJ"/>
+		<result property="bkmkAt" column="BKMK_AT"/>
+		<result property="registerId" column="REGISTER_ID"/>
+		<result property="registDt" column="REGIST_DT"/>
+		<result property="deleteAt" column="DELETE_AT"/>
+		<result property="sanctnerLnList" column="{sanctnId=SANCTN_ID}" select="DraftingDAO.selectSanctnerLnList"/>
+	</resultMap>
+
+	<select	id="DraftingDAO.selectSanctn" parameterClass="SanctnVO" resultMap="mapSanctn">
+		<![CDATA[
+			SELECT	SANCTN_ID
+					, BKMK_SJ
+					, BKMK_AT
+					, REGISTER_ID
+					, REGIST_DT
+					, DELETE_AT
+			FROM	SP_TNSANCTN
+			WHERE	DELETE_AT = 'N'
+			AND		SANCTN_ID = #sanctnId#
+		]]>
+	</select>
+
+	<select	id="DraftingDAO.selectSanctnList" parameterClass="SanctnVO" resultClass="SanctnVO">
+		<![CDATA[
+			SELECT	SANCTN_ID		AS sanctnId
+					, BKMK_SJ		AS bkmkSj
+					, BKMK_AT		AS bkmkAt
+					, REGISTER_ID	AS registerId
+					, REGIST_DT		AS registDt
+					, DELETE_AT		AS deleteAt
+			FROM	SP_TNSANCTN
+			WHERE	DELETE_AT = 'N'
+			AND		REGISTER_ID = #registerId#
+		]]>
+			<isNotEmpty prepend="AND" property="bkmkAt">
+				BKMK_AT = #bkmkAt#
+			</isNotEmpty>
+		ORDER BY REGIST_DT DESC
+	</select>
+
+	<insert id="DraftingDAO.insertCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			INSERT INTO SP_TNCNSUL
+			(
+				CNSUL_ID
+				, SANCTN_ID
+				, ATCH_FILE_ID
+				, DOC_FORM_ID
+				, CNSUL_SJ
+				, APPLCNT_ID
+				, APPLCNTDEPT_ID
+				, APPLCNTDEPT_NAME
+				, REQST_DT
+				, CNSUL_STTUS
+				, KNWLDG_CNRS_AT
+				, BASIS_DOC
+				, RCVER_CNSUL_ID
+				, DOC_NO
+				, DOC_NO_YEAR
+				, DOC_NO_SEQ
+				, PRIVATE_AT
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #sanctnId#
+				, #atchFileId#
+				, #docFormId#
+				, #cnsulSj#
+				, #applcntId#
+				, #applcntdeptId#
+				, #applcntdeptName#
+				, NOW()
+				, #cnsulSttus#
+				, #knwldgCnrsAt#
+				, #basisDoc#
+				, #rcverCnsulId#
+				, #docNo#
+				, #docNoYear#
+				, #docNoSeq#
+				, #privateAt#
+			)
+		]]>
+	</insert>
+
+	<update id="DraftingDAO.updateCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+		/* 문서번호 및 기본정보 업데이트 */
+			UPDATE SP_TNCNSUL SET
+		]]>
+			CNSUL_ID = #cnsulId#
+			<dynamic>
+				<isNotEmpty prepend=","  property="sanctnId">
+					SANCTN_ID		= #sanctnId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="atchFileId">
+					ATCH_FILE_ID	= #atchFileId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="docFormId">
+					DOC_FORM_ID 	= #docFormId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="cnsulSj">
+					CNSUL_SJ 		= #cnsulSj#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="applcntId">
+					APPLCNT_ID 		= #applcntId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="applcntdeptId">
+					APPLCNTDEPT_ID 	= #applcntdeptId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="applcntdeptName">
+					APPLCNTDEPT_NAME = #applcntdeptName#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="cnsulSttus">
+					CNSUL_STTUS 	= #cnsulSttus#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="reqstDt">
+					<isEqual property="reqstDt" compareValue="NOW">
+						REQST_DT 	= NOW()
+					</isEqual>
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="knwldgCnrsAt">
+					KNWLDG_CNRS_AT 	= #knwldgCnrsAt#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="basisDoc">
+					BASIS_DOC 		= #basisDoc#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="transusrId">
+					TRANSUSR_ID 	= #transusrId#, TRANS_DT = NOW()
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="docNo">
+					DOC_NO 			= #docNo#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="docNoYear">
+					DOC_NO_YEAR 	= #docNoYear#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="docNoSeq">
+					DOC_NO_SEQ 		= #docNoSeq#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="privateAt">
+					PRIVATE_AT 		= #privateAt#
+				</isNotEmpty>
+			</dynamic>
+		<![CDATA[
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</update>
+
+	<update id="DraftingDAO.updateCnsulFile" parameterClass="CnsulVO">
+		<![CDATA[
+		/* 기안된 제목, 첨부문서, 상신일을 수정 업데이트 */
+			UPDATE SP_TNCNSUL SET
+		]]>
+			CNSUL_ID = #cnsulId#
+			<isNotEmpty prepend=","  property="cnsulSj">
+				CNSUL_SJ 		= #cnsulSj#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="atchFileId">
+				ATCH_FILE_ID	= #atchFileId#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="reqstDt">
+				REQST_DT	= STR_TO_DATE(CONCAT(#reqstDt#, ' ', DATE_FORMAT(REQST_DT, '%H:%i:%s')), '%y.%m.%d %H:%i:%s')
+			</isNotEmpty>
+		<![CDATA[
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</update>
+
+	<update id="DraftingDAO.updateDraftingSanctn" parameterClass="CnsulVO">
+		<![CDATA[
+		/* 품의 상신일 수정 업데이트 */
+			UPDATE SP_TNSANCTN SET
+		]]>
+			SANCTN_ID = #sanctnId#
+			<isNotEmpty prepend=","  property="reqstDt">
+				REGIST_DT	= STR_TO_DATE(CONCAT(#reqstDt#, ' ', DATE_FORMAT(REGIST_DT, '%H:%i:%s')), '%y.%m.%d %H:%i:%s')
+			</isNotEmpty>
+		<![CDATA[
+			WHERE SANCTN_ID = #sanctnId#
+		]]>
+	</update>
+
+	<update id="DraftingDAO.updateDraftingSanctnHist" parameterClass="SanctnHist">
+		<![CDATA[
+		/* 품의 결재일 수정 업데이트 */
+			UPDATE SP_TNSANCTNHIST SET
+		]]>
+			SANCTN_ID = #sanctnId#
+			, CNSUL_ID = #cnsulId#
+			, SANCTNER_ID = #sanctnerId#
+			<isNotEmpty prepend=","  property="sanctnDt">
+				SANCTN_DT	= STR_TO_DATE(CONCAT(#sanctnDt#, ' ', DATE_FORMAT(SANCTN_DT, '%H:%i:%s')), '%y.%m.%d %H:%i:%s')
+			</isNotEmpty>
+		<![CDATA[
+			WHERE SANCTN_ID = #sanctnId#
+			  AND CNSUL_ID = #cnsulId#
+			  AND SANCTNER_ID = #sanctnerId#
+		]]>
+	</update>
+
+	<update id="DraftingDAO.updateDraftingDtCnsul" parameterClass="DtCnsul">
+	<![CDATA[
+		UPDATE SP_TNDTCNSUL
+		   SET CNSUL_ID = #cnsulId#
+		   ]]>
+			<isNotEmpty prepend=","  property="budgetTy">
+				BUDGET_TY 		= #budgetTy#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="budgetCn">
+				BUDGET_CN	= #budgetCn#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="route">
+				ROUTE	= #route#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="reportCn">
+				REPORT_CN	= #reportCn#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="participantCn">
+				PARTICIPANT_CN	= #participantCn#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="dateCn">
+				DATE_CN	= #dateCn#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="locationCn">
+				LOCATION_CN	= #locationCn#
+			</isNotEmpty>
+			<![CDATA[
+		 WHERE CNSUL_ID = #cnsulId#
+		 ]]>
+	</update>
+
+	<update id="DraftingDAO.updateDraftingDtCnsulDetail" parameterClass="DtCnsulDetail">
+		<![CDATA[
+		UPDATE SP_TNDTCNSULDETAIL
+		   SET CNSUL_ID = #cnsulId#
+		   ]]>
+			<isNotEmpty prepend=","  property="dtPurpose">
+				DT_PURPOSE 		= #dtPurpose#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="dtLocation">
+				DT_LOCATION	= #dtLocation#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="trans">
+				TRANS	= #trans#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="dtHouse">
+				DT_HOUSE	= #dtHouse#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="transCost">
+				TRANS_COST	= #transCost#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="dayCost">
+				DAY_COST	= #dayCost#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="houseCost">
+				HOUSE_COST	= #houseCost#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="eatCost">
+				EAT_COST	= #eatCost#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="totalCost">
+				TOTAL_COST	= #totalCost#
+			</isNotEmpty>
+		<![CDATA[
+		 WHERE CNSUL_ID = #cnsulId#
+		   AND ESNTL_ID IN (
+		   		SELECT ESNTL_ID
+		   		  FROM COMVNUSERMASTER
+		   		 WHERE 1=1
+		   		   AND USER_NM LIKE CONCAT('%', #userNm#, '%')
+		   )
+		   ]]>
+	</update>
+
+	<update id="DraftingDAO.updateDraftingBtResult" parameterClass="BtResult">
+	<![CDATA[
+		UPDATE SP_TNBTRESULT
+		   SET CNSUL_ID = #cnsulId#
+		   ]]>
+			<isNotEmpty prepend=","  property="reportCn">
+				REPORT_CN 		= #reportCn#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="specialNote">
+				SPECIAL_NOTE	= #specialNote#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="btPurpose">
+				BT_PURPOSE	= #btPurpose#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="btDate">
+				BT_DATE	= #btDate#
+			</isNotEmpty>
+			<isNotEmpty prepend=","  property="btLocation">
+				BT_LOCATION	= #btLocation#
+			</isNotEmpty>
+			<![CDATA[
+		 WHERE CNSUL_ID = #cnsulId#
+		 ]]>
+	</update>
+
+	<delete id="DraftingDAO.deleteSanctnHistDetail" parameterClass="HashMap">
+		<![CDATA[
+			DELETE	FROM $tableName$
+			WHERE	SANCTN_HIST_ID IN (SELECT	SANCTN_HIST_ID
+										FROM	SP_TNSANCTNHIST
+										WHERE	CNSUL_ID  = #cnsulId#);
+		]]>
+
+	</delete>
+
+	<delete id="DraftingDAO.deleteSanctnHist" parameterClass="SanctnHist">
+		<![CDATA[
+			DELETE	FROM SP_TNSANCTNHIST
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<insert id="DraftingDAO.insertSantcnHist" parameterClass="SanctnHist">
+		<![CDATA[
+			INSERT INTO SP_TNSANCTNHIST
+			(
+				SANCTN_HIST_ID
+				, CNSUL_ID
+				, SANCTN_ID
+				, SANCTN_ORDR
+				, SANCTNER_ID
+				, SANCTN_TY
+				, HIST_ORDR
+				, CONFM_TY
+				, RETURN_RESN
+				, SANCTN_DT
+				, AGENT_ID
+				, OFFCS_ID
+				, HWP_FILE_ID
+				, HWP_FILE_SN
+			)
+			VALUES
+			(
+				#sanctnHistId#
+				, #cnsulId#
+				, #sanctnId#
+				, #sanctnOrdr#
+				, #sanctnerId#
+				, #sanctnTy#
+				, #histOrdr#
+				, #confmTy#
+				, #returnResn#
+				, NOW()
+				, #agentId#
+				, #offcsId#
+				, #hwpFileId#
+				, #hwpFileSn#
+			)
+		]]>
+	</insert>
+
+	<insert id="DraftingDAO.insertSantcnHistDetail" parameterClass="HashMap">
+		<![CDATA[
+			$sql$
+		]]>
+	</insert>
+
+	<insert id="DraftingDAO.updateSantcnHist" parameterClass="SanctnHist">
+		<![CDATA[
+			UPDATE SP_TNSANCTNHIST SET
+		]]>
+				SANCTN_DT			= NOW()
+				<isNotEmpty prepend=","  property="sanctnId">
+					SANCTN_ID		= #sanctnId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="sanctnOrdr">
+					SANCTN_ORDR		= #sanctnOrdr#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="sanctnerId">
+					SANCTNER_ID		= #sanctnerId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="sanctnTy">
+					SANCTN_TY		= #sanctnTy#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="histOrdr">
+					HIST_ORDR		= #histOrdr#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="confmTy">
+					CONFM_TY		= #confmTy#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="returnResn">
+					RETURN_RESN		= #returnResn#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="agentId">
+					AGENT_ID		= #agentId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="offcsId">
+					OFFCS_ID		= #offcsId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="hwpFileId">
+					HWP_FILE_ID		= #hwpFileId#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="hwpFileSn">
+					HWP_FILE_SN		= #hwpFileSn#
+				</isNotEmpty>
+			WHERE SANCTN_HIST_ID = #sanctnHistId#
+	</insert>
+
+	<insert id="DraftingDAO.updateSantcnPrevHist" parameterClass="SanctnHist">
+		<![CDATA[
+		/* 수신문서 반려 시 업데이트 */
+			UPDATE SP_TNSANCTNHIST SET
+		]]>
+				SANCTN_DT			= NOW()
+				<isNotEmpty prepend=","  property="confmTy">
+					CONFM_TY		= #confmTy#
+				</isNotEmpty>
+				<isNotEmpty prepend=","  property="returnResn">
+					RETURN_RESN		= #returnResn#
+				</isNotEmpty>
+			WHERE SANCTN_HIST_ID = #sanctnHistId#
+	</insert>
+
+	<insert id="DraftingDAO.updateSantcnHamPrevHist" parameterClass="SanctnHist">
+		<![CDATA[
+		/* 수신함에서 반려 시 업데이트 */
+			UPDATE SP_TNSANCTNHIST SET
+		]]>
+				SANCTN_DT			= NOW()
+				<isNotEmpty prepend=","  property="confmTy">
+					CONFM_TY		= #confmTy#
+				</isNotEmpty>
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		SANCTN_TY = 'RCVER'
+	</insert>
+
+	<!-- /////////////////////////////////////////////////////////////////////// -->
+
+	<select id="DraftingDAO.selectFileInf" parameterClass="FileVO" resultMap="File.fileDetail" >
+ 		<![CDATA[
+			SELECT
+				ATCH_FILE_ID
+				, FILE_CN
+				, FILE_SN
+				, FILE_STRE_COURS
+				, STRE_FILE_NM
+				, FILE_EXTSN
+				, ORIGNL_FILE_NM
+				, FILE_SIZE
+			FROM
+				TB_POTALFILEDETAIL
+			WHERE
+				ATCH_FILE_ID = #atchFileId#
+		]]>
+		<isNotEmpty prepend="AND" property="fileSn">
+			FILE_SN = #fileSn#
+ 		</isNotEmpty>
+		<![CDATA[
+			ORDER BY
+				FILE_SN DESC
+			LIMIT 1
+		]]>
+ 	</select>
+
+ 	<select id="DraftingDAO.selectFileInfWithCnsul" parameterClass="CnsulVO" resultMap="File.fileDetail" >
+ 		<![CDATA[
+			SELECT	C.ATCH_FILE_ID
+					, C.FILE_CN
+					, C.FILE_SN
+					, C.FILE_STRE_COURS
+					, C.STRE_FILE_NM
+					, C.FILE_EXTSN
+					, CONCAT(A.DOC_NO, '.hwp') AS ORIGNL_FILE_NM
+					, C.FILE_SIZE
+			FROM 	SP_TNCNSUL A
+					, SP_TNSANCTNHIST B
+					, TB_POTALFILEDETAIL C
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.CNSUL_ID = B.CNSUL_ID
+			AND		B.HWP_FILE_ID = C.ATCH_FILE_ID
+			AND		B.HWP_FILE_SN = C.FILE_SN
+			ORDER BY HWP_FILE_SN DESC
+			LIMIT 1
+		]]>
+ 	</select>
+
+ 	<select id="DraftingDAO.selectAtchFileInfWithCnsul" parameterClass="CnsulVO" resultMap="File.fileDetail" >
+ 		<![CDATA[
+	 		SELECT	B.ATCH_FILE_ID
+					, B.FILE_CN
+					, B.FILE_SN
+					, B.FILE_STRE_COURS
+					, B.STRE_FILE_NM
+					, B.FILE_EXTSN
+					, B.ORIGNL_FILE_NM
+					, B.FILE_SIZE
+			FROM	SP_TNCNSUL A
+					, TB_POTALFILEDETAIL B
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.ATCH_FILE_ID = B.ATCH_FILE_ID
+			ORDER BY B.ORIGNL_FILE_NM ASC
+		]]>
+ 	</select>
+
+ 	<resultMap id="mapSanctnerLn" class="SanctnerLnVO">
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="sanctnOrdr" column="SANCTN_ORDR"/>
+		<result property="sanctnerId" column="SANCTNER_ID"/>
+		<result property="sanctnTy" column="SANCTN_TY"/>
+		<result property="sanctnTyNm" column="CODE_NM"/>
+		<result property="userNm" column="USER_NM"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.rspofcNm" column="RSPOFC_NM"/>
+		<result property="loginVO.ofcpsNm" column="OFCPS_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+		<result property="loginVO.offcsId" column="OFFCS_ID"/>
+		<result property="approvalNo" column="APPROVAL_NO"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectSanctnerLnList" parameterClass="SanctnVO" resultMap="mapSanctnerLn">
+		<![CDATA[
+			SELECT	T.SANCTN_ID
+					, T.SANCTN_ORDR
+					, T.SANCTNER_ID
+					, T.SANCTN_TY
+					, T.CODE_NM
+					, T.USER_NM
+					, T.RSPOFC_NM
+					, T.OFCPS_NM
+					, T.ORGNZT_NM
+					, T.OFFCS_ID
+					, T.APPROVAL_NO
+			FROM	(
+						SELECT	T.*
+								, CONCAT(T.CODE_NM,
+										(CASE @code WHEN T.SANCTN_TY THEN @RNUM := @RNUM + 1 ELSE @RNUM := 1 END)
+									) AS APPROVAL_NO, (@code := T.SANCTN_TY)  code
+						FROM	(
+									SELECT	A.SANCTN_ID
+											, A.SANCTN_ORDR
+											, A.SANCTNER_ID
+											, A.SANCTN_TY
+											, B.CODE_NM
+											, C.USER_NM
+											, C.RSPOFC_NM
+											, C.OFCPS_NM
+											, C.ORGNZT_NM
+											, D.OFFCS_ID
+									FROM	SP_TNSANCTNERLN	A
+											, COMTCCMMNDETAILCODE B
+											, COMVNUSERMASTER C
+											, COMTNEMPLYRINFO D
+									WHERE	A.SANCTN_ID = #sanctnId#
+									AND		B.CODE_ID = 'COM104'
+									AND		A.SANCTN_TY = B.CODE
+									AND		A.SANCTNER_ID = C.ESNTL_ID
+									AND		C.ESNTL_ID = D.ESNTL_ID
+									ORDER BY IF(A.SANCTN_TY = 'SANCTNER', 1, IF(A.SANCTN_TY = 'SPPRTR', 2, IF(A.SANCTN_TY = 'CC', 3, 4))) ASC
+											, SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) ASC
+											, SUBSTRING_INDEX(A.SANCTN_ORDR, '_', 1) ASC
+							   ) T
+						, (SELECT @code := '', @RNUM := 0 FROM DUAL) N
+					) T
+			ORDER BY SUBSTRING_INDEX(T.SANCTN_ORDR, '_', -1) ASC
+					, SUBSTRING_INDEX(T.SANCTN_ORDR, '_', 1) ASC
+		]]>
+	</select>
+
+	<insert id="DraftingDAO.insertSanctn" parameterClass="SanctnVO">
+		<![CDATA[
+			INSERT INTO SP_TNSANCTN
+			(
+				SANCTN_ID
+				, BKMK_SJ
+				, BKMK_AT
+				, REGISTER_ID
+				, REGIST_DT
+				, DELETE_AT
+			)
+			VALUES
+			(
+				#sanctnId#
+				, #bkmkSj#
+				, #bkmkAt#
+				, #registerId#
+				, NOW()
+				, 'N'
+			)
+		]]>
+	</insert>
+
+	<insert id="DraftingDAO.insertSanctnerLn" parameterClass="SanctnerLnVO">
+		<![CDATA[
+			INSERT INTO SP_TNSANCTNERLN
+			(
+				SANCTN_ID
+				, SANCTN_ORDR
+				, SANCTNER_ID
+				, SANCTN_TY
+			)
+			VALUES
+			(
+				#sanctnId#
+				, #sanctnOrdr#
+				, #sanctnerId#
+				, #sanctnTy#
+			)
+		]]>
+	</insert>
+
+	<update id="DraftingDAO.updateSanctn" parameterClass="sanctnVO">
+		<![CDATA[
+			UPDATE SP_TNSANCTN SET
+				DELETE_AT = #deleteAt#
+			WHERE	SANCTN_ID = #sanctnId#
+		]]>
+	</update>
+	<!--
+	, DOC_NO = (
+								SELECT	*
+								FROM
+								(
+									SELECT	IF
+											(
+												COUNT(CNSUL_ID) = 0
+												, CONCAT
+												(
+													(
+														SELECT	ORGNZT_NM
+														FROM	COMVNUSERMASTER A
+																, SP_TNCNSUL B
+														WHERE	A.ESNTL_ID = B.APPLCNT_ID
+														AND		B.CNSUL_ID = #cnsulId#
+													), '-1'
+												)
+												, CONCAT(B.ORGNZT_NM, '-', MAX(SUBSTRING_INDEX(DOC_NO, '-', -1)) + 1)
+											) AS NEW_DOC_NO
+									FROM	SP_TNCNSUL A
+											, (
+												SELECT	ORGNZT_NM
+												FROM	COMVNUSERMASTER A
+														, SP_TNCNSUL B
+												WHERE	A.ESNTL_ID = B.APPLCNT_ID
+												AND		B.CNSUL_ID = #cnsulId#
+											) B
+									WHERE	CNSUL_STTUS = '04'
+									AND		SUBSTRING_INDEX(DOC_NO, '-', 1) = B.ORGNZT_NM
+								) AS T
+							)
+	 -->
+
+	<!--  			/*
+			UPDATE SP_TNCNSUL SET
+				CNSUL_STTUS = '04'
+				, REQST_DT = NOW()
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		1 >
+					(
+						SELECT	COUNT(*)
+						FROM	SP_TNSANCTNHIST A
+						WHERE	A.CNSUL_ID = #cnsulId#
+						AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST Z WHERE Z.CNSUL_ID = A.CNSUL_ID)
+						AND		A.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+						AND		(A.CONFM_TY IS NULL OR A.CONFM_TY = 'R')
+					)
+			*/
+	  -->
+
+	<update id="DraftingDAO.updateApprovalReceiveCheck" parameterClass="CnsulVO">
+		<![CDATA[
+			UPDATE SP_TNCNSUL SET
+				CNSUL_STTUS = '05'
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		'05' =
+					(
+						SELECT	IF( 1 >
+										(
+											SELECT	COUNT(*)
+											FROM	SP_TNSANCTNHIST A
+											WHERE	A.CNSUL_ID = #cnsulId#
+											AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST Z WHERE Z.CNSUL_ID = A.CNSUL_ID)
+											AND		SANCTN_ORDR <> 0
+											AND		A.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+											AND		(A.CONFM_TY IS NULL OR A.CONFM_TY = 'R')
+										)
+									, IF( 1 >
+											(
+												SELECT	COUNT(*)
+												FROM	SP_TNSANCTNHIST A
+												WHERE	A.CNSUL_ID = #cnsulId#
+												AND	A.SANCTN_TY IN ('RCVER')
+											)
+											, '04', '05'
+										)
+									, '02'
+								) AS STATUS
+					)
+		]]>
+	</update>
+
+	<!-- 결재이력 공석 후열 방지 추후 수정 -->
+	<select id="DraftingDAO.selectApprovalHistory" parameterClass="CnsulVO" resultClass="HashMap">
+		<![CDATA[
+		/* 결재이력 */
+			SELECT	SANCTN_TY_NM
+					, USER_NM
+					, ORGNZT_NM
+					, AGENT_USER_NM
+					, AGENT_ORGNZT_NM
+					, RETURN_RESN
+					, CONFM_TY_NM
+					, SANCTN_DT
+					, HWP_FILE_ID
+					, HWP_FILE_SN
+					, HWP_FILE_NM
+					, SANCTN_HIST_ID
+					, SANCTNER_ID
+					, SANCTN_ORDR
+					, CNSUL_ID
+					, IF(SUBSTRING_INDEX(SANCTN_ORDR, '_', -1) = MAX_POST, 'FALSE', ISPOST) AS ISPOST
+			FROM	(
+					SELECT	IF(A.SANCTN_ORDR = '0', '기안자', (
+								SELECT	B.CODE_NM
+								FROM	COMTCCMMNDETAILCODE B
+								WHERE	B.CODE_ID = 'COM104'
+								AND		B.CODE = A.SANCTN_TY
+							)) AS SANCTN_TY_NM
+							, IF(A.SANCTN_ORDR = '0',
+								(
+									SELECT	B.USER_NM
+									FROM	COMVNUSERMASTER B
+									WHERE	Z.APPLCNT_ID = B.ESNTL_ID
+								), (
+									SELECT	B.USER_NM
+									FROM	COMVNUSERMASTER B
+									WHERE	A.SANCTNER_ID = B.ESNTL_ID
+								)) AS USER_NM
+							, IF(A.SANCTN_ORDR = '0',
+								(
+									SELECT APPLCNTDEPT_NAME
+									FROM SP_TNCNSUL Z
+									WHERE Z.CNSUL_ID = #cnsulId#
+								), (
+									SELECT	ORGNZT_NM
+									FROM	COMVNUSERMASTER B
+									WHERE	A.SANCTNER_ID = B.ESNTL_ID
+								)) AS ORGNZT_NM
+							, (
+								SELECT	B.USER_NM
+								FROM	COMVNUSERMASTER B
+								WHERE	A.AGENT_ID = B.ESNTL_ID
+							) AS AGENT_USER_NM
+							, (
+								SELECT	ORGNZT_NM
+								FROM	COMVNUSERMASTER B
+								WHERE	A.AGENT_ID = B.ESNTL_ID
+							) AS AGENT_ORGNZT_NM
+							, A.RETURN_RESN
+							, IF(A.SANCTN_ORDR = '0', '기안', (
+								SELECT	CODE_NM
+								FROM	COMTCCMMNDETAILCODE B
+								WHERE	B.CODE_ID = 'COM103'
+								AND		A.CONFM_TY = B.CODE
+							)) AS CONFM_TY_NM
+							, IF(A.SANCTN_ORDR = '0', Z.REQST_DT, A.SANCTN_DT) AS SANCTN_DT
+							, A.HWP_FILE_ID
+							, A.HWP_FILE_SN
+							, (
+								SELECT	ORIGNL_FILE_NM
+								FROM	TB_POTALFILEDETAIL B
+								WHERE	A.HWP_FILE_ID = B.ATCH_FILE_ID
+								AND		A.HWP_FILE_SN = B.FILE_SN
+							) AS HWP_FILE_NM
+							, A.SANCTN_HIST_ID
+							, IF(A.SANCTN_ORDR = '0', Z.APPLCNT_ID, A.SANCTNER_ID) AS SANCTNER_ID
+							, A.SANCTN_ORDR
+							, A.CNSUL_ID
+							, (
+								SELECT IF(COUNT(*) = 0, 'FALSE', 'TRUE')
+								FROM	SP_TNSANCTNHIST B
+								WHERE	B.SANCTN_HIST_ID = A.SANCTN_HIST_ID
+								AND		B.CONFM_TY IS NULL
+								AND		B.SANCTN_TY NOT IN ('CC', 'RCVER')
+								AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = B.CNSUL_ID)
+								AND	 SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) = (
+																						SELECT	MIN(SUBSTRING_INDEX(Z.SANCTN_ORDR, '_', -1))
+																						FROM	SP_TNSANCTNHIST	Z
+																								, COMVNUSERMASTER Y
+																						WHERE	Z.CNSUL_ID = B.CNSUL_ID
+																						AND		Z.SANCTN_ORDR > 0
+																						AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+																						AND		Z.CONFM_TY IS NULL
+																						AND		Z.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+																						AND		A.SANCTNER_ID = Y.ESNTL_ID
+																						AND		Y.USER_NM <> '공석'
+																					)
+							) AS ISPOST
+							, (SELECT MAX(SUBSTRING_INDEX(C.SANCTN_ORDR, '_', -1)) FROM SP_TNSANCTNHIST C WHERE A.CNSUL_ID = C.CNSUL_ID AND C.SANCTN_TY NOT IN ('CC', 'RCVER') ) AS MAX_POST
+					FROM	SP_TNSANCTNHIST A
+							, SP_TNCNSUL Z
+					WHERE	A.CNSUL_ID = #cnsulId#
+					AND		A.CNSUL_ID = Z.CNSUL_ID
+					ORDER BY HIST_ORDR ASC
+							, IF(A.SANCTN_TY = 'CC', 1, IF(A.SANCTN_TY = 'RCVER', 2, 3)) DESC
+							, SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) ASC
+							, IF(A.CONFM_TY IS NULL, 2, 1) ASC
+							, A.SANCTN_DT ASC
+							, SUBSTRING_INDEX(A.SANCTN_ORDR, '_', 1) ASC
+							/*, IF(A.SANCTN_TY = 'SANCTNER', 1, IF(A.SANCTN_TY = 'SPPRTR', 2, IF(A.SANCTN_TY = 'CC', 3, 4))) ASC*/
+					) T
+		]]>
+	</select>
+	<select id="DraftingDAO.selectMenuTotCnt" parameterClass="LoginVO" resultClass="hashmap">
+		<![CDATA[
+			SELECT
+				(
+					SELECT	COUNT(CNSUL_ID)
+					FROM	SP_TNCNSUL
+					WHERE	CNSUL_STTUS = '01'
+					AND		APPLCNT_ID IN (
+											SELECT	CTS_ESNTL_ID
+											FROM	SP_TNCTS
+											WHERE	ESNTL_ID = #uniqId#
+											UNION
+											SELECT	#uniqId#
+										)
+				) AS C2
+				,
+				(
+					SELECT	COUNT(A.SANCTN_HIST_ID)
+					FROM	SP_TNSANCTNHIST A
+							, SP_TNCNSUL E
+					WHERE	A.SANCTN_ORDR > 0
+					AND		E.CNSUL_STTUS = '02'
+					AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = E.CNSUL_ID)
+					AND		A.CONFM_TY IS NULL
+					AND		A.SANCTN_TY NOT IN ('CC', 'RCVER')
+					AND		SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) = (
+																		SELECT	MIN(SUBSTRING_INDEX(Z.SANCTN_ORDR, '_', -1))
+																		FROM	SP_TNSANCTNHIST	Z
+																				, COMVNUSERMASTER Y
+																		WHERE	Z.CNSUL_ID = E.CNSUL_ID
+																		AND		Z.SANCTN_ORDR > 0
+																		AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+																		AND		Z.CONFM_TY IS NULL
+																		AND		Z.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+																		AND		Y.USER_NM <> ('공석')
+																		AND 	Z.SANCTNER_ID = Y.ESNTL_ID
+																	)
+					AND		A.SANCTNER_ID IN (
+												SELECT	SELF_ID
+												FROM	SP_TNSANCTNAGENT
+												WHERE	AGENT_ID = #uniqId#
+												AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+												UNION
+												SELECT	#uniqId#
+												UNION
+												SELECT	CTS_ESNTL_ID
+												FROM	SP_TNCTS
+												WHERE	ESNTL_ID IN (
+																		SELECT	SELF_ID
+																		FROM	SP_TNSANCTNAGENT
+																		WHERE	AGENT_ID = #uniqId#
+																		AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+																		UNION
+																		SELECT	#uniqId#
+																	)
+											)
+					AND		A.CNSUL_ID = E.CNSUL_ID
+				) AS C3
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A
+					WHERE	A.CNSUL_STTUS IN ('02', '05', '06')
+					AND		(
+								SELECT	COUNT(SANCTN_HIST_ID)
+								FROM	SP_TNSANCTNHIST Z
+								WHERE	A.CNSUL_ID = Z.CNSUL_ID
+								AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+								AND		(
+											Z.AGENT_ID IN (
+														SELECT	CTS_ESNTL_ID
+														FROM	SP_TNCTS
+														WHERE	ESNTL_ID = #uniqId#
+														UNION
+														SELECT	#uniqId#
+													)
+											OR
+											(
+												Z.SANCTNER_ID IN (
+																SELECT	CTS_ESNTL_ID
+																FROM	SP_TNCTS
+																WHERE	ESNTL_ID = #uniqId#
+																UNION
+																SELECT	#uniqId#
+															)
+												AND Z.SANCTN_TY  IN ('CC','SANCTNER')
+											)
+										)
+							)
+				) AS C4
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A
+					WHERE	A.CNSUL_STTUS IN ('03', '04')
+					AND		(
+								SELECT	COUNT(SANCTN_HIST_ID)
+								FROM	SP_TNSANCTNHIST Z
+								WHERE	A.CNSUL_ID = Z.CNSUL_ID
+								AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+								AND		Z.AGENT_ID IN (
+														SELECT	CTS_ESNTL_ID
+														FROM	SP_TNCTS
+														WHERE	ESNTL_ID = #uniqId#
+														UNION
+														SELECT	#uniqId#
+													)
+							)
+				) AS C6
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A
+					WHERE	A.CNSUL_STTUS IN ('03', '04')
+					AND		(
+								SELECT	COUNT(SANCTN_HIST_ID)
+								FROM	SP_TNSANCTNHIST Z
+								WHERE	A.CNSUL_ID = Z.CNSUL_ID
+								AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+								AND		Z.SANCTN_TY = 'CC'
+			]]>
+				<isNotEqual prepend="AND" property="tmpAuthor" compareValue="A">
+					<![CDATA[
+								Z.SANCTNER_ID IN (
+													SELECT	CTS_ESNTL_ID
+													FROM	SP_TNCTS
+													WHERE	ESNTL_ID = #uniqId#
+													UNION
+													SELECT	#uniqId#
+												)
+					]]>
+				</isNotEqual>
+			<![CDATA[
+							)
+				) AS C7
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A	,
+							COMVNUSERMASTER D
+					WHERE	A.CNSUL_STTUS IN ('03', '04')
+					AND		A.APPLCNT_ID = D.ESNTL_ID
+					AND		(
+								SELECT	COUNT(SANCTN_HIST_ID)
+								FROM	SP_TNSANCTNHIST Z
+								WHERE	A.CNSUL_ID = Z.CNSUL_ID
+								AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+								AND		Z.SANCTNER_ID <> Z.AGENT_ID
+			]]>
+				<isNotEqual prepend="AND" property="tmpAuthor" compareValue="A">
+					<![CDATA[
+								Z.SANCTNER_ID IN (
+													SELECT	CTS_ESNTL_ID
+													FROM	SP_TNCTS
+													WHERE	ESNTL_ID = #uniqId#
+													UNION
+													SELECT	#uniqId#
+												)
+					]]>
+				</isNotEqual>
+			<![CDATA[
+							)
+				) AS C8
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A
+							, SP_TNCNSULCNRS C
+					WHERE	A.CNSUL_STTUS = '04'
+					AND		A.CNSUL_ID = C.CNSUL_ID
+					AND		C.DLVRR_ID IN (
+											SELECT	CTS_ESNTL_ID
+											FROM	SP_TNCTS
+											WHERE	ESNTL_ID = #uniqId#
+											UNION
+											SELECT	#uniqId#
+										)
+				) AS C9
+				,
+				(
+					SELECT	COUNT(A.SANCTN_HIST_ID)
+					FROM	SP_TNSANCTNHIST A
+							, COMVNUSERMASTER D
+							, SP_TNCNSUL E
+					WHERE	A.SANCTN_ORDR > 0
+					AND		E.CNSUL_STTUS = '05'
+					AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = E.CNSUL_ID)
+					AND		A.CONFM_TY IS NULL
+					AND		A.SANCTN_TY = 'RCVER'
+					AND		A.CNSUL_ID = E.CNSUL_ID
+					AND		E.APPLCNT_ID = D.ESNTL_ID
+			]]>
+				<isNotEqual property="tmpAuthor" compareValue="A">
+					<![CDATA[
+					AND		A.SANCTNER_ID IN (
+												SELECT	SELF_ID
+												FROM	SP_TNSANCTNAGENT
+												WHERE	AGENT_ID = #uniqId#
+												AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+												UNION
+												SELECT	#uniqId#
+												UNION
+												SELECT	CTS_ESNTL_ID
+												FROM	SP_TNCTS
+												WHERE	ESNTL_ID IN (
+																		SELECT	SELF_ID
+																		FROM	SP_TNSANCTNAGENT
+																		WHERE	AGENT_ID = #uniqId#
+																		AND		NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+																		UNION
+																		SELECT	#uniqId#
+																	)
+											)
+					]]>
+				</isNotEqual>
+			<![CDATA[
+				) AS C10
+				,
+				(
+					SELECT	COUNT(ODR_ID)
+					FROM	SP_TNODREQUEST A
+							, COMTNEMPLYRINFO B
+					WHERE	B.ESNTL_ID = #uniqId#
+					AND		IF((INSTR(B.AUTHOR, 'I') > 0 OR INSTR(B.AUTHOR, 'A') > 0), 1=1, A.REG_ID = B.ESNTL_ID)
+
+				) AS C11
+				,
+				(
+					SELECT	COUNT(CFC_ID)
+					FROM	SP_TNCERTIFICATE A
+							, COMTNEMPLYRINFO B
+					WHERE	B.ESNTL_ID = #uniqId#
+					AND		IF((INSTR(B.AUTHOR, 'K') > 0 OR INSTR(B.AUTHOR, 'A') > 0), 1=1, A.REG_ID = B.ESNTL_ID)
+				) AS C12
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A
+							, SP_TNDOCFORM B
+					WHERE	A.DOC_FORM_ID = B.DOC_FORM_ID
+					AND		B.FORM_SJ = '외부강의신고서'
+					AND		A.CNSUL_STTUS = '04'
+				) AS C13
+				,
+				(
+					SELECT	COUNT(A.CNSUL_ID)
+					FROM	SP_TNCNSUL A
+							, SP_TNDOCFORM B
+					WHERE	A.DOC_FORM_ID = B.DOC_FORM_ID
+					AND		B.FORM_SJ = '출장복명서'
+					AND		A.CNSUL_STTUS = '04'
+				) AS C14
+			FROM	DUAL
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectNextSancnterList" parameterClass="CnsulVO" resultClass="hashMap">
+		<![CDATA[
+			SELECT	*
+			FROM	(
+						SELECT 	IF(COUNT(*) = 0, 'FALSE', 'TRUE') AS ISPOST
+								, IF(
+										(
+											SELECT	COUNT(SELF_ID)
+											FROM	SP_TNSANCTNAGENT
+											WHERE	NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+											AND		SELF_ID = A.SANCTNER_ID
+										) = 0, A.SANCTNER_ID,
+										(
+											SELECT	AGENT_ID
+											FROM	SP_TNSANCTNAGENT
+											WHERE	NOW() BETWEEN AGENT_SDATE AND AGENT_EDATE
+											AND		SELF_ID = A.SANCTNER_ID
+										)
+								) AS SANCTNER_ID
+								, A.SANCTN_TY
+						FROM	SP_TNSANCTNHIST A
+						WHERE	A.CONFM_TY IS NULL
+						AND		A.CNSUL_ID = #cnsulId#
+						AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = A.CNSUL_ID)
+						AND	 SUBSTRING_INDEX(A.SANCTN_ORDR, '_', -1) = (
+																				SELECT	MIN(SUBSTRING_INDEX(Z.SANCTN_ORDR, '_', -1))
+																				FROM	SP_TNSANCTNHIST	Z
+																				WHERE	Z.CNSUL_ID = A.CNSUL_ID
+																				AND		Z.SANCTN_ORDR > 0
+																				AND		Z.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST WHERE CNSUL_ID = Z.CNSUL_ID)
+																				AND		Z.CONFM_TY IS NULL
+																				AND		Z.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+																			)
+					) AS T
+					, COMVNUSERMASTER M
+			WHERE	T.ISPOST = 'TRUE'
+			AND		T.SANCTNER_ID = M.ESNTL_ID
+		]]>
+	</select>
+
+	<update id="DraftingDAO.updateCnsulCnrs" parameterClass="CnsulCnrs">
+		<![CDATA[
+			INSERT INTO SP_TNCNSULCNRS
+			(
+				CNSUL_ID
+				, DLVRR_ID
+				, DLVRR_DT
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #dlvrrId#
+				, NOW()
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				DLVRR_DT	= NOW()
+		]]>
+	</update>
+
+	<!-- 결재양식에 대한 마지막 결재선 정보를 조회한다. -->
+	<!-- <select id="DraftingDAO.selectAutoSanctnerLnList" parameterClass="CnsulVO" resultMap="mapSanctnerLn">
+		<![CDATA[
+			SELECT	A.SANCTN_ID
+					, A.SANCTN_ORDR
+					, SANCTNER_ID
+					, SANCTN_TY
+					, B.USER_NM
+					, B.ORGNZT_NM
+					, B.RSPOFC_ID
+					, B.OFCPS_NM
+					, C.OFFCS_ID
+			FROM	SP_TNSANCTNERLN A
+					, COMVNUSERMASTER B
+					, COMTNEMPLYRINFO C
+			WHERE	SANCTN_ID = (
+									SELECT	A.SANCTN_ID
+									FROM	SP_TNSANCTN A
+											, SP_TNCNSUL B
+									WHERE	A.REGISTER_ID = #applcntId#
+									AND		A.SANCTN_ID = B.SANCTN_ID
+									AND		B.CNSUL_STTUS = '04'
+									AND		B.DOC_FORM_ID = #docFormId#
+									ORDER BY A.REGIST_DT DESC
+									LIMIT 1
+								)
+			AND		A.SANCTNER_ID = B.ESNTL_ID
+			AND		B.ESNTL_ID = C.ESNTL_ID
+		]]>
+	</select> -->
+
+	<!-- 결재양식에 대한 마지막 결재 정보를 조회한다. -->
+	<select id="DraftingDAO.selectAutoSanctn" parameterClass="CnsulVO" resultClass="String">
+		<![CDATA[
+			SELECT	A.SANCTN_ID
+			FROM	SP_TNSANCTN A
+					, SP_TNCNSUL B
+			WHERE	A.REGISTER_ID = #applcntId#
+			AND		A.SANCTN_ID = B.SANCTN_ID
+			AND		B.DOC_FORM_ID = #docFormId#
+			ORDER BY A.REGIST_DT DESC
+			LIMIT 1
+		]]>
+	</select>
+
+	<!-- 16.11.07 공문접수양식과 공문시행양식 문서번호 생성 번경(부서명-0-번호) -->
+	<select id="DraftingDAO.selectCnsulDocNo" parameterClass="CnsulVO" resultClass="CnsulVO">
+		<![CDATA[
+			SELECT	CONCAT(T.DOC_NO, IF(T.DOC_NO IS NULL, NULL, CONCAT('(', YEAR(NOW()), ')') ))	AS docNo
+					, IF(T.DOC_NO IS NULL, NULL, YEAR(NOW()) )										AS docNoYear
+					, SUBSTRING_INDEX(T.DOC_NO, '-', -1) 											AS docNoSeq
+			FROM	(
+					SELECT	IF(
+								COUNT(*) > 1, NULL,
+								IF(
+									(SELECT COUNT(*) FROM SP_TNCNSUL WHERE CNSUL_ID = #cnsulId# AND DOC_FORM_ID IN (SELECT DOC_FORM_ID FROM SP_TNDOCFORM WHERE FORM_TY IN ('FORM02', 'FORM05') )) > 0
+									, (
+										SELECT  CONCAT(
+													IFNULL(B.FORM_SJ, (SELECT FORM_SJ FROM SP_TNDOCFORM WHERE DOC_FORM_ID = (SELECT DOC_FORM_ID FROM SP_TNCNSUL WHERE CNSUL_ID = #cnsulId#) LIMIT 1))
+													, '-', IFNULL(MAX(A.DOC_NO_SEQ), 0) + 1
+												) AS DOC_NO
+										FROM	SP_TNCNSUL A
+												, SP_TNDOCFORM B
+										WHERE 	A.DOC_FORM_ID = (SELECT DOC_FORM_ID FROM SP_TNCNSUL WHERE CNSUL_ID = #cnsulId#)
+										AND 	A.DOC_NO_YEAR = YEAR(NOW())
+										AND 	A.DOC_FORM_ID = B.DOC_FORM_ID
+									)
+									, (
+										SELECT CONCAT(T1.DOC_NO_TITLE, '-', IFNULL(MAX(T2.DOC_NO_SEQ), 0) + 1) AS DOC_NO
+										FROM
+										(
+										SELECT	IF((D.CODE_NM = '공문접수양식' OR D.CODE_NM = '공문시행양식'), CONCAT(ORGNZT_NM, '-0'), IF(D.CODE_NM = '재직증명서양식' OR D.CODE_NM = '경력증명서양식' OR D.CODE_NM = '위임장', CONCAT(YEAR(NOW())), ORGNZT_NM)) AS DOC_NO_TITLE
+										FROM	COMVNUSERMASTER A
+											, SP_TNCNSUL B
+											, SP_TNDOCFORM C
+											, COMTCCMMNDETAILCODE D
+										WHERE	A.ESNTL_ID = B.APPLCNT_ID
+										AND	B.CNSUL_ID = #cnsulId#
+										AND	B.DOC_FORM_ID = C.DOC_FORM_ID
+										AND	C.FORM_TY = D.CODE
+										AND	D.CODE_ID = 'COM101'
+										) T1 LEFT OUTER JOIN
+										(
+										SELECT	*
+										FROM	(
+												SELECT	DOC_NO_SEQ
+													, IF((D.CODE_NM = '공문접수양식' OR D.CODE_NM = '공문시행양식'), CONCAT(ORGNZT_NM, '-0'), IF(D.CODE_NM = '재직증명서양식' OR D.CODE_NM = '경력증명서양식' OR D.CODE_NM = '위임장', CONCAT(YEAR(NOW())), ORGNZT_NM)) AS DOC_NO_TITLE
+													, (SELECT MAX(FRST_REGIST_PNTTM) FROM SP_TNDEPTMVMN Z WHERE B.ESNTL_ID = Z.ESNTL_ID GROUP BY Z.ESNTL_ID) AS MV_DT
+													, A.REQST_DT
+													FROM	SP_TNCNSUL A
+														, COMVNUSERMASTER B
+														, SP_TNDOCFORM C
+														, COMTCCMMNDETAILCODE D
+													WHERE	A.APPLCNT_ID = B.ESNTL_ID
+													AND	A.DOC_FORM_ID = C.DOC_FORM_ID
+													AND	C.FORM_TY = D.CODE
+													AND	D.CODE_ID = 'COM101'
+													AND		A.DOC_NO_YEAR = YEAR(NOW())
+													AND		B.ORGNZT_ID = IF(D.CODE_NM = '재직증명서양식' OR D.CODE_NM = '경력증명서양식' OR D.CODE_NM = '위임장', B.ORGNZT_ID
+																		, (
+																			SELECT	ORGNZT_ID
+																			FROM	COMVNUSERMASTER A
+																					, SP_TNCNSUL B
+																			WHERE	A.ESNTL_ID = B.APPLCNT_ID
+																			AND		B.CNSUL_ID = #cnsulId#
+																		) )
+													AND RCVER_CNSUL_ID IS NULL
+												) T
+										WHERE	IF(T.MV_DT IS NULL, TRUE, T.REQST_DT > MV_DT)
+										) T2
+										ON T1.DOC_NO_TITLE = T2.DOC_NO_TITLE
+									)
+								)
+							) AS DOC_NO
+					FROM	SP_TNSANCTNHIST A
+							, COMVNUSERMASTER B
+					WHERE	A.CNSUL_ID = #cnsulId#
+					AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST Z WHERE Z.CNSUL_ID = A.CNSUL_ID)
+					AND		A.SANCTN_ORDR <> 0
+					AND		A.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+					AND		(A.CONFM_TY IS NULL OR A.CONFM_TY = 'R')
+					AND		B.USER_NM <> '공석'
+					AND		A.SANCTNER_ID = B.ESNTL_ID
+					) T
+		]]>
+	</select>
+	<!--
+	2020.12.21 출장쪽 변경 전
+	SELECT	CONCAT(T.DOC_NO, IF(T.DOC_NO IS NULL, NULL, CONCAT('(', YEAR(NOW()), ')') ))	AS docNo
+					, IF(T.DOC_NO IS NULL, NULL, YEAR(NOW()) )										AS docNoYear
+					, SUBSTRING_INDEX(T.DOC_NO, '-', -1) 											AS docNoSeq
+			FROM	(
+					SELECT	IF(
+								COUNT(*) > 1, NULL,
+								(
+									SELECT CONCAT(T1.DOC_NO_TITLE, '-', IFNULL(MAX(T2.DOC_NO_SEQ), 0) + 1) AS DOC_NO
+									FROM
+									(
+									SELECT	IF((D.CODE_NM = '공문접수양식' OR D.CODE_NM = '공문시행양식'), CONCAT(ORGNZT_NM, '-0'), IF(D.CODE_NM = '재직증명서양식' OR D.CODE_NM = '경력증명서양식' OR D.CODE_NM = '위임장', CONCAT(YEAR(NOW())), ORGNZT_NM)) AS DOC_NO_TITLE
+									FROM	COMVNUSERMASTER A
+										, SP_TNCNSUL B
+										, SP_TNDOCFORM C
+										, COMTCCMMNDETAILCODE D
+									WHERE	A.ESNTL_ID = B.APPLCNT_ID
+									AND	B.CNSUL_ID = #cnsulId#
+									AND	B.DOC_FORM_ID = C.DOC_FORM_ID
+									AND	C.FORM_TY = D.CODE
+									AND	D.CODE_ID = 'COM101'
+									) T1 LEFT OUTER JOIN
+									(
+									SELECT	*
+									FROM	(
+											SELECT	DOC_NO_SEQ
+												, IF((D.CODE_NM = '공문접수양식' OR D.CODE_NM = '공문시행양식'), CONCAT(ORGNZT_NM, '-0'), IF(D.CODE_NM = '재직증명서양식' OR D.CODE_NM = '경력증명서양식' OR D.CODE_NM = '위임장', CONCAT(YEAR(NOW())), ORGNZT_NM)) AS DOC_NO_TITLE
+												, (SELECT MAX(FRST_REGIST_PNTTM) FROM SP_TNDEPTMVMN Z WHERE B.ESNTL_ID = Z.ESNTL_ID GROUP BY Z.ESNTL_ID) AS MV_DT
+												, A.REQST_DT
+												FROM	SP_TNCNSUL A
+													, COMVNUSERMASTER B
+													, SP_TNDOCFORM C
+													, COMTCCMMNDETAILCODE D
+												WHERE	A.APPLCNT_ID = B.ESNTL_ID
+												AND	A.DOC_FORM_ID = C.DOC_FORM_ID
+												AND	C.FORM_TY = D.CODE
+												AND	D.CODE_ID = 'COM101'
+												AND		A.DOC_NO_YEAR = YEAR(NOW())
+												AND		B.ORGNZT_ID = IF(D.CODE_NM = '재직증명서양식' OR D.CODE_NM = '경력증명서양식' OR D.CODE_NM = '위임장', B.ORGNZT_ID
+																	, (
+																		SELECT	ORGNZT_ID
+																		FROM	COMVNUSERMASTER A
+																				, SP_TNCNSUL B
+																		WHERE	A.ESNTL_ID = B.APPLCNT_ID
+																		AND		B.CNSUL_ID = #cnsulId#
+																	) )
+												AND RCVER_CNSUL_ID IS NULL
+											) T
+									WHERE	IF(T.MV_DT IS NULL, TRUE, T.REQST_DT > MV_DT)
+									) T2
+									ON T1.DOC_NO_TITLE = T2.DOC_NO_TITLE
+								)
+							) AS DOC_NO
+					FROM	SP_TNSANCTNHIST A
+							, COMVNUSERMASTER B
+					WHERE	A.CNSUL_ID = #cnsulId#
+					AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST Z WHERE Z.CNSUL_ID = A.CNSUL_ID)
+					AND		A.SANCTN_ORDR <> 0
+					AND		A.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+					AND		(A.CONFM_TY IS NULL OR A.CONFM_TY = 'R')
+					AND		B.USER_NM <> '공석'
+					AND		A.SANCTNER_ID = B.ESNTL_ID
+					) T
+
+	 -->
+	<!-- 공문과 일반기안 같은 번호 시
+			SELECT	T.DOC_NO									AS docNo
+					, IF(T.DOC_NO IS NULL, NULL, YEAR(NOW()) )	AS docNoYear
+					, SUBSTRING_INDEX(T.DOC_NO, '-', -1) 		AS docNoSeq
+			FROM	(
+					SELECT	IF(
+								COUNT(*) > 1, NULL,
+								(
+									SELECT	CONCAT(
+													(
+														SELECT	ORGNZT_NM
+														FROM	COMVNUSERMASTER A
+																, SP_TNCNSUL B
+														WHERE	A.ESNTL_ID = B.APPLCNT_ID
+														AND		B.CNSUL_ID = #cnsulId#
+													)
+													, '-', IFNULL(MAX(DOC_NO_SEQ), 0) + 1
+												) AS DOC_NO
+									FROM	SP_TNCNSUL A
+											, COMVNUSERMASTER B
+									WHERE	A.APPLCNT_ID = B.ESNTL_ID
+									AND		A.DOC_NO_YEAR = YEAR(NOW())
+									AND		B.ORGNZT_ID = (
+															SELECT	ORGNZT_ID
+															FROM	COMVNUSERMASTER A
+																	, SP_TNCNSUL B
+															WHERE	A.ESNTL_ID = B.APPLCNT_ID
+															AND		B.CNSUL_ID = #cnsulId#
+														)
+								)
+							) AS DOC_NO
+					FROM	SP_TNSANCTNHIST A
+					WHERE	A.CNSUL_ID = #cnsulId#
+					AND		A.HIST_ORDR = (SELECT MAX(HIST_ORDR) FROM SP_TNSANCTNHIST Z WHERE Z.CNSUL_ID = A.CNSUL_ID)
+					AND		A.SANCTN_ORDR <> 0
+					AND		A.SANCTN_TY IN ('SANCTNER', 'SPPRTR')
+					AND		(A.CONFM_TY IS NULL OR A.CONFM_TY = 'R')
+					) T
+	 -->
+
+	<select id="DraftingDAO.selectCnsulDocNoNaming" parameterClass="CnsulVO" resultClass="CnsulVO">
+		<![CDATA[
+			SELECT	T.DOC_NO								AS docNo
+					, YEAR(NOW())							AS docNoYear
+					, SUBSTRING_INDEX(T.DOC_NO, '-', -1) 	AS docNoSeq
+			FROM	(
+					SELECT	IF(
+								COUNT(*) > 1, '',
+								(
+									SELECT	CONCAT(
+												#docNo#
+												, '-', IFNULL(MAX(DOC_NO_SEQ), 0) + 1
+											) AS DOC_NO
+									FROM	SP_TNCNSUL A
+									WHERE	A.DOC_NO_YEAR = YEAR(NOW())
+									AND		SUBSTRING_INDEX(A.DOC_NO, '-', 1) =  #docNo#
+								)
+							) AS DOC_NO
+					) T
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE	FROM SP_TNCNSUL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<select	id="DraftingDAO.selectDraftingTargetData" parameterClass="HashMap" resultClass="HashMap" remapResults="true">
+		<![CDATA[
+		/* 연계테이블 조회 */
+			$sql$
+			#seq#
+			LIMIT 1
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectMainApprovalCnt" parameterClass="CnsulVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(A.CNSUL_ID)
+			FROM	SP_TNCNSUL A
+					, COMVNUSERMASTER D
+			WHERE	A.APPLCNT_ID IN (
+										SELECT	CTS_ESNTL_ID
+										FROM	SP_TNCTS
+										WHERE	ESNTL_ID = #applcntId#
+										UNION
+										SELECT	#applcntId#
+									)
+			AND		A.APPLCNT_ID = D.ESNTL_ID
+		]]>
+			<isNotEmpty prepend="AND" property="cnsulSttus">
+				A.CNSUL_STTUS = #cnsulSttus#
+			</isNotEmpty>
+	</select>
+
+	<resultMap id="mapMainCnsulList" class="CnsulVO">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="sanctnId" column="SANCTN_ID"/>
+		<result property="atchFileId" column="ATCH_FILE_ID"/>
+		<result property="cnsulSj" column="CNSUL_SJ"/>
+		<result property="applcntId" column="APPLCNT_ID"/>
+		<result property="reqstDt" column="REQST_DT"/>
+		<result property="cnsulSttus" column="CNSUL_STTUS"/>
+		<result property="docFormId" column="DOC_FORM_ID"/>
+		<result property="knwldgCnrsAt" column="KNWLDG_CNRS_AT"/>
+		<result property="transusrId" column="TRANSUSR_ID"/>
+		<result property="transDt" column="TRANS_DT"/>
+		<result property="docNo" column="DOC_NO"/>
+		<result property="docFormVO.tableName" column="TABLE_NAME"/>
+		<result property="docFormVO.formSj" column="FORM_SJ"/>
+		<result property="docFormVO.formTy" column="FORM_TY"/>
+		<result property="loginVO.name" column="USER_NM"/>
+		<result property="loginVO.orgnztNm" column="ORGNZT_NM"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectMainApprovalList" parameterClass="CnsulVO" resultMap="mapMainCnsulList">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, SANCTN_ID
+					, A.ATCH_FILE_ID
+					, CNSUL_SJ
+					, APPLCNT_ID
+					, REQST_DT
+					, CNSUL_STTUS
+					, A.DOC_FORM_ID
+					, KNWLDG_CNRS_AT
+					, TRANSUSR_ID
+					, TRANS_DT
+					, DOC_NO
+					, B.TABLE_NAME
+					, B.FORM_SJ
+					, B.FORM_TY
+					, C.ORGNZT_NM
+					, C.USER_NM
+					, A.BASIS_DOC
+			FROM	SP_TNCNSUL A
+					, SP_TNDOCFORM B
+					, COMVNUSERMASTER C
+			WHERE	A.APPLCNT_ID IN (
+									SELECT	CTS_ESNTL_ID
+									FROM	SP_TNCTS
+									WHERE	ESNTL_ID = #applcntId#
+									UNION
+									SELECT	#applcntId#
+									)
+			AND		A.DOC_FORM_ID = B.DOC_FORM_ID
+			AND		A.APPLCNT_ID = C.ESNTL_ID
+		]]>
+			<isNotEmpty prepend="AND" property="cnsulSttus">
+				A.CNSUL_STTUS = #cnsulSttus#
+			</isNotEmpty>
+		<![CDATA[
+			ORDER BY REQST_DT DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+
+	<!--///////////////////// 	폼양식 ///////////////////-->
+
+	<select id="DraftingDAO.selectDocFormCnsulAndRecver" parameterClass="CnsulVO" resultClass="String">
+		<![CDATA[
+			SELECT	FORM_SJ
+			FROM 	SP_TNCNSUL A
+				, SP_TNDOCFORM B
+			WHERE	A.DOC_FORM_ID = B.DOC_FORM_ID
+			AND	CNSUL_ID = (
+						SELECT	IF(
+								RCVER_CNSUL_ID IS NULL
+								, CNSUL_ID
+								, RCVER_CNSUL_ID
+							) AS CNSUL_ID
+						FROM 	SP_TNCNSUL
+						WHERE	CNSUL_ID = #cnsulId#
+					)
+		]]>
+	</select>
+
+
+	<delete id="DraftingDAO.deleteDtCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNDTCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertDtCnsul" parameterClass="DtCnsul">
+		<![CDATA[
+			INSERT INTO SP_TNDTCNSUL
+			(
+				CNSUL_ID
+				, BUDGET_TY
+				, BUDGET_CN
+				, ROUTE
+				, REPORT_CN
+				, PARTICIPANT_CN
+				, DATE_CN
+				, LOCATION_CN
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #budgetTy#
+				, #budgetCn#
+				, #route#
+				, #reportCn#
+				, #participantCn#
+				, #dateCn#
+				, #locationCn#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				BUDGET_TY = #budgetTy#
+				, BUDGET_CN = #budgetCn#
+				, ROUTE = #route#
+				, REPORT_CN = #reportCn#
+				, PARTICIPANT_CN = #participantCn#
+				, DATE_CN = #dateCn#
+				, LOCATION_CN = #locationCn#
+		]]>
+	</update>
+
+	<insert id="DraftingDAO.insertDtCnsulDetail" parameterClass="DtCnsulDetail">
+		<![CDATA[
+			INSERT INTO SP_TNDTCNSULDETAIL
+			(
+				CNSUL_ID
+				, ESNTL_ID
+				, DT_PURPOSE
+				, SDATE
+				, EDATE
+				, DT_LOCATION
+				, TRANS
+				, TRANS_SUB
+				, DT_HOUSE
+				, TRANS_COST
+				, DAY_COST
+				, HOUSE_COST
+				, EAT_COST
+				, TOTAL_COST
+				, REG_NUM
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #esntlId#
+				, #dtPurpose#
+				, #sDate#
+				, #eDate#
+				, #dtLocation#
+				, #trans#
+				, #transSub#
+				, #dtHouse#
+				, #transCost#
+				, #dayCost#
+				, #houseCost#
+				, #eatCost#
+				, #totalCost#
+				, #regNum#
+			)
+		]]>
+	</insert>
+
+	<delete id="DraftingDAO.deleteDtCnsulDetail" parameterClass="DtCnsul">
+		<![CDATA[
+			DELETE 	FROM SP_TNDTCNSULDETAIL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<resultMap id="mapDtCnsul" class="DtCnsul">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="budgetTy" column="BUDGET_TY"/>
+		<result property="budgetCn" column="BUDGET_CN"/>
+		<result property="route" column="ROUTE"/>
+		<result property="reportCn" column="REPORT_CN"/>
+		<result property="participantCn" column="PARTICIPANT_CN"/>
+		<result property="dateCn" column="DATE_CN"/>
+		<result property="locationCn" column="LOCATION_CN"/>
+		<result property="dtCnsulDetailList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectDtCnsulDetailList"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectDtCnsul" parameterClass="CnsulVO" resultMap="mapDtCnsul">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, BUDGET_TY
+					, BUDGET_CN
+					, ROUTE
+					, REPORT_CN
+					, PARTICIPANT_CN
+					, DATE_CN
+					, LOCATION_CN
+			FROM	SP_TNDTCNSUL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</select>
+	<select id="DraftingDAO.selectDtCnsulDetailList" parameterClass="CnsulVO" resultClass="DtCnsulDetail">
+		<![CDATA[
+			SELECT	CNSUL_ID		AS cnsulId
+					, A.ESNTL_ID	AS esntlId
+					, DT_PURPOSE	AS dtPurpose
+					, SDATE			AS sDate
+					, EDATE			AS eDate
+					, DT_LOCATION	AS dtLocation
+					, TRANS			AS trans
+					, TRANS_SUB		AS transSub
+					, DT_HOUSE		AS dtHouse
+					, TRANS_COST	AS transCost
+					, DAY_COST		AS dayCost
+					, HOUSE_COST	AS houseCost
+					, EAT_COST		AS eatCost
+					, TOTAL_COST	AS totalCost
+					, B.USER_NM		AS userNm
+					, B.RSPOFC_NM	AS rspofcNm
+					, B.ORGNZT_NM	AS orgnztNm
+			FROM	SP_TNDTCNSULDETAIL A
+					, COMVNUSERMASTER B
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		A.ESNTL_ID = B.ESNTL_ID
+			ORDER BY REG_NUM
+		]]>
+	</select>
+
+	<!-- 복명서에 사용하기 위한 출장품의서 정보를 가져온다.(기안자와 출장자인 사람) 완료된 문서는 제외시킴, 해외출장품의서는 완료된것 -->
+	<select id="DraftingDAO.selectDtCnsulList" parameterClass="CnsulVO" resultClass="CnsulVO">
+		<![CDATA[
+		/* 복명서에 사용하기 위한 출장품의서 정보를 가져온다.(기안자와 출장자인 사람) 완료된 문서는 제외시킴, 해외출장품의서는 완료된것 */
+			SELECT	*
+			FROM	(
+					SELECT	A.CNSUL_ID		AS cnsulId
+							, A.CNSUL_SJ	AS cnsulSj
+							, A.REQST_DT	AS reqstDt
+							, '국내'		AS cmd
+					FROM 	SP_TNCNSUL A
+							, SP_TNDTCNSUL B
+							, SP_TNDTCNSULDETAIL C
+					WHERE	A.CNSUL_ID = B.CNSUL_ID
+					AND		A.CNSUL_STTUS IN ('05', '06')
+					AND		B.CNSUL_ID = C.CNSUL_ID
+					AND		(
+								A.APPLCNT_ID IN (
+											SELECT	CTS_ESNTL_ID
+											FROM	SP_TNCTS
+											WHERE	ESNTL_ID = #applcntId#
+											UNION
+											SELECT	#applcntId#
+										)
+								OR C.ESNTL_ID IN (
+											SELECT	CTS_ESNTL_ID
+											FROM	SP_TNCTS
+											WHERE	ESNTL_ID = #applcntId#
+											UNION
+											SELECT	#applcntId#
+										)
+							)
+					UNION ALL
+					SELECT	A.CNSUL_ID		AS cnsulId
+							, A.CNSUL_SJ	AS cnsulSj
+							, A.REQST_DT	AS reqstDt
+							, '해외'		AS cmd
+					FROM 	SP_TNCNSUL A
+							, SP_TNBTCNSUL B
+					WHERE	A.CNSUL_ID = B.CNSUL_ID
+					AND		A.CNSUL_STTUS = '04'
+					AND		(
+								A.APPLCNT_ID IN (
+											SELECT	CTS_ESNTL_ID
+											FROM	SP_TNCTS
+											WHERE	ESNTL_ID = #applcntId#
+											UNION
+											SELECT	#applcntId#
+										)
+								OR B.ESNTL_ID IN (
+											SELECT	CTS_ESNTL_ID
+											FROM	SP_TNCTS
+											WHERE	ESNTL_ID = #applcntId#
+											UNION
+											SELECT	#applcntId#
+										)
+							)
+					) T
+			GROUP BY T.cnsulId
+			ORDER BY T.reqstDt DESC
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteBtResult" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNBTCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertBtResult" parameterClass="BtResult">
+		<![CDATA[
+			INSERT INTO SP_TNBTRESULT
+			(
+				CNSUL_ID
+				, REPORT_CN
+				, SPECIAL_NOTE
+				, BT_TY
+				, BT_PURPOSE
+				, BT_DATE
+				, BT_LOCATION
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #reportCn#
+				, #specialNote#
+				, #btTy#
+				, #btPurpose#
+				, #btDate#
+				, #btLocation#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				REPORT_CN = #reportCn#
+				, SPECIAL_NOTE = #specialNote#
+				, BT_TY = #btTy#
+				, BT_PURPOSE = #btPurpose#
+				, BT_DATE = #btDate#
+				, BT_LOCATION = #btLocation#
+		]]>
+	</update>
+
+	<insert id="DraftingDAO.insertBtResultDetail" parameterClass="BtResultDetail">
+		<![CDATA[
+			INSERT INTO SP_TNBTRESULTDETAIL
+			(
+				CNSUL_ID
+				, ESNTL_ID
+				, REG_NUM
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #esntlId#
+				, #regNum#
+			)
+		]]>
+	</insert>
+
+	<delete id="DraftingDAO.deleteBtResultDetail" parameterClass="BtResult">
+		<![CDATA[
+			DELETE 	FROM SP_TNBTRESULTDETAIL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<resultMap id="mapBtResult" class="BtResult">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="reportCn" column="REPORT_CN"/>
+		<result property="specialNote" column="SPECIAL_NOTE"/>
+		<result property="btPurpose" column="BT_PURPOSE"/>
+		<result property="btDate" column="BT_DATE"/>
+		<result property="btLocation" column="BT_LOCATION"/>
+		<result property="btTy" column="BT_TY"/>
+		<result property="btResultDetailList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectBtResultDetailList"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectBtResult" parameterClass="CnsulVO" resultMap="mapBtResult">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, REPORT_CN
+					, SPECIAL_NOTE
+					, BT_PURPOSE
+					, BT_DATE
+					, BT_LOCATION
+					, BT_TY
+			FROM	SP_TNBTRESULT
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</select>
+	<select id="DraftingDAO.selectBtResultDetailList" parameterClass="CnsulVO" resultClass="BtResultDetail">
+		<![CDATA[
+			SELECT	CNSUL_ID		AS cnsulId
+					, A.ESNTL_ID	AS esntlId
+					, B.USER_NM		AS userNm
+					, B.RSPOFC_NM	AS rspofcNm
+					, B.ORGNZT_NM	AS orgnztNm
+			FROM	SP_TNBTRESULTDETAIL A
+					, COMVNUSERMASTER B
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		A.ESNTL_ID = B.ESNTL_ID
+			ORDER BY REG_NUM
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteOtoCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNOTOCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertOtoCnsul" parameterClass="OtoCnsul">
+		<![CDATA[
+			INSERT INTO SP_TNOTOCNSUL
+			(
+				CNSUL_ID
+				, OTO_DATE
+				, ORGNZT_ID
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #otoDate#
+				, #orgnztId#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				OTO_DATE = #otoDate#
+				, ORGNZT_ID = #orgnztId#
+		]]>
+	</update>
+
+	<insert id="DraftingDAO.insertOtoCnsulDetail" parameterClass="OtoCnsulDetail">
+		<![CDATA[
+			INSERT INTO SP_TNOTOCNSULDETAIL
+			(
+				CNSUL_ID
+				, ESNTL_ID
+				, OTO_TY
+				, OTO_CN
+				, OTO_RM
+				, STIME
+				, ETIME
+				, REG_NUM
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #esntlId#
+				, #otoTy#
+				, #otoCn#
+				, #otoRm#
+				, #sTime#
+				, #eTime#
+				, #regNum#
+			)
+		]]>
+	</insert>
+
+	<delete id="DraftingDAO.deleteOtoCnsulDetail" parameterClass="OtoCnsul">
+		<![CDATA[
+			DELETE 	FROM SP_TNOTOCNSULDETAIL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<resultMap id="mapOtoCnsul" class="OtoCnsul">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="otoDate" column="OTO_DATE"/>
+		<result property="orgnztId" column="ORGNZT_ID"/>
+		<result property="orgnztNm" column="ORGNZT_NM"/>
+		<result property="otoCnsulDetailList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectOtoCnsulDetailList"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectOtoCnsul" parameterClass="CnsulVO" resultMap="mapOtoCnsul">
+		<![CDATA[
+			SELECT	A.CNSUL_ID
+					, A.OTO_DATE
+					, A.ORGNZT_ID
+					, B.ORGNZT_NM
+			FROM	SP_TNOTOCNSUL A
+					, COMTNORGNZTINFO B
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.ORGNZT_ID = B.ORGNZT_ID
+		]]>
+	</select>
+	<select id="DraftingDAO.selectOtoCnsulDetailList" parameterClass="CnsulVO" resultClass="OtoCnsulDetail">
+		<![CDATA[
+			SELECT	CNSUL_ID		AS cnsulId
+					, A.ESNTL_ID	AS esntlId
+					, B.USER_NM		AS userNm
+					, A.OTO_TY		AS otoTy
+					, A.OTO_CN		AS otoCn
+					, A.OTO_RM		AS otoRm
+					, A.STIME		AS sTime
+					, A.ETIME		AS eTime
+			FROM	SP_TNOTOCNSULDETAIL A
+					, COMVNUSERMASTER B
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		A.ESNTL_ID = B.ESNTL_ID
+			ORDER BY REG_NUM
+		]]>
+	</select>
+
+	<!-- 초과근무내역서에 사용하기 위한 초과근무명령서 정보를 가져온다. 완료된 문서만
+	(명령서 올린 사람만 내역서 작성하게 수정) -->
+	<!-- SELECT	CTS_ESNTL_ID
+	FROM	SP_TNCTS
+	WHERE	ESNTL_ID = #applcntId#
+	UNION -->
+	<!-- OR C.ESNTL_ID = #applcntId# -->
+	<select id="DraftingDAO.selectOtoCnsulList" parameterClass="CnsulVO" resultClass="CnsulVO">
+		<![CDATA[
+			SELECT	T.CNSUL_ID		AS cnsulId
+					, T.CNSUL_SJ	AS cnsulSj
+					, T.REQST_DT	AS reqstDt
+			FROM	(
+					SELECT	T.CNSUL_ID
+							, T.CNSUL_SJ
+							, T.REQST_DT
+							, D.CNSUL_ID AS TMP_CNSUL_ID
+					FROM	(
+							SELECT	A.CNSUL_ID
+									, A.CNSUL_SJ
+									, A.REQST_DT
+									, B.ORGNZT_ID
+									, B.OTO_DATE
+							FROM 	SP_TNCNSUL A
+									, SP_TNOTOCNSUL B
+									, SP_TNOTOCNSULDETAIL C
+							WHERE	A.CNSUL_ID = B.CNSUL_ID
+							AND		A.CNSUL_STTUS IN ('04')
+							AND		B.CNSUL_ID = C.CNSUL_ID
+							AND		(
+										A.APPLCNT_ID =	#applcntId#
+									)
+							GROUP BY A.CNSUL_ID
+							ORDER BY A.REQST_DT DESC
+						) T
+					LEFT OUTER JOIN
+						(
+							SELECT B.CNSUL_ID, B.BASIS_DOC
+							FROM	SP_TNOTSCNSUL A, SP_TNCNSUL B
+							WHERE	A.CNSUL_ID = B.CNSUL_ID
+						) D
+						ON D.BASIS_DOC = T.CNSUL_ID
+				) T
+			WHERE T.TMP_CNSUL_ID IS NULL
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteOtsCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNOTSCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertOtsCnsul" parameterClass="OtsCnsul">
+		<![CDATA[
+			INSERT INTO SP_TNOTSCNSUL
+			(
+				CNSUL_ID
+				, OTS_DATE
+				, ORGNZT_ID
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #otsDate#
+				, #orgnztId#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				OTS_DATE = #otsDate#
+				, ORGNZT_ID = #orgnztId#
+		]]>
+	</update>
+
+	<insert id="DraftingDAO.insertOtsCnsulDetail" parameterClass="OtsCnsulDetail">
+		<![CDATA[
+			INSERT INTO SP_TNOTSCNSULDETAIL
+			(
+				CNSUL_ID
+				, ESNTL_ID
+				, OTS_TY
+				, OTS_CN
+				, OTS_RM
+				, STIME
+				, ETIME
+				, REG_NUM
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #esntlId#
+				, #otsTy#
+				, #otsCn#
+				, #otsRm#
+				, #sTime#
+				, #eTime#
+				, #regNum#
+			)
+		]]>
+	</insert>
+
+	<delete id="DraftingDAO.deleteOtsCnsulDetail" parameterClass="OtsCnsul">
+		<![CDATA[
+			DELETE 	FROM SP_TNOTSCNSULDETAIL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<resultMap id="mapOtsCnsul" class="OtsCnsul">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="otsDate" column="OTS_DATE"/>
+		<result property="orgnztId" column="ORGNZT_ID"/>
+		<result property="orgnztNm" column="ORGNZT_NM"/>
+		<result property="otsCnsulDetailList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectOtsCnsulDetailList"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectOtsCnsul" parameterClass="CnsulVO" resultMap="mapOtsCnsul">
+		<![CDATA[
+			SELECT	A.CNSUL_ID
+					, A.OTS_DATE
+					, A.ORGNZT_ID
+					, B.ORGNZT_NM
+			FROM	SP_TNOTSCNSUL A
+					, COMTNORGNZTINFO B
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.ORGNZT_ID = B.ORGNZT_ID
+		]]>
+	</select>
+	<select id="DraftingDAO.selectOtsCnsulDetailList" parameterClass="CnsulVO" resultClass="OtsCnsulDetail">
+		<![CDATA[
+			SELECT	CNSUL_ID		AS cnsulId
+					, A.ESNTL_ID	AS esntlId
+					, B.USER_NM		AS userNm
+					, A.OTS_TY		AS otsTy
+					, A.OTS_CN		AS otsCn
+					, A.OTS_RM		AS otsRm
+					, A.STIME		AS sTime
+					, A.ETIME		AS eTime
+			FROM	SP_TNOTSCNSULDETAIL A
+					, COMVNUSERMASTER B
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		A.ESNTL_ID = B.ESNTL_ID
+			ORDER BY REG_NUM
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteErCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNERCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertErCnsul" parameterClass="ErCnsul">
+		<![CDATA[
+			INSERT INTO SP_TNERCNSUL
+			(
+				CNSUL_ID
+				, ER_SJ
+				, ER_NM
+				, CONTRACT_DATE
+				, ER_MONEY1
+				, ER_MONEY2
+				, ER_SDATE
+				, ER_EDATE
+				, COMPLETE_DATE
+				, ETC
+				, YEAR
+				, MONTH
+				, DAY
+				, ER_RATE
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #erSj#
+				, #erNm#
+				, #contractDate#
+				, #erMoney1#
+				, #erMoney2#
+				, #erSDate#
+				, #erEDate#
+				, #completeDate#
+				, #etc#
+				, #year#
+				, #month#
+				, #day#
+				, #erRate#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				ER_SJ = #erSj#
+				, ER_NM = #erNm#
+				, CONTRACT_DATE = #contractDate#
+				, ER_MONEY1 = #erMoney1#
+				, ER_MONEY2 = #erMoney2#
+				, ER_SDATE = #erSDate#
+				, ER_EDATE = #erEDate#
+				, COMPLETE_DATE = #completeDate#
+				, ETC = #etc#
+				, YEAR = #year#
+				, MONTH = #month#
+				, DAY = #day#
+				, ER_RATE = #erRate#
+		]]>
+	</update>
+
+	<resultMap id="mapErCnsul" class="ErCnsul">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="erSj" column="ER_SJ"/>
+		<result property="erNm" column="ER_NM"/>
+		<result property="contractDate" column="CONTRACT_DATE"/>
+		<result property="erMoney1" column="ER_MONEY1"/>
+		<result property="erMoney2" column="ER_MONEY2"/>
+		<result property="erSDate" column="ER_SDATE"/>
+		<result property="erEDate" column="ER_EDATE"/>
+		<result property="completeDate" column="COMPLETE_DATE"/>
+		<result property="etc" column="ETC"/>
+		<result property="year" column="YEAR"/>
+		<result property="month" column="MONTH"/>
+		<result property="day" column="DAY"/>
+		<result property="erRate" column="ER_RATE"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectErCnsul" parameterClass="CnsulVO" resultMap="mapErCnsul">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, ER_SJ
+					, ER_NM
+					, CONTRACT_DATE
+					, ER_MONEY1
+					, ER_MONEY2
+					, ER_SDATE
+					, ER_EDATE
+					, COMPLETE_DATE
+					, ETC
+					, YEAR
+					, MONTH
+					, DAY
+					, ER_RATE
+			FROM	SP_TNERCNSUL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteEduCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNEDUCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertEduCnsul" parameterClass="EduCnsul">
+		<![CDATA[
+			INSERT INTO SP_TNEDUCNSUL
+			(
+				CNSUL_ID
+				, EDU_SJ
+				, EDU_DATE
+				, LOCATION
+				, SUPER_NM
+				, EDU_MONEY
+				, BUDGET_CN
+				, RETURN_CN
+				, RETURN_MONEY
+				, EDU_REASON
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #eduSj#
+				, #eduDate#
+				, #location#
+				, #superNm#
+				, #eduMoney#
+				, #budgetCn#
+				, #returnCn#
+				, #returnMoney#
+				, #eduReason#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				EDU_SJ = #eduSj#
+				, EDU_DATE = #eduDate#
+				, LOCATION = #location#
+				, SUPER_NM = #superNm#
+				, EDU_MONEY = #eduMoney#
+				, BUDGET_CN = #budgetCn#
+				, RETURN_CN = #returnCn#
+				, RETURN_MONEY = #returnMoney#
+				, EDU_REASON = #eduReason#
+		]]>
+	</update>
+
+	<insert id="DraftingDAO.insertEduCnsulDetail" parameterClass="EduCnsulDetail">
+		<![CDATA[
+			INSERT INTO SP_TNEDUCNSULDETAIL
+			(
+				CNSUL_ID
+				, ESNTL_ID
+				, REG_NUM
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #esntlId#
+				, #regNum#
+			)
+		]]>
+	</insert>
+
+	<delete id="DraftingDAO.deleteEduCnsulDetail" parameterClass="EduCnsul">
+		<![CDATA[
+			DELETE 	FROM SP_TNEDUCNSULDETAIL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<resultMap id="mapEduCnsul" class="EduCnsul">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="eduSj" column="EDU_SJ"/>
+		<result property="eduDate" column="EDU_DATE"/>
+		<result property="location" column="LOCATION"/>
+		<result property="superNm" column="SUPER_NM"/>
+		<result property="eduMoney" column="EDU_MONEY"/>
+		<result property="budgetCn" column="BUDGET_CN"/>
+		<result property="returnCn" column="RETURN_CN"/>
+		<result property="returnMoney" column="RETURN_MONEY"/>
+		<result property="eduReason" column="EDU_REASON"/>
+
+		<result property="eduCnsulDetailList" column="{cnsulId=CNSUL_ID}" select="DraftingDAO.selectEduCnsulDetailList"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectEduCnsul" parameterClass="CnsulVO" resultMap="mapEduCnsul">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, EDU_SJ
+					, EDU_DATE
+					, LOCATION
+					, SUPER_NM
+					, EDU_MONEY
+					, BUDGET_CN
+					, RETURN_CN
+					, RETURN_MONEY
+					, EDU_REASON
+			FROM	SP_TNEDUCNSUL
+			WHERE	CNSUL_ID = #cnsulId#
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectEduCnsulDetailList" parameterClass="CnsulVO" resultClass="EduCnsulDetail">
+		<![CDATA[
+			SELECT	CNSUL_ID		AS cnsulId
+					, A.ESNTL_ID	AS esntlId
+					, B.USER_NM		AS userNm
+					, B.RSPOFC_NM	AS rspofcNm
+					, B.ORGNZT_NM	AS orgnztNm
+			FROM	SP_TNEDUCNSULDETAIL A
+					, COMVNUSERMASTER B
+			WHERE	CNSUL_ID = #cnsulId#
+			AND		A.ESNTL_ID = B.ESNTL_ID
+			ORDER BY REG_NUM
+		]]>
+	</select>
+
+	<delete id="DraftingDAO.deleteBtCnsul" parameterClass="CnsulVO">
+		<![CDATA[
+			DELETE FROM SP_TNBTCNSUL
+			WHERE CNSUL_ID = #cnsulId#
+		]]>
+	</delete>
+
+	<update id="DraftingDAO.insertBtCnsul" parameterClass="BtCnsul">
+		<![CDATA[
+			INSERT INTO SP_TNBTCNSUL
+			(
+				CNSUL_ID
+				, ESNTL_ID
+				, BUDGET_TY
+				, BUDGET_CN
+				, BT_LOCATION
+				, BT_PURPOSE
+				, SDATE
+				, EDATE
+				, BT_SCHEDULE
+				, B_TICKET_COST
+				, B_TRANS_COST
+				, B_DAY_COST
+				, B_HOUSE_COST
+				, B_EAT_COST
+				, B_PLAY_COST
+				, A_TICKET_COST
+				, A_TRANS_COST
+				, A_DAY_COST
+				, A_HOUSE_COST
+				, A_EAT_COST
+				, A_PLAY_COST
+				, A_TOTAL_COST
+			)
+			VALUES
+			(
+				#cnsulId#
+				, #esntlId#
+				, #budgetTy#
+				, #budgetCn#
+				, #btLocation#
+				, #btPurpose#
+				, #sDate#
+				, #eDate#
+				, #btSchedule#
+				, #bTicketCost#
+				, #bTransCost#
+				, #bDayCost#
+				, #bHouseCost#
+				, #bEatCost#
+				, #bPlayCost#
+				, #aTicketCost#
+				, #aTransCost#
+				, #aDayCost#
+				, #aHouseCost#
+				, #aEatCost#
+				, #aPlayCost#
+				, #aTotalCost#
+			)
+			ON DUPLICATE KEY
+			UPDATE
+				BUDGET_TY = #budgetTy#
+				, BUDGET_CN = #budgetCn#
+				, BT_LOCATION = #btLocation#
+				, BT_PURPOSE = #btPurpose#
+				, SDATE = #sDate#
+				, EDATE = #eDate#
+				, BT_SCHEDULE = #btSchedule#
+				, B_TICKET_COST = #bTicketCost#
+				, B_TRANS_COST = #bTransCost#
+				, B_DAY_COST = #bDayCost#
+				, B_HOUSE_COST = #bHouseCost#
+				, B_EAT_COST = #bEatCost#
+				, B_PLAY_COST = #bPlayCost#
+				, A_TICKET_COST = #aTicketCost#
+				, A_TRANS_COST = #aTransCost#
+				, A_DAY_COST = #aDayCost#
+				, A_HOUSE_COST = #aHouseCost#
+				, A_EAT_COST = #aEatCost#
+				, A_PLAY_COST = #aPlayCost#
+				, A_TOTAL_COST = #aTotalCost#
+		]]>
+	</update>
+
+	<resultMap id="mapBtCnsul" class="BtCnsul">
+		<result property="cnsulId" column="CNSUL_ID"/>
+		<result property="esntlId" column="ESNTL_ID"/>
+		<result property="userNm" column="USER_NM"/>
+		<result property="orgnztNm" column="ORGNZT_NM"/>
+		<result property="rspofcNm" column="RSPOFC_NM"/>
+		<result property="budgetTy" column="BUDGET_TY"/>
+		<result property="budgetCn" column="BUDGET_CN"/>
+		<result property="btLocation" column="BT_LOCATION"/>
+		<result property="btPurpose" column="BT_PURPOSE"/>
+		<result property="sDate" column="SDATE"/>
+		<result property="eDate" column="EDATE"/>
+		<result property="btSchedule" column="BT_SCHEDULE"/>
+		<result property="bTicketCost" column="B_TICKET_COST"/>
+		<result property="bTransCost" column="B_TRANS_COST"/>
+		<result property="bDayCost" column="B_DAY_COST"/>
+		<result property="bHouseCost" column="B_HOUSE_COST"/>
+		<result property="bEatCost" column="B_EAT_COST"/>
+		<result property="bPlayCost" column="B_PLAY_COST"/>
+		<result property="aTicketCost" column="A_TICKET_COST"/>
+		<result property="aTransCost" column="A_TRANS_COST"/>
+		<result property="aDayCost" column="A_DAY_COST"/>
+		<result property="aHouseCost" column="A_HOUSE_COST"/>
+		<result property="aEatCost" column="A_EAT_COST"/>
+		<result property="aPlayCost" column="A_PLAY_COST"/>
+		<result property="aTotalCost" column="A_TOTAL_COST"/>
+	</resultMap>
+
+	<select id="DraftingDAO.selectBtCnsul" parameterClass="CnsulVO" resultMap="mapBtCnsul">
+		<![CDATA[
+			SELECT	CNSUL_ID
+					, A.ESNTL_ID
+					, BUDGET_TY
+					, BUDGET_CN
+					, BT_LOCATION
+					, BT_PURPOSE
+					, SDATE
+					, EDATE
+					, BT_SCHEDULE
+					, B_TICKET_COST
+					, B_TRANS_COST
+					, B_DAY_COST
+					, B_HOUSE_COST
+					, B_EAT_COST
+					, B_PLAY_COST
+					, A_TICKET_COST
+					, A_TRANS_COST
+					, A_DAY_COST
+					, A_HOUSE_COST
+					, A_EAT_COST
+					, A_PLAY_COST
+					, A_TOTAL_COST
+					, B.USER_NM
+					, B.ORGNZT_NM
+					, B.RSPOFC_NM
+			FROM	SP_TNBTCNSUL A
+					, COMVNUSERMASTER B
+			WHERE	A.CNSUL_ID = #cnsulId#
+			AND		A.ESNTL_ID = B.ESNTL_ID
+		]]>
+	</select>
+
+	<!-- 프로필에서 사용하는 국내출장정보 -->
+	<select id="DraftingDAO.selectDtCnsulProfile" parameterClass="String" resultClass="hashmap">
+		<![CDATA[
+			SELECT	DT_PURPOSE
+					, DT_LOCATION
+					, SDATE
+					, EDATE
+			FROM 	SP_TNCNSUL A
+					, SP_TNDTCNSUL B
+					, SP_TNDTCNSULDETAIL C
+			WHERE	A.CNSUL_STTUS = '04'
+			AND		A.CNSUL_ID = B.CNSUL_ID
+			AND		B.CNSUL_ID = C.CNSUL_ID
+			AND		C.ESNTL_ID IN (
+									SELECT	CTS_ESNTL_ID
+									FROM	SP_TNCTS
+									WHERE	ESNTL_ID = #esntlId#
+									UNION
+									SELECT	#esntlId#
+								)
+			AND LEFT(SDATE, 4) = LEFT(NOW(), 4)
+			GROUP BY A.CNSUL_ID
+			ORDER BY A.REQST_DT DESC
+		]]>
+	</select>
+
+	<!-- 프로필에서 사용하는 해외출장정보 -->
+	<select id="DraftingDAO.selectBtCnsulProfile" parameterClass="String" resultClass="hashmap">
+		<![CDATA[
+			SELECT	BT_PURPOSE
+					, BT_LOCATION
+					, SDATE
+					, EDATE
+			FROM 	SP_TNCNSUL A
+					, SP_TNBTCNSUL B
+			WHERE	A.CNSUL_STTUS = '04'
+			AND		A.CNSUL_ID = B.CNSUL_ID
+			AND		B.ESNTL_ID IN (
+									SELECT	CTS_ESNTL_ID
+									FROM	SP_TNCTS
+									WHERE	ESNTL_ID = #esntlId#
+									UNION
+									SELECT	#esntlId#
+								)
+			AND LEFT(SDATE, 4) = LEFT(NOW(), 4)
+			GROUP BY A.CNSUL_ID
+			ORDER BY A.REQST_DT DESC
+		]]>
+	</select>
+
+	<!-- 프로필에서 사용하는 초과근무정보(현재년도만 표시되게 수정함) -->
+	<select id="DraftingDAO.selectOtoCnsulProfile" parameterClass="String" resultClass="hashmap">
+		<![CDATA[
+			SELECT	OTO_TY
+					, OTO_CN
+					, STIME
+					, ETIME
+					, OTO_DATE
+					, TIMESTAMPDIFF(MINUTE, CONCAT(OTO_DATE, ' ', STIME), CONCAT(OTO_DATE, ' ', ETIME)) DIFF
+			FROM 	SP_TNCNSUL A
+					, SP_TNOTOCNSUL B
+					, SP_TNOTOCNSULDETAIL C
+			WHERE	A.CNSUL_STTUS = '04'
+			AND		A.CNSUL_ID = B.CNSUL_ID
+			AND		B.CNSUL_ID = C.CNSUL_ID
+			AND		C.ESNTL_ID IN (
+									SELECT	CTS_ESNTL_ID
+									FROM	SP_TNCTS
+									WHERE	ESNTL_ID = #esntlId#
+									UNION
+									SELECT	#esntlId#
+								)
+			AND LEFT(OTO_DATE, 4) = LEFT(NOW(), 4)
+			GROUP BY A.CNSUL_ID
+			ORDER BY A.REQST_DT DESC
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectAdminHiddenForOrgnzt" parameterClass="String" resultClass="LoginVO">
+		<![CDATA[
+		/* 사용자에 겸직 및 본인 부서 아이디 및 이름 조회(관리자) */
+			SELECT	ORGNZT_ID	AS orgnztId
+					, ORGNZT_NM	AS orgnztNm
+			FROM	COMVNUSERMASTER
+			WHERE 	AUTHOR_CHECK_HIDDEN_DOC(ESNTL_ID, #esntlId#)
+			AND		USER_SE = 'USR'
+			GROUP BY ORGNZT_ID
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectAuthorCheckHiddenForOrgnzt" parameterClass="String" resultClass="LoginVO">
+		<![CDATA[
+		/* 사용자에 겸직 및 본인 부서 아이디 및 이름 조회 */
+			SELECT	A.ORGNZT_ID	AS orgnztId
+					, A.ORGNZT_NM	AS orgnztNm
+			FROM	COMVNUSERMASTER A,
+					COMTNEMPLYRINFO B
+			WHERE 	A.ESNTL_ID = B.ESNTL_ID
+			AND 	A.ESNTL_ID IN (
+					SELECT
+							CTS_ESNTL_ID
+						FROM
+							SP_TNCTS
+						WHERE
+							ESNTL_ID =  #esntlId#
+						UNION
+						SELECT
+							 #esntlId#
+					)
+			AND		A.USER_SE = 'USR'
+			AND 	B.EMPLYR_STTUS_CODE = 'P'
+			GROUP BY A.ORGNZT_ID
+		]]>
+	</select>
+
+	<select id="DraftingDAO.selectDraftCnsul" parameterClass="String" resultClass="LoginVO">
+		<![CDATA[
+		/* 기안문서 조회 쿼리 */
+			SELECT
+				A.APPLCNTDEPT_ID AS orgnztId
+				, A.APPLCNTDEPT_NAME AS orgnztNm
+				FROM SP_TNCNSUL A
+			WHERE A.CNSUL_ID = #cnsulId#
+	]]>
+	</select>
+
+	<select id="DraftingDAO.selectDraftDate" parameterClass="String" resultClass="LoginVO">
+		<![CDATA[
+		/* 기안자정보 쿼리 */
+			SELECT
+				A.ORGNZT_ID AS orgnztId
+				, A.ORGNZT_NM AS orgnztNm
+				, A.RSPOFC_ID AS rspofcId
+				FROM COMVNUSERMASTER A LEFT JOIN COMTNEMPLYRINFO B ON A.USER_ID = B.EMPLYR_ID
+			WHERE A.ESNTL_ID = #esntlId#
+			AND B.EMPLYR_STTUS_CODE = 'P'
+	]]>
+	</select>
+</sqlMap>

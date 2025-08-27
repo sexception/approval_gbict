@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="MenuTotCnt">
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	
+	<select id="menuComDAO.selectSubMenu05TotCntList" resultClass="egovMap">
+		select 'lowMenu1' menuTp, count(*) totCnt from tb_sdrspblanc where 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#) and DEL_TP = 'N'
+		union all 
+		select 'lowMenu2' menuTp, count(*) totCnt from tb_sdrscomlist where PROGRS_STTUS in ("PS001", "PS002") and 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		union all 
+		select 'lowMenu3' menuTp, count(*) totCnt from tb_sdrscomlist where PROGRS_STTUS = "PS003" and 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		union all 
+		select 'lowMenu4' menuTp, count(*) totCnt from tb_sdrscomlist where PROGRS_STTUS = "PS006" and 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		union all 
+		select 'lowMenu5' menuTp, count(*) totCnt from tb_sdrscomlist where PROGRS_STTUS IN ("PS004","PS005") and 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+	</select>
+	
+	<select id="menuComDAO.selectSubMenu06TotCntList" resultClass="egovMap">
+			select 'lowMenu1' menuTp, count(*) totCnt from tb_spmgbsnspblanc where DEL_TP = 'N'
+		union all 
+			select 'lowMenu2' menuTp, count(*) totCnt from tb_spmgevl e INNER JOIN tb_spmgbsnspblanc B ON e.BSNS_PBLANC = b.BSNS_PBLANC WHERE 1= AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+		union all 
+			select 'lowMenu3' menuTp, count(*) totCnt from tb_spmgevl a inner join tb_spmgbsnspblanc b on a.BSNS_PBLANC = b.BSNS_PBLANC where b.BSNS_STATUS_CD = 'BS002' and a.SVL_LAST = 1 and  1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#) and DEL_TP = 'N'
+		union all 
+			select 'lowMenu4' menuTp, count(*) totCnt FROM tb_spmgbsnspblanc a inner join tb_spmgevl b on a.BSNS_PBLANC = b.BSNS_PBLANC and a.BSNS_STATUS_CD = 'BS003' and b.SVL_LAST = 1 and  1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#) and DEL_TP = 'N'
+		union all
+			select 'lowMenu5' menuTp, count(*) totCnt from tb_spmgevlmfcmm where DEL_TP = 'N'
+		union all
+			select 'lowMenu6' menuTp, count(*) totCnt from comtnentrprsmber 
+		union all
+			select 'lowMenu7' menuTp, count(*) totCnt from tb_dti where DEL_TP = 'N'
+	</select>
+	
+	<select id="menuComDAO.selectSubMenu09TotCntList" resultClass="egovMap">
+		select 'lowMenu1' menuTp, count(*) totCnt from comtnbbs_portal where ntt_id > 0 and bbs_id = 'BBSMSTR_000000000120' and use_at = 'Y'
+		union all 
+		select 'lowMenu2' menuTp, count(*) totCnt from comtnbbs_portal where ntt_id > 0 and bbs_id = 'BBSMSTR_000000000121' and use_at = 'Y'
+		union all 
+		select 'lowMenu3' menuTp, count(*) totCnt from comtnbbs_portal where ntt_id > 0 and bbs_id = 'BBSMSTR_000000000122' and use_at = 'Y'
+		union all 
+		select 'lowMenu4' menuTp, count(*) totCnt from comtnbbs_portal where ntt_id > 0 and bbs_id = 'BBSMSTR_000000000123' and use_at = 'Y'
+		union all 
+		select 'lowMenu5' menuTp, count(*) totCnt from comtnqestnrinfo
+		union all 
+		select 'lowMenu6' menuTp, count(*) totCnt from comtnbbs_portal where ntt_id > 0 and bbs_id = 'BBSMSTR_000000000124' and use_at = 'Y'
+		union all 
+		select 'lowMenu7' menuTp, count(*) totCnt from comtnbbs_portal where ntt_id > 0 and bbs_id = 'BBSMSTR_000000000125' and use_at = 'Y'
+	</select>
+	
+	
+</sqlMap>

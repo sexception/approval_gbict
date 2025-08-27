@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC 
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN" 
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+         <form name="odRequestVO">
+        	<field property="odSj" depends="required">
+        		<arg0 key="제목" resource="false"/>
+			</field>
+			<field property="rceptDate" depends="required">
+        		<arg0 key="접수일자" resource="false"/>
+			</field>
+			
+			<field property="sendNm" depends="required">
+        		<arg0 key="보낸기관명" resource="false"/>
+			</field>
+			<field property="sendDocNo" depends="required">
+        		<arg0 key="문서번호" resource="false"/>
+			</field>
+			<field property="sendDate" depends="required">
+        		<arg0 key="발신일" resource="false"/>
+			</field>
+			<field property="chargerId" depends="required">
+        		<arg0 key="담당자" resource="false"/>
+			</field>
+			<field property="odCn" depends="maxlength">
+        		<arg0 key="공문내용" resource="false"/>
+        		<arg1 key="4000" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>4000</var-value>
+				</var>
+			</field>
+			<field property="etc" depends="maxlength">
+        		<arg0 key="특이사항" resource="false"/>
+        		<arg1 key="4000" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>4000</var-value>
+				</var>
+			</field>
+			<field property="attachNm" depends="maxlength">
+        		<arg0 key="붙임" resource="false"/>
+        		<arg1 key="1000" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>1000</var-value>
+				</var>
+			</field>
+		</form>
+		
+    </formset>
+
+</form-validation>

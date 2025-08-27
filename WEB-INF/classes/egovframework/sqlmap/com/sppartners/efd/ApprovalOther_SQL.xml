@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="ApprovalOther">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="FileVO" type="egovframework.com.cmm.service.FileVO"/>
+	<typeAlias  alias="Vcatnuse" type="egovframework.com.sppartners.efd.service.Vcatnuse"/>
+	<typeAlias alias="TbSdrsPblancVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsPblancVO" />
+	<typeAlias alias="BsnspblancVO" type="egovframework.com.pohangTp.TbSpmg.service.BsnspblancVO" />
+	<typeAlias alias="TbDtiVO" type="egovframework.com.pohangTp.TbDti.service.TbDtiVO" />
+	<typeAlias alias="TbLocalfundVO" type="egovframework.com.pohangTp.fund.service.TbLocalfundVO" />
+	
+	<insert id="ApprovalOtherDAO.insertVcatnuse" parameterClass="Vcatnuse">
+		<![CDATA[
+			INSERT INTO SP_TNVCATNUSE
+			(
+				VCATN_USE_ID
+			    , BGNDE
+			    , ENDDE
+			    , VCATN_SE
+			    , USE_DAYCNT
+			    , ESNTL_ID
+			    , FIRST_REGIST_PNTTM
+			    , USE_YEAR
+			)
+			VALUES
+			(
+				#vcatnUseId#
+				, #bgnde#
+				, #endde#
+				, #vcatnSe#
+				, #useDaycnt#
+				, #esntlId#
+				, NOW()
+				, #useYear#
+			)
+		]]>
+	</insert>
+	
+	<!-- 전표번호 조회하기 -->
+	<select id="ApprovalOtherDAO.selectFund" parameterClass="cnsulVO" resultClass="String">
+	/* 전표번호 조회하기 */
+		<![CDATA[
+		SELECT
+			APPRO_KEY
+		FROM SP_TNCFUNDSULHIST
+		WHERE NO_DOC = #cnsulId#
+		GROUP BY NO_DOC
+		]]>	
+	</select>
+	
+	<!-- 전표관리 상태값 변경 -->
+	<update  id="ApprovalOtherDAO.updateFund" parameterClass="TbLocalfundVO">
+		/* 전표관리 묶음상신 상태값 변경 */
+		<![CDATA[
+		UPDATE TB_LOCALFUND SET
+			APPRO_STATE = #approState#
+		]]>
+		<iterate property="approKeyList" open="WHERE APPRO_KEY IN (" close=")"  conjunction="," >
+			#approKeyList[]#
+		</iterate>
+	</update>
+	
+	<delete id="ApprovalOtherDAO.deleteFund" parameterClass="TbLocalfundVO">
+		/* 전표관리 묶음상신 삭제 (반려시 삭제) */
+		<![CDATA[
+		DELETE	FROM TB_LOCALFUND
+		]]>
+		<iterate property="approKeyList" open="WHERE APPRO_KEY IN (" close=")"  conjunction="," >
+			#approKeyList[]#
+		</iterate>
+	</delete>
+	
+	<update  id="ApprovalOtherDAO.updateTbSdrsPblanc" parameterClass="TbSdrsPblancVO">
+		<![CDATA[
+		UPDATE TB_SDRSPBLANC SET 
+			SANCTN_CODE = #sanctnCode#
+		WHERE 
+			PBLANC_SEQ = #pblancseq#
+		]]>
+	</update>
+	
+	<update  id="ApprovalOtherDAO.updateBsnspblanc" parameterClass="BsnspblancVO">
+		<![CDATA[
+		UPDATE TB_SPMGBSNSPBLANC SET 
+			SANCTN_CODE = #sanctnCode#
+		]]>
+		<isNotEmpty prepend="," property="bsnsStatusCd">
+			<![CDATA[BSNS_STATUS_CD = #bsnsStatusCd#]]>
+		</isNotEmpty>
+		<![CDATA[
+			WHERE 
+			BSNS_PBLANC = #bsnsPblanc#
+		]]>
+	</update>
+	
+	<update  id="ApprovalOtherDAO.updateTbDti" parameterClass="TbDtiVO">
+		<![CDATA[
+		UPDATE TB_DTI SET 
+			SANCTN_CODE = #sanctnCode#
+		]]>
+		<isNotEmpty prepend="," property="dtiStatusCd">
+			<![CDATA[DTI_STATUS_CD = #dtiStatusCd#]]>
+		</isNotEmpty>
+		<![CDATA[
+			WHERE 
+			DTI_SEQ = #dtiSeq#
+		]]>
+	</update>
+	
+</sqlMap>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="PreApproval">
+	
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="FileVO" type="egovframework.com.cmm.service.FileVO"/>
+	<typeAlias  alias="PreApprovalVO" type="egovframework.com.sppartners.efd.service.PreApprovalVO"/>
+	<typeAlias  alias="PreAttachFileVO" type="egovframework.com.sppartners.efd.service.PreAttachFileVO"/>
+	
+	<resultMap id="mapPreApproval" class="PreApprovalVO">
+		<result property="documentId" column="documentId"/>
+		<result property="docNumber" column="docNumber"/>
+		<result property="number3" column="number3"/>
+		<result property="accountUserId" column="accountUserId"/>
+		<result property="accountUserName" column="accountUserName"/>
+		<result property="accountDeptName" column="accountDeptName"/>
+		<result property="approvalState" column="approvalState"/>
+		<result property="subject" column="subject"/>
+		<result property="writeTime" column="writeTime"/>
+		<result property="completeDate" column="completeDate"/>
+		<result property="contentHTML" column="contentHTML"/>
+		
+		<result property="attachfileList" column="{documentId=DocumentID}" select="PreApprovalDAO.selectPreAttachFileList"/>
+	</resultMap>
+	
+	<select id="PreApprovalDAO.selectPreApproval" parameterClass="PreApprovalVO" resultMap="mapPreApproval">
+		<![CDATA[
+			SELECT	DocumentID			AS documentId
+					, DocNumber			AS docNumber
+					, Number3			AS number3
+					, AccountUserID		AS accountUserId
+					, AccountUserName	AS accountUserName
+					, AccountTitleName	AS accountTitleName
+					, AccountDeptName	AS accountDeptName
+					, ApprovalState		AS approvalState
+					, Subject			AS subject
+					, WriteTime			AS writeTime
+					, CompleteDate		AS completeDate
+					, ContentHTML		AS contentHTML
+			FROM	DP_APPROVAL_DOCUMENTS
+			WHERE	DocumentID = #documentId#
+		]]>
+	</select>
+	
+	<select id="PreApprovalDAO.selectPreAttachFileList" parameterClass="PreAttachFileVO" resultClass="PreAttachFileVO">
+		<![CDATA[
+			SELECT	FilePath		AS filePath
+					, FileName		AS fileName
+					, FileType		AS fileType
+					, FileGUID		AS fileGUID
+					, FileLength	AS fileLength
+			FROM	DP_APPROVAL_ATTACHFILES
+			WHERE	DocumentID = #documentId#
+		]]>
+	</select>
+	
+	<select id="PreApprovalDAO.selectPreApprovalList" parameterClass="PreApprovalVO" resultClass="PreApprovalVO">
+		<![CDATA[
+			SELECT	DocumentID			AS documentId
+					, DocNumber			AS docNumber
+					, Number3			AS number3
+					, AccountUserID		AS accountUserId
+					, AccountUserName	AS accountUserName
+					, AccountTitleName	AS accountTitleName
+					, AccountDeptName	AS accountDeptName
+					, ApprovalState		AS approvalState
+					, Subject			AS subject
+					, WriteTime			AS writeTime
+					, CompleteDate		AS completeDate
+			FROM	DP_APPROVAL_DOCUMENTS A
+					, (
+						SELECT	ORGNZT_ID
+						FROM 	COMVNUSERMASTER
+						WHERE 	1= AUTHOR_CHECK_HIDDEN(ESNTL_ID, #loginVO.uniqId#)
+						GROUP BY ORGNZT_ID
+					) B
+			WHERE	A.AccountDeptID = B.ORGNZT_ID
+		]]>
+			<isNotEmpty prepend="AND" property="formId">
+				FormId = #formId#
+			</isNotEmpty>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	
+					( binary(Subject) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(AccountUserName) LIKE CONCAT('%', #searchKeyword#, '%') )	
+				]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(Subject) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(AccountUserName) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+		<![CDATA[
+			ORDER BY DocumentID DESC
+		]]>
+			<isEqual property="pagingAt" compareValue="Y">
+				<![CDATA[	LIMIT  #recordCountPerPage# OFFSET #firstIndex#	]]>
+			</isEqual>
+	</select>
+	
+	<select id="PreApprovalDAO.selectPreApprovalTotCnt" parameterClass="PreApprovalVO" resultClass="int">
+		<![CDATA[
+			SELECT	COUNT(DocumentID)
+			FROM	DP_APPROVAL_DOCUMENTS A
+					, (
+						SELECT	ORGNZT_ID
+						FROM 	COMVNUSERMASTER
+						WHERE 	1= AUTHOR_CHECK_HIDDEN(ESNTL_ID, #loginVO.uniqId#)
+						GROUP BY ORGNZT_ID
+					) B
+			WHERE	A.AccountDeptID = B.ORGNZT_ID
+		]]>
+			<isNotEmpty prepend="AND" property="formId">
+				FormId = #formId#
+			</isNotEmpty>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="0">
+				<![CDATA[	
+					( binary(Subject) LIKE CONCAT('%', #searchKeyword#, '%')
+						OR  binary(AccountUserName) LIKE CONCAT('%', #searchKeyword#, '%') )	
+				]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="1">
+				<![CDATA[	binary(Subject) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+			
+			<isEqual prepend="AND" property="searchCondition" compareValue="2">
+				<![CDATA[	binary(AccountUserName) LIKE CONCAT('%', #searchKeyword#, '%')	]]>
+			</isEqual>
+	</select>
+	
+	<select	id="PreApprovalDAO.selectPreApprovalFormList" parameterClass="hashmap" resultClass="hashmap">
+		<![CDATA[
+			SELECT	Name
+					, FormId
+			FROM	DP_APPROVAL_FORMS
+			WHERE	CompanyID = #companyID#
+			AND		FolderID = '1'
+		]]>
+	</select>
+</sqlMap>

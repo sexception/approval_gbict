@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TbSdrsTaskReqst">
+
+	<typeAlias  alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap"/>
+	<typeAlias  alias="tbSdrsTaskReqstVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsTaskReqstVO"/>
+	<typeAlias  alias="tbSdrsComListVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsComListVO"/>
+	<typeAlias  alias="tbSdrsRelgOagVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsRelgOagVO"/>
+	<typeAlias  alias="tbSdrsBsnsActPlnVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsBsnsActPlnVO"/>
+	<typeAlias  alias="tbSdrsBsnsActPlnFileVO" type="egovframework.com.pohangTp.TbSdrs.service.TbSdrsBsnsActPlnFileVO"/>
+
+	<resultMap id="tbSdrsComListInfo" class="tbSdrsComListVO">
+		<result property="pblancSeq" column="PBLANC_SEQ" columnIndex="1"/>
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" columnIndex="2"/>
+		<result property="bsnsNum" column="BSNS_NUM" columnIndex="3"/>
+		<result property="spnt" column="SPNT" columnIndex="4"/>
+		<result property="bsnsName" column="BSNS_NAME" columnIndex="5"/>
+		<result property="taskNameKo" column="TASK_NAME_KO" columnIndex="6"/>
+		<result property="bsnsSdate" column="BSNS_SDATE" columnIndex="7"/>
+		<result property="bsnsEdate" column="BSNS_EDATE" columnIndex="8"/>
+		<result property="insttRspnberNm" column="INSTT_RSPNBER_NM" columnIndex="9"/>
+		<result property="progrsSttus" column="PROGRS_STTUS" columnIndex="10"/>
+		<result property="progrsSttusNm" column="PROGRS_STTUS_NM" columnIndex="10"/>
+		<result property="cdate" column="CDATE" columnIndex="11"/>
+		<result property="cname" column="CNAME" columnIndex="12"/>
+		<result property="corgnztId" column="CORGNZT_ID" columnIndex="13"/>
+	</resultMap>
+
+	<resultMap id="tbSdrsTaskReqstInfo" class="tbSdrsTaskReqstVO">
+		<result property="taskReqstSeq" 		column="TASK_REQST_SEQ"     />
+		<result property="pblancSeq" 			column="PBLANC_SEQ"         />
+		<result property="pblancName" 			column="PBLANC_NAME"        />
+		<result property="taskNameKo" 			column="TASK_NAME_KO"       />
+		<result property="taskNameEn" 			column="TASK_NAME_EN"       />
+		<result property="bsnsSdate" 			column="BSNS_SDATE"         />
+		<result property="bsnsEdate" 			column="BSNS_EDATE"         />
+		<result property="scrtyGrad" 			column="SCRTY_GRAD"         />
+		<result property="taskRqstdt" 			column="TASK_RQSTDT"        />
+		<result property="rceptNum" 			column="RCEPT_NUM"          />
+		<result property="coreKwrdKo" 			column="CORE_KWRD_KO"       />
+		<result property="coreKwrdEn" 			column="CORE_KWRD_EN"       />
+		<result property="progrsSttus" 			column="PROGRS_STTUS"       />
+		<result property="progrsSttusNm" 		column="PROGRS_STTUS_NM"    />
+		<result property="reason" 				column="REASON"             />
+		<result property="wctGd" 				column="WCT_GD"             />
+		<result property="wctCash" 				column="WCT_CASH"           />
+		<result property="wctActhng" 			column="WCT_ACTHNG"         />
+		<result property="wctSmCoat" 			column="WCT_SM_COAT"        />
+		<result property="insttNm" 				column="INSTT_NM"           />
+		<result property="insttBsnsNum" 		column="INSTT_BSNS_NUM"     />
+		<result property="insttAddr" 			column="INSTT_ADDR"         />
+		<result property="insttRspnberNm" 		column="INSTT_RSPNBER_NM"   />
+		<result property="insttRspnberPsitn" 	column="INSTT_RSPNBER_PSITN"/>
+		<result property="prcafsNm" 			column="PRCAFS_NM"          />
+		<result property="prcafsPsitn" 			column="PRCAFS_PSITN"       />
+		<result property="prcafsTel" 			column="PRCAFS_TEL"         />
+		<result property="prcafsPhone" 			column="PRCAFS_PHONE"       />
+		<result property="prcafsFax" 			column="PRCAFS_FAX"         />
+		<result property="prcafsEmail" 			column="PRCAFS_EMAIL"       />
+		<result property="atchFileId" 			column="ATCH_FILE_ID"       />
+		<result property="cdate" 				column="CDATE"              />
+		<result property="cname" 				column="CNAME"              />
+		<result property="corgnztId" 			column="CORGNZT_ID"         />
+		<result property="memo" 				column="MEMO"               />
+	</resultMap>
+
+	<resultMap id="tbSdrsBsnsActPlnInfo" class="tbSdrsBsnsActPlnVO">
+		<result property="taskReqstSeq" column="TASK_REQST_SEQ" columnIndex="1"/>
+		<result property="bsnsGoal" column="BSNS_GOAL" columnIndex="2"/>
+		<result property="visnStrtgy" column="VISN_STRTGY" columnIndex="3"/>
+		<result property="prtnStrtgy" column="PRTN_STRTGY" columnIndex="4"/>
+		<result property="prtnSystm" column="PRTN_SYSTM" columnIndex="5"/>
+		<result property="expcEffect" column="EXPC_EFFECT" columnIndex="6"/>
+	</resultMap>
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsTaskReqstList" parameterClass="tbSdrsComListVO" resultClass="egovMap">
+			SELECT PBLANC_SEQ
+			     , TASK_REQST_SEQ
+			     , BSNS_NUM
+			     , SPNT
+			     , BSNS_NAME
+			     , TASK_NAME_KO
+			     , BSNS_SDATE
+			     , BSNS_EDATE
+			     , INSTT_RSPNBER_NM
+			     , PROGRS_STTUS
+			     , func_get_code_nm('COM200', PROGRS_STTUS) PROGRS_STTUS_NM
+			     , CDATE
+			     , CNAME
+			     , CORGNZT_ID
+			  FROM tb_sdrscomlist
+			 WHERE 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+			 and DEL_TP = 'N'
+			 <isEmpty  property="pageTp">
+			 		AND PROGRS_STTUS in ("PS001", "PS002")
+				 	<isNotEmpty  property="searchCondition">
+						<isEqual prepend="AND" property="searchCondition" compareValue="1">
+							BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+						<isEqual prepend="AND" property="searchCondition" compareValue="2">
+							SPNT LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+						<isEqual prepend="AND" property="searchCondition" compareValue="3">
+							TASK_NAME_KO LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+						<isEqual prepend="AND" property="searchCondition" compareValue="4">
+							INSTT_RSPNBER_NM LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+					</isNotEmpty>
+				<isNotNull property="searchCondition2">
+				 	<isNotEmpty  property="searchCondition2">
+						AND PROGRS_STTUS = #searchCondition2#
+					</isNotEmpty>
+				</isNotNull>
+			</isEmpty>
+			<isNotEmpty  property="pageTp">
+				<isEqual prepend="AND" property="pageTp" compareValue="01">
+					PROGRS_STTUS = "PS003"
+				</isEqual>
+				<isEqual prepend="AND" property="pageTp" compareValue="02">
+					PROGRS_STTUS = "PS006"
+				</isEqual>
+				<isEqual prepend="AND" property="pageTp" compareValue="03">
+					PROGRS_STTUS IN ("PS004","PS005")
+				</isEqual>
+				<isEqual prepend="AND" property="pageTp" compareValue="09">
+					PROGRS_STTUS IN ("PS006","PS003")
+				</isEqual>
+				<isNotNull property="searchCondition">
+					<isNotEmpty  property="searchCondition">
+							<isEqual prepend="AND" property="searchCondition" compareValue="1">
+								BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+							<isEqual prepend="AND" property="searchCondition" compareValue="2">
+								TASK_NAME_KO LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+							<isEqual prepend="AND" property="searchCondition" compareValue="3">
+								INSTT_RSPNBER_NM LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+							<isEqual prepend="AND" property="searchCondition" compareValue="5">
+							SPNT LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+						</isNotEmpty>
+					</isNotNull>
+			</isNotEmpty>
+
+			ORDER BY CDATE DESC
+			LIMIT #recordCountPerPage# OFFSET #firstIndex#
+	</select>
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsTaskReqstListCnt" parameterClass="tbSdrsComListVO" resultClass="java.lang.Integer">
+			SELECT COUNT(*)
+			 FROM tb_sdrscomlist
+			WHERE 1 = AUTHOR_CHECK_USER(ESNTL_ID, #uniqId#)
+			and DEL_TP = 'N'
+		 <isEmpty  property="pageTp">
+			 		AND PROGRS_STTUS in ("PS001", "PS002")
+				 	<isNotEmpty  property="searchCondition">
+						<isEqual prepend="AND" property="searchCondition" compareValue="1">
+							BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+						<isEqual prepend="AND" property="searchCondition" compareValue="2">
+							SPNT LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+						<isEqual prepend="AND" property="searchCondition" compareValue="3">
+							TASK_NAME_KO LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+						<isEqual prepend="AND" property="searchCondition" compareValue="4">
+							INSTT_RSPNBER_NM LIKE CONCAT('%',#searchKeyword#,'%')
+						</isEqual>
+					</isNotEmpty>
+				<isNotNull property="searchCondition2">
+				 	<isNotEmpty  property="searchCondition2">
+						AND PROGRS_STTUS = #searchCondition2#
+					</isNotEmpty>
+				</isNotNull>
+			</isEmpty>
+			<isNotEmpty  property="pageTp">
+				<isEqual prepend="AND" property="pageTp" compareValue="01">
+					PROGRS_STTUS = "PS003"
+				</isEqual>
+				<isEqual prepend="AND" property="pageTp" compareValue="02">
+					PROGRS_STTUS = "PS006"
+				</isEqual>
+				<isEqual prepend="AND" property="pageTp" compareValue="03">
+					PROGRS_STTUS IN ("PS004","PS005")
+				</isEqual>
+				<isEqual prepend="AND" property="pageTp" compareValue="09">
+					PROGRS_STTUS IN ("PS006","PS003")
+				</isEqual>
+				<isNotNull property="searchCondition">
+					<isNotEmpty  property="searchCondition">
+							<isEqual prepend="AND" property="searchCondition" compareValue="1">
+								BSNS_NUM LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+							<isEqual prepend="AND" property="searchCondition" compareValue="2">
+								TASK_NAME_KO LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+							<isEqual prepend="AND" property="searchCondition" compareValue="3">
+								INSTT_RSPNBER_NM LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+							<isEqual prepend="AND" property="searchCondition" compareValue="5">
+							SPNT LIKE CONCAT('%',#searchKeyword#,'%')
+							</isEqual>
+						</isNotEmpty>
+					</isNotNull>
+			</isNotEmpty>
+	</select>
+
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsComList" parameterClass="java.math.BigDecimal" resultMap="tbSdrsComListInfo">
+			SELECT
+				   PBLANC_SEQ
+				 , TASK_REQST_SEQ
+				 , BSNS_NUM
+				 , SPNT
+				 , BSNS_NAME
+				 , TASK_NAME_KO
+				 , BSNS_SDATE
+				 , BSNS_EDATE
+				 , INSTT_RSPNBER_NM
+				 , PROGRS_STTUS
+				 , func_get_code_nm('COM200', PROGRS_STTUS) PROGRS_STTUS_NM
+				 , CDATE
+				 , CNAME
+				 , CORGNZT_ID
+		  	  FROM tb_sdrscomlist
+		     WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</select>
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsBsnsActPln" parameterClass="java.math.BigDecimal" resultMap="tbSdrsBsnsActPlnInfo">
+			SELECT
+			       TASK_REQST_SEQ
+				 , BSNS_GOAL
+				 , VISN_STRTGY
+				 , PRTN_STRTGY
+				 , PRTN_SYSTM
+				 , EXPC_EFFECT
+		   	  FROM tb_sdrsbsnsactpln
+		   	 WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</select>
+
+	<insert id="tbSdrsTaskReqstDAO.insertTbSdrsTaskReqst" parameterClass="tbSdrsTaskReqstVO">
+		<![CDATA[
+			INSERT INTO tb_sdrstaskreqst(
+			   TASK_REQST_SEQ
+			  ,PBLANC_SEQ
+			  ,TASK_NAME_KO
+			  ,TASK_NAME_EN
+			  ,BSNS_SDATE
+			  ,BSNS_EDATE
+			  ,SCRTY_GRAD
+			  ,TASK_RQSTDT
+			  ,RCEPT_NUM
+			  ,CORE_KWRD_KO
+			  ,CORE_KWRD_EN
+			  ,PROGRS_STTUS
+			  ,REASON
+			  ,WCT_GD
+			  ,WCT_CASH
+			  ,WCT_ACTHNG
+			  ,WCT_SM_COAT
+			  ,INSTT_NM
+			  ,INSTT_BSNS_NUM
+			  ,INSTT_ADDR
+			  ,INSTT_RSPNBER_NM
+			  ,INSTT_RSPNBER_PSITN
+			  ,PRCAFS_NM
+			  ,PRCAFS_PSITN
+			  ,PRCAFS_TEL
+			  ,PRCAFS_PHONE
+			  ,PRCAFS_FAX
+			  ,PRCAFS_EMAIL
+			  ,ATCH_FILE_ID
+			  ,CDATE
+			  ,CNAME
+			  ,CORGNZT_ID
+			  ,MEMO
+			) VALUES (
+			   #taskReqstSeq#
+			  ,#pblancSeq#
+			  ,#taskNameKo#
+			  ,#taskNameEn#
+			  ,#bsnsSdate#
+			  ,#bsnsEdate#
+			  ,#scrtyGrad#
+			  ,#taskRqstdt#
+			  ,#rceptNum#
+			  ,#coreKwrdKo#
+			  ,#coreKwrdEn#
+			  ,#progrsSttus#
+			  ,#reason#
+			  ,#wctGd#
+			  ,#wctCash#
+			  ,#wctActhng#
+			  ,#wctSmCoat#
+			  ,#insttNm#
+			  ,#insttBsnsNum#
+			  ,#insttAddr#
+			  ,#insttRspnberNm#
+			  ,#insttRspnberPsitn#
+			  ,#prcafsNm#
+			  ,#prcafsPsitn#
+			  ,#prcafsTel#
+			  ,#prcafsPhone#
+			  ,#prcafsFax#
+			  ,#prcafsEmail#
+			  ,#atchFileId#
+			  ,SYSDATE()
+			  ,#cname#
+			  ,#corgnztId#
+			  ,#memo#
+			)
+		]]>
+	</insert>
+
+
+	<update id="tbSdrsTaskReqstDAO.modifyTbSdrsTaskReqst" parameterClass="tbSdrsTaskReqstVO">
+	UPDATE tb_sdrstaskreqst
+		SET
+		   PBLANC_SEQ = #pblancSeq#
+		  ,TASK_NAME_KO = #taskNameKo#
+		  ,TASK_NAME_EN = #taskNameEn#
+		  ,BSNS_SDATE = #bsnsSdate#
+		  ,BSNS_EDATE = #bsnsEdate#
+		  ,SCRTY_GRAD = #scrtyGrad#
+		  ,TASK_RQSTDT = #taskRqstdt#
+		  ,RCEPT_NUM = #rceptNum#
+		  ,CORE_KWRD_KO = #coreKwrdKo#
+		  ,CORE_KWRD_EN = #coreKwrdEn#
+		  ,PROGRS_STTUS = #progrsSttus#
+		  ,REASON = #reason#
+		  ,WCT_GD = #wctGd#
+		  ,WCT_CASH = #wctCash#
+		  ,WCT_ACTHNG = #wctActhng#
+		  ,WCT_SM_COAT = #wctSmCoat#
+		  ,INSTT_NM = #insttNm#
+		  ,INSTT_BSNS_NUM = #insttBsnsNum#
+		  ,INSTT_ADDR = #insttAddr#
+		  ,INSTT_RSPNBER_NM = #insttRspnberNm#
+		  ,INSTT_RSPNBER_PSITN = #insttRspnberPsitn#
+		  ,PRCAFS_NM = #prcafsNm#
+		  ,PRCAFS_PSITN = #prcafsPsitn#
+		  ,PRCAFS_TEL = #prcafsTel#
+		  ,PRCAFS_PHONE = #prcafsPhone#
+		  ,PRCAFS_FAX = #prcafsFax#
+		  ,PRCAFS_EMAIL = #prcafsEmail#
+		  ,ATCH_FILE_ID = #atchFileId#
+		  ,MEMO = #memo#
+		WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</update>
+
+	<insert id="tbSdrsTaskReqstDAO.insertTbSdrsRelgOag" parameterClass="tbSdrsRelgOagVO">
+		<![CDATA[
+			INSERT INTO tb_sdrsrelgoag(
+			   TASK_REQST_SEQ
+			  ,RELGOAG_SEQ
+			  ,INSTT_NM
+			  ,RSPNBER_NM
+			  ,CTTPC
+			  ,RM
+			) VALUES (
+			   #taskReqstSeq#
+			  ,#relgoagSeq#
+			  ,#insttNm#
+			  ,#rspnberNm#
+			  ,#cttpc#
+			  ,#rm#
+			)
+		]]>
+	</insert>
+
+	<insert id="tbSdrsTaskReqstDAO.insertTbSdrsBsnsActPln" parameterClass="tbSdrsBsnsActPlnVO">
+		<![CDATA[
+			INSERT INTO tb_sdrsbsnsactpln(
+			   TASK_REQST_SEQ
+			  ,BSNS_GOAL
+			  ,VISN_STRTGY
+			  ,PRTN_STRTGY
+			  ,PRTN_SYSTM
+			  ,EXPC_EFFECT
+			) VALUES (
+			   #taskReqstSeq#
+			  ,#bsnsGoal#
+			  ,#visnStrtgy#
+			  ,#prtnStrtgy#
+			  ,#prtnSystm#
+			  ,#expcEffect#
+			)
+		]]>
+	</insert>
+
+	<insert id="tbSdrsTaskReqstDAO.modifyTbSdrsBsnsActPln" parameterClass="tbSdrsBsnsActPlnVO">
+		<![CDATA[
+			UPDATE tb_sdrsbsnsactpln
+			   SET
+				   BSNS_GOAL = #bsnsGoal#
+				 , VISN_STRTGY = #visnStrtgy#
+				 , PRTN_STRTGY = #prtnStrtgy#
+				 , PRTN_SYSTM = #prtnSystm#
+				 , EXPC_EFFECT = #expcEffect#
+			 WHERE TASK_REQST_SEQ = #taskReqstSeq#
+		]]>
+	</insert>
+
+
+
+
+	<insert id="tbSdrsTaskReqstDAO.insertTbSdrsBsnsActPlnFile" parameterClass="tbSdrsBsnsActPlnFileVO">
+		<![CDATA[
+			INSERT INTO tb_sdrsbsnsactplnfile(
+			   TASK_REQST_SEQ
+			  ,BSNS_ACTPLN_FILE_SEQ
+			  ,VERSION
+			  ,DOC_SJ
+			  ,ATCH_FILE_ID
+			  ,RM
+			  ,CDATE
+			) VALUES (
+			   #taskReqstSeq#
+			  ,#bsnsActplnFileSeq#
+			  ,#version#
+			  ,#docSj#
+			  ,#atchFileId#
+			  ,#rm#
+			  ,SYSDATE()
+			)
+		]]>
+	</insert>
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsTaskReqstInfo" parameterClass="java.math.BigDecimal" resultMap="tbSdrsTaskReqstInfo">
+		SELECT
+		    TASK_REQST_SEQ
+		   , PBLANC_SEQ
+		   , (select BSNS_NAME
+				from tb_sdrspblanc
+			   where PBLANC_SEQ = ts.PBLANC_SEQ) PBLANC_NAME
+		   ,TASK_NAME_KO
+		   ,TASK_NAME_EN
+		   ,BSNS_SDATE
+		   ,BSNS_EDATE
+		   ,SCRTY_GRAD
+		   ,TASK_RQSTDT
+		   ,RCEPT_NUM
+		   ,CORE_KWRD_KO
+		   ,CORE_KWRD_EN
+		   ,PROGRS_STTUS
+		   ,func_get_code_nm('COM200', PROGRS_STTUS) PROGRS_STTUS_NM
+		   ,REASON
+		   ,WCT_GD
+		   ,WCT_CASH
+		   ,WCT_ACTHNG
+		   ,WCT_SM_COAT
+		   ,INSTT_NM
+		   ,INSTT_BSNS_NUM
+		   ,INSTT_ADDR
+		   ,INSTT_RSPNBER_NM
+		   ,INSTT_RSPNBER_PSITN
+		   ,PRCAFS_NM
+		   ,PRCAFS_PSITN
+		   ,PRCAFS_TEL
+		   ,PRCAFS_PHONE
+		   ,PRCAFS_FAX
+		   ,PRCAFS_EMAIL
+		   ,ATCH_FILE_ID
+		   ,CDATE
+		   ,CNAME
+		   ,CORGNZT_ID
+		   ,MEMO
+		FROM tb_sdrstaskreqst ts
+	   WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</select>
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsRelgOagPlnList" parameterClass="java.math.BigDecimal" resultClass="egovMap">
+			SELECT
+			  TASK_REQST_SEQ
+			 ,RELGOAG_SEQ
+			 ,INSTT_NM
+			 ,RSPNBER_NM
+			 ,CTTPC
+			 ,RM
+			FROM tb_sdrsrelgoag
+		   WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</select>
+
+	<select id="tbSdrsTaskReqstDAO.selectTbSdrsBsnsActPlnFileList" parameterClass="java.math.BigDecimal" resultClass="egovMap">
+		SELECT
+		  TASK_REQST_SEQ
+		 ,BSNS_ACTPLN_FILE_SEQ
+		 ,VERSION
+		 ,DOC_SJ
+		 ,ATCH_FILE_ID
+		 ,RM
+		 ,CDATE
+		FROM tb_sdrsbsnsactplnfile
+	   WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</select>
+
+	<delete id="tbSdrsTaskReqstDAO.deleteTbSdrsRelgOagPln" parameterClass="java.math.BigDecimal">
+		DELETE FROM tb_sdrsrelgoag
+		 WHERE RELGOAG_SEQ = #relgoagSeq#
+	</delete>
+
+	<delete id="tbSdrsTaskReqstDAO.deleteTbSdrsBsnsActPlnFile" parameterClass="java.math.BigDecimal">
+		DELETE FROM tb_sdrsbsnsactplnfile
+		 WHERE BSNS_ACTPLN_FILE_SEQ = #bsnsActplnFileSeq#
+	</delete>
+
+	<delete id="tbSdrsTaskReqstDAO.deleteTbSdrsTaskReqst" parameterClass="tbSdrsComListVO">
+		UPDATE tb_sdrstaskreqst SET
+		DEL_TP = 'Y'
+		 WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</delete>
+
+	<update id="tbSdrsTaskReqstDAO.updateTbSdrsTaskReqstComplate" parameterClass="tbSdrsComListVO">
+		UPDATE tb_sdrstaskreqst SET
+		PROGRS_STTUS = 'PS006'
+		 WHERE TASK_REQST_SEQ = #taskReqstSeq#
+	</update>
+
+</sqlMap>

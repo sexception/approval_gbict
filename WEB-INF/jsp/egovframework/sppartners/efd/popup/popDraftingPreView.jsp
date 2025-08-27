@@ -1,0 +1,82 @@
+<%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<title>전자결재</title>
+<!--[if lt IE 9]>
+<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="<c:url value='/css/pohangTp/common.css' />">
+<link rel="stylesheet" type="text/css" href="<c:url value='/css/board.css'/>">
+<link rel="stylesheet" type="text/css" href="<c:url value='/css/popup.css'/>">
+<link rel="stylesheet" type="text/css" href="<c:url value='/css/pohangTp/layout.css'/>">
+<link rel="stylesheet" type="text/css" href="<c:url value='/css/pohangTp/font-awesome.min.css' />">
+
+<script type="text/javascript" src="<c:url value='/js/jquery-2.2.4.min.js' /> "></script>
+<script type="text/javascript" src="<c:url value='/js/navAccordion.min.js' /> "></script>
+<script type="text/javascript" src="<c:url value='/js/multiFile.js' /> "></script>
+<script type="text/javascript" src="<c:url value='/js/egovframework/com/sym/cal/EgovCalPopup.js' />"></script>
+<script type="text/javascript" src="<c:url value='/js/context.js' /> "></script>
+
+<!-- jquery ui -->
+<link rel="stylesheet" type="text/css" href="<c:url value='/js/jquery-ui/jquery-ui.min.css' />">
+<script type="text/javascript" src="<c:url value='/js/jquery-ui/jquery-ui.min.js' /> "></script>
+<script type="text/javascript" src="<c:url value='/js/bootstrap.min.js' /> "></script>
+
+<script type="text/javascript" src="<c:url value='/js/onlyNumber.js' />"></script>
+<link rel="stylesheet" type="text/css" href="<c:url value='/css/edocument.css'/>">
+<script src="<c:url value='/js/egovframework/com/sppartners/efd/approval.js'/>"></script>
+<script type="text/javascript" src="<c:url value='/js/hwpApi.js'/>"></script>
+
+<style type="text/css">
+.ui-widget
+{
+    font-size: 12px;
+}
+</style>
+
+<script type="text/javascript">
+var ctx = "${pageContext.request.contextPath}";
+</script>
+<script type="text/javaScript">
+	/* ********************************************************
+	 * 초기화
+	 ******************************************************** */
+	var db_param = "";		// 액션이 있는 파라메터 생성 시 필요한 input name
+	var hwp_param = "";		// 액션이 있는 파라메터 생성 시 필요한 hwp 필드 명
+	var fnctValue = "";		// 액션이 있는 파라메터 생성 시 필요한 선택된 값
+	jQuery(function() {
+		var data = window.dialogArguments["data"];
+		
+		InitHwpApi(document.cnsulVO, false);
+		document.HwpCtrl.Clear(1);               //문서 내용 지움
+		vHwpCtrl.SetTextFile(data, "HWP", "");
+		vHwpCtrl.EditMode = 0;
+		
+	});
+</script>
+</head>
+<body>
+
+<!-- 컨텐츠영역 -->
+<form name="cnsulVO" method="post" enctype="multipart/form-data">
+	<textarea name="hwpData" style="display: none;"></textarea>
+	
+<div class="popupwrap">
+	<div class="write_Area fr" id="write_Area" style="width: calc(100%); height: 750px;">
+		<!-- <OBJECT id="HwpCtrl" style="LEFT: 0px TOP: 0px" height="1000" width="90%" classid="CLSID:BD9C32DE-3155-4691-8972-097D53B10052">
+		</OBJECT> -->
+	</div>
+</div>
+</form>
+<!-- //컨텐츠영역 -->
+</body>
+</html>

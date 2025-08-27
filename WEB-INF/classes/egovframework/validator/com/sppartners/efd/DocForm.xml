@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC 
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN" 
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+        <form name="docFormVO">
+        	<field property="formTy" depends="required">
+        		<arg0 key="양식유형" resource="false"/>
+			</field>
+			<field property="formSj" depends="required, maxlength">
+        		<arg0 key="양식명" resource="false"/>
+        		<arg1 key="200" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>200</var-value>
+				</var>
+			</field>
+			<field property="formDc" depends="maxlength">
+        		<arg0 key="양식설명" resource="false"/>
+        		<arg1 key="1000" resource="false"/>
+				<var>
+				<var-name>maxlength</var-name>
+				<var-value>1000</var-value>
+				</var>
+			</field>
+		</form>
+		
+    </formset>
+
+</form-validation>

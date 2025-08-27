@@ -1,0 +1,12 @@
+@charset "UTF-8";
+/* CSS Document */
+
+
+.popupwrap { margin:30px auto; width:94%; height:auto; display:block}
+.btn { width:auto; padding:0 10px; height:30px; border:1px solid #85ade4; font-size:1.2rem; background:#ecf4ff; transition:.5s; color:#4083de}
+.btn:hover, .topbtn .btn:hover { background:#85ade4 !important; transition:.5s; color:#fff !important}
+h3.subtitle2 { display:block; font-size:1.6rem; font-weight:600; color:#286bc7; }
+h3.subtitle2 i { font-size:1.4rem; position:relative; margin-right:5px;}
+
+.popupbtngroup { height:30px; margin-top:20px}
+.popuptxt { font-size:1.3rem; }

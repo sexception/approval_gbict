@@ -1,0 +1,405 @@
+<? include_once("../../inc/header.html") ?>
+<body>
+<? include_once("../../inc/top.html") ?>
+<!-- content wrap start-->
+<section class="sub_content_wrap">
+ <h2 class="hidden">구매자재관리</h2>
+ <article>
+  <h3 class="hidden">지입자재 입출고 검색</h3>
+  
+  <!--Search area Start-->
+  <div class="search_box row2 on">
+   <div class="search_list_area">
+    <table class="table_search">
+     <caption>
+     상세검색
+     </caption>
+     <colgroup>
+     <col class="width130">
+     <col class="width300">
+     <col class="width130">
+     <col class="width300">
+     <col class="width130">
+     <col class="widthauto">
+     </colgroup>
+     <tbody>
+       <tr>
+        <th><label for="search0305_01">PO SPEC NO</label></th>
+        <td>
+        	<select class="selectText width100p" id="search0305_01">
+             <option>PO SPEC NO 선택</option>
+            </select>
+        </td>
+        <th><label for="search0305_02">자제번호</label></th>
+        <td>
+        	<select class="selectText width100p" id="search0305_02">
+             <option>자제번호 선택</option>
+            </select>
+        </td>
+        <th><label for="search0305_03">이동유형</label></th>
+        <td>
+        	<div class="mr20 fl lh35">
+              <input type="radio" id="search0305_03" name="search0305_03">
+              <label for="search0305_03"><span></span>ALL</label>
+        	</div>
+        	<div class="mr20 fl lh35">
+              <input type="radio" id="search0305_04" name="search0305_04">
+              <label for="search0305_04"><span></span>입고</label>
+        	</div>
+        	<div class="lh35">
+              <input type="radio" id="search0305_05" name="search0305_05">
+              <label for="search0305_05"><span></span>출고</label>
+        	</div>
+        </td>
+      </tr>  
+      <tr>
+        <th><label for="search0305_06">입출고번호</label></th>
+        <td>
+        	<input type="text" class="inputText width100p" id="search0305_06" placeholder="제목을 입력하세요">
+        </td>
+        <th><label for="search0305_07">입출고일</label></th>
+        <td colspan="3">
+          <div class="fl">
+            <select class="selectText width150" id="search0305_07" title="날짜선택">
+              <option>2019-11-03</option>
+              </select>
+          </div>
+          <em class="between">~</em>
+          <div>
+            <select class="selectText width150" id="search0305_08" title="날짜선택">
+              <option>2019-11-03</option>
+              </select>
+          </div>     
+        </td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="search_btn_area">
+    <div class="search_info_wrap">
+     <div class="search_info">총
+      <input type="text" class="inputText" title="조회건수"/>
+      건</div>
+     <button type="button" class="btn_m width90 bgcolor02" title="검색">검색</button>
+    </div>
+   </div>
+  </div>
+  <!--//Search area End-->
+  
+  <!-- content start -->
+  <div class="content row2">
+   <table class="table_list">
+    <caption>
+    상세검색
+    </caption>
+    <colgroup>
+    <col class="width80">
+    <col class="width80">
+    <col class="width200">
+    <col class="width300">
+    <col class="width300">
+    <col class="width200">
+    <col class="width150">
+    <col class="width100">
+    <col class="width100">
+    <col class="width150">
+    <col class="widthauto">
+    </colgroup>
+    <thead>
+     <tr>
+      <th scope="col" class="pt9 pb3"><button type="button" class="btn_cute" title="순번 새로고침"><img src="/img/icon_turn.png" alt="순번 새로고침"></button></th>
+      <th scope="col">선택</th>
+      <th scope="col">이동유형</th>
+      <th scope="col">PO SPEC NO</th>
+      <th scope="col">자재번호</th>
+      <th scope="col">입출고번호</th>
+      <th scope="col">입출고일</th>
+      <th scope="col">일출고량</th>
+      <th scope="col">단위</th>
+      <th scope="col">입력일</th>
+      <th scope="col">비고</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>15</td>
+      <td>
+       <input type="checkbox" id="checkbox15">
+       <label for="checkbox15"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>14</td>
+      <td>
+       <input type="checkbox" id="checkbox14">
+       <label for="checkbox14"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>13</td>
+      <td>
+       <input type="checkbox" id="checkbox13">
+       <label for="checkbox13"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>12</td>
+      <td>
+       <input type="checkbox" id="checkbox12">
+       <label for="checkbox12"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>11</td>
+      <td>
+       <input type="checkbox" id="checkbox11">
+       <label for="checkbox11"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>10</td>
+      <td>
+       <input type="checkbox" id="checkbox10">
+       <label for="checkbox10"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>9</td>
+      <td>
+       <input type="checkbox" id="checkbox9">
+       <label for="checkbox9"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>8</td>
+      <td>
+       <input type="checkbox" id="checkbox8">
+       <label for="checkbox8"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>7</td>
+      <td>
+       <input type="checkbox" id="checkbox7">
+       <label for="checkbox7"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>6</td>
+      <td>
+       <input type="checkbox" id="checkbox6">
+       <label for="checkbox6"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>5</td>
+      <td>
+       <input type="checkbox" id="checkbox5">
+       <label for="checkbox5"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>4</td>
+      <td>
+       <input type="checkbox" id="checkbox4">
+       <label for="checkbox4"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>3</td>
+      <td>
+       <input type="checkbox" id="checkbox3">
+       <label for="checkbox3"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>2</td>
+      <td>
+       <input type="checkbox" id="checkbox2">
+       <label for="checkbox2"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+     <tr>
+      <td>1</td>
+      <td>
+       <input type="checkbox" id="checkbox1">
+       <label for="checkbox1"><span></span></label>
+      </td>
+      <td>출고</td>
+      <td>A11</td>
+      <td>S12-TEST01</td>
+      <td>F0000001</td>
+      <td>2019-11-03</td>
+      <td>100</td>
+      <td>EA</td>
+      <td>2019-11-03</td>
+      <td>테스트</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <!-- conten end --> 
+  
+  <!-- bottom button start -->
+  <div class="bottom_button_wrap">
+  
+   <div class="fl">
+    <button type="button" class="btn_s bgcolor01 openpopup" name="popup03_05" title="정렬" style="background-image: url(&quot;undefined&quot;);">정렬</button>
+   </div>
+   
+   <!-- pagenation -->
+   <div class="page_num">
+    <ul>
+     <li class="page_btn"><img src="/img/double_arrow_l.png" alt="처음으로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/arrow_l.png" alt="이전 페이지로 가기 버튼" /></li>
+     <li class="active">1</li>
+     <li>2</li>
+     <li>3</li>
+     <li>4</li>
+     <li>5</li>
+     <li class="page_btn"><img src="/img/arrow_r.png" alt="다음 페이지로 가기 버튼" /></li>
+     <li class="page_btn"><img src="/img/double_arrow_r.png" alt="마지막으로 가기 버튼" /></li>
+    </ul>
+    <div class="clear"></div>
+   </div>
+   <!-- pagenation -->
+   
+   <div class="fr">
+    <button type="button" class="btn_s bgcolor01 openpopup" name="popup03_04" title="신규입력" style="background-image: url(&quot;undefined&quot;);">신규입력</button>
+   </div>
+  </div>
+  <!-- bottom button end --> 
+ </article>
+</section>
+<!-- content wrap end -->
+
+<? include_once("../../content/popup/popup.html") ?>
+<? include_once("../../inc/footer.html") ?>
+</body>
+</html>

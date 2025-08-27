@@ -1,0 +1,219 @@
+<div class="popup_wrap popup03_01">
+ <div class="popup width1200 height770">
+  <div class="popup_title title_blue"> <strong>PO SPEC ITEM 정보 입력/수정(사급자재)</strong>
+   <button class="btn_closePopup" type="button" title="닫기 버튼">닫기버튼</button>
+  </div>
+  <!-- popup content start -->
+  <div class="popup_content type02">
+   <table class="table_write">
+    <caption>
+    PO SPEC ITEM 정보 입력/수정(사급자재) 입력
+    </caption>
+    <colgroup>
+    <col class="width170">
+    <col class="widthauto">
+    <col class="width170">
+    <col class="widthauto">
+    <col class="width170">
+    <col class="widthauto">
+    </colgroup>
+    <tbody>
+     <tr>
+      <th scope="row"><label for="popup03_01_01">PO SPEC NO</label></th>
+      <td>
+      	<input type="text" class="inputText width65p fl" title="PO SPEC NO" id="popup03_01_01" />
+        <button type="button" class="btn_s width60 bgcolor01 ml5" title="코드">코드</button>
+      </td>
+      <td colspan="2" scope="row"> 
+      	<label for="popup03_01_02" class="hidden">PO SPEC NO</label>
+        <input type="text" class="inputText width100p" title="PO SPEC NO" id="popup03_01_02" />
+      </td>
+      <th scope="row"><label for="popup03_01_03">자재번호</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="자재번호" id="popup03_01_03" />
+      </td>
+     </tr>
+     <tr>
+      <th scope="row"><label for="popup03_01_04">PO SPEC ITEM NO</label></th>
+      <td>
+      	<input type="text" class="inputText width65p fl" title="PO SPEC ITEM NO" id="popup03_01_04" />
+        <button type="button" class="btn_s width60 bgcolor01 ml5" title="코드">코드</button>
+      </td>
+      <td colspan="4" scope="row"> 
+        <label for="popup07_1" class="hidden">popup03_01_05</label>
+        <input type="text" class="inputText width100p" title="입력창" id="popup03_01_05" /> 
+        <input type="text" class="inputText width100p mt5" title="입력창" id="popup03_01_06" /> 
+      </td>
+     </tr>
+     <tr>
+      <td colspan="6" scope="row"></td>
+     </tr>
+     <tr>
+      <th scope="row"> <label for="popup03_01_07">자제 TYPE</label></th>
+      <td>
+      	<input type="text" class="inputText width65p fl" title="자제 TYPE" id="popup03_01_07" />
+        <button type="button" class="btn_s width60 bgcolor01 ml5" title="코드">코드</button>
+      </td>
+      <th scope="row"><label for="popup03_01_08">CP NO</label></th>
+      <td>
+      	<input type="text" class="inputText width65p fl" title="PO SPEC NO" id="popup03_01_08" />
+        <button type="button" class="btn_s width60 bgcolor01 ml5" title="코드">코드</button>
+      </td>
+      <th scope="row"> <label for="popup03_01_09">품질등급</label></th>
+      <td>
+      	<input type="text" class="inputText width65p fl" title="품질등급" id="popup03_01_09" />
+        <button type="button" class="btn_s width60 bgcolor01 ml5" title="코드">코드</button>
+      </td>
+     </tr>
+     <tr>
+      <th scope="row"> <label for="popup03_01_10">Contract lead <br /> Time(Weeks)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="Contract lead Time(Weeks)" id="popup03_01_10" />
+      </td>
+      <th scope="row">자재할증(%)</th>
+      <td>
+      	<input type="text" class="inputText width100p" title="PO SPEC NO" id="popup03_01_11" />
+      </td>
+      <th scope="row"> <label for="popup03_01_12">내/외자 구분</label></th>
+      <td>
+      	<select class="selectText width100p" id="popup03_01_12">
+      	  <option>선택</option>
+      	</select>
+      </td>
+     </tr>
+     <tr>
+      <th scope="row"> <label for="popup03_01_13">BATCH 관리여부</label></th>
+      <td>
+      	<select class="selectText width100p" id="popup03_01_13">
+      	  <option>선택</option>
+      	</select>
+      </td>
+      <th scope="row"><label for="popup03_01_14">단위</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="단위" id="popup03_01_14" />
+      </td>
+      <th scope="row"> <label for="popup03_01_15">E-RTM 대상여부</label></th>
+      <td>
+      	<select class="selectText width100p" id="popup03_01_15">
+      	  <option>선택</option>
+      	</select>
+      </td>
+     </tr>
+     <tr>
+      <td colspan="6" scope="row"></td>
+     </tr>
+     <tr>
+      <th scope="row"> <label for="popup03_01_16">계약번호</label></th>
+      <td>
+      	<input type="text" class="inputText width65p fl" title="계약번호" id="popup03_01_16" />
+        <button type="button" class="btn_s width60 bgcolor01 ml5" title="조회">조회</button>
+      </td>
+      <th scope="row"><label for="popup03_01_17">계약품목번호</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="계약품목번호" id="popup03_01_17" />
+      </td>
+      <td colspan="2" rowspan="3" scope="row">
+      	<!--신규품목-->
+        <dl class="write_list_box">
+        	<h4>신규품목</h4>
+        	<dt><label for="popup03_01_18">PO SEPEC ADDENDUM NO</label></dt>
+            <dd><input type="text" class="inputText width100p" title="PO SEPEC ADDENDUM NO" id="popup03_01_18" /></dd>
+            <dt><label for="popup03_01_19">계약번경 추진여부</label></dt>
+            <dd>
+            	<div>
+                 <input type="radio" id="popup03_01_19" name="radio">
+                 <label for="popup03_01_19"><span></span> YES(계약변경)</label>
+                </div>
+                <div>
+                 <input type="radio" id="popup03_01_20" name="radio">
+                 <label for="popup03_01_20"><span></span> NO(FMR)</label>
+                </div>
+            </dd>
+        </dl>
+        <!--//신규품목-->
+      </td>
+      </tr>
+     <tr>
+      <th scope="row"> <label for="popup03_01_21">계약버전(최종)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="계약버전(최종)" id="popup03_01_21" />
+      </td>
+      <th scope="row"><label for="popup03_01_22">계약품목번호</label></th>
+      <td>
+        <input type="text" class="inputText width100p" title="계약품목번호" id="popup03_01_22" />
+      </td>
+      </tr>
+     <tr>
+      <th scope="row"> <label for="popup03_01_23">계약번호</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="계약번호" id="popup03_01_23" />
+      </td>
+      <th scope="row"><label for="popup03_01_24">계약품목번호</label></th>
+      <td>
+        <input type="text" class="inputText width100p" title="계약품목번호" id="popup03_01_24" />
+      </td>
+     </tr>
+     <tr>
+      <td colspan="6" scope="row"></td>
+     </tr>
+     <tr>
+      <td colspan="2" rowspan="3" scope="row">
+      	<!--신규품목-->
+        <dl class="write_list_box">
+        	<h4>선병호기 관련정보</h4>
+        	<dt><label for="popup03_01_25">PO PO SPEC NO NO</label></dt>
+            <dd><input type="text" class="inputText width100p" title="PO SPEC NO" id="popup03_01_25" /></dd>
+            <dt><label for="popup03_01_28">PO SPEC ITEM NO</label></dt>
+            <dd><input type="text" class="inputText width100p" title="PO SPEC ITEM NO" id="popup03_01_28" /></dd>
+            <dt><label for="popup03_01_31">SURPLUS 총량</label></dt>
+            <dd><input type="text" class="inputText width100p" title="SURPLUS 총량" id="popup03_01_31" /></dd>
+        </dl>
+        <!--//신규품목-->
+      </td>
+      <th scope="row"><label for="popup03_01_26">SURPLUS QTY<br />(ENV CODE I)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="SURPLUS QTY(ENV CODE I)" id="popup03_01_26" />
+      </td>
+      <th scope="row"> <label for="popup03_01_27">SURPLUS QT<br />Y(품질등급 Q1)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="SURPLUS QTY(품질등급 Q1))" id="popup03_01_27" />
+      </td>
+     </tr>
+     <tr>
+      <th scope="row"><label for="popup03_01_29">SURPLUS QTY<br />(ENV CODE D)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="SURPLUS QTY(ENV CODE D)" id="popup03_01_29" />
+      </td>
+      <th scope="row"> <label for="popup03_01_30">SURPLUS QTY<br />(ENV CODE Q2)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="SURPLUS QTY(ENV CODE Q2)" id="popup03_01_30" />
+      </td>
+     </tr>
+     <tr>
+      <th scope="row"><label for="popup03_01_32">SURPLUS QTY<br />(ENV CODE O)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="SURPLUS QTY(ENV CODE O)" id="popup03_01_32" />
+      </td>
+      <th scope="row"> <label for="popup03_01_33">SURPLUS QTY<br />(ENV CODE Q3)</label></th>
+      <td>
+      	<input type="text" class="inputText width100p" title="SURPLUS QTY(ENV CODE Q3)" id="popup03_01_33" />
+      </td>
+     </tr>
+    </tbody>
+    
+   </table>
+  </div>
+  <!-- popup content end --> 
+  
+  <!-- 하단 버튼 start -->
+  <div class="popup_bottom_wrap">
+   <div class="fr">
+    <button type="button" class="btn_m bgcolor01" title="입력">입력</button>
+    <button type="button" class="btn_m bgcolor01" title="삭제">삭제</button>
+    <button type="button" class="btn_m bgcolor01" title="저장">저장</button>
+    <button type="button" class="btn_m btn_close bgcolor02" title="취소">취소</button>
+   </div>
+  </div>
+  <!-- 하단 버튼 end --> 
+ </div>
+</div>
